@@ -14,7 +14,7 @@ export async function POST(request: Request) {
 
   try {
     const ip = getIpFromRequest(request);
-    const rate = checkRateLimit(`submit-donation:${ip}`, 15, 10 * 60 * 1000);
+    const rate = await checkRateLimit(`submit-donation:${ip}`, 15, 10 * 60 * 1000);
     if (!rate.allowed) {
       return NextResponse.json(
         { error: "Too many donation submissions. Please wait a few minutes." },
@@ -188,12 +188,9 @@ export async function POST(request: Request) {
     console.error("[api/donations POST] Error:", error);
     return NextResponse.json(
       {
-        error:
-          error instanceof Error
-            ? error.message
-            : "Unable to record donation confirmation.",
+        error: "Unable to record donation confirmation. Please try again.",
       },
-      { status: 400 }
+      { status: 500 }
     );
   }
 }

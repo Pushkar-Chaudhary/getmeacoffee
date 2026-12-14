@@ -8,7 +8,7 @@ import { CreatorProfile } from "@/models/CreatorProfile";
 export async function POST(request: Request) {
   try {
     const ip = getIpFromRequest(request);
-    const rate = checkRateLimit(`report:${ip}`, 5, 15 * 60 * 1000);
+    const rate = await checkRateLimit(`report:${ip}`, 5, 15 * 60 * 1000);
     if (!rate.allowed) {
       return NextResponse.json(
         { error: "Too many reports submitted. Please wait before submitting another." },

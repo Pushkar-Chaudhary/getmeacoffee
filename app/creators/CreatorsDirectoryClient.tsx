@@ -148,13 +148,13 @@ export default function CreatorsDirectoryClient({
                   <p className="mt-4 line-clamp-2 text-sm leading-relaxed text-[#81766E]">
                     {creator.headline ||
                       creator.bio ||
-                      "Independent creator on Get Me a Coffee — Nepal."}
+                      "Independent maker on GetMeChiya — Nepal."}
                   </p>
                 </div>
 
                 <div className="mt-5 flex items-center justify-between border-t border-[#EAE4DC] pt-4 text-xs">
                   <span className="font-medium text-[#5B3828]">
-                    Coffee from {formatNpr(minAmount)}
+                    Chiya from {formatNpr(minAmount)}
                   </span>
                   <span className="text-[#81766E]">
                     {creator.availabilityStatus === "paused"

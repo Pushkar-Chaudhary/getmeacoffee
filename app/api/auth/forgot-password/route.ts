@@ -20,7 +20,7 @@ const GENERIC_RESPONSE = {
 export async function POST(request: Request) {
   try {
     const ip = getIpFromRequest(request);
-    const rate = checkRateLimit(`forgot-password:${ip}`, 6, 15 * 60 * 1000);
+    const rate = await checkRateLimit(`forgot-password:${ip}`, 6, 15 * 60 * 1000);
     if (!rate.allowed) {
       return NextResponse.json(
         { error: "Too many reset requests. Please wait before trying again." },

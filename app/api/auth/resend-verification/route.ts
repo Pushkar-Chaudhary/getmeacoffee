@@ -20,7 +20,7 @@ const GENERIC_SUCCESS = {
 export async function POST(request: Request) {
   try {
     const ip = getIpFromRequest(request);
-    const rate = checkRateLimit(`resend-otp:${ip}`, 8, 15 * 60 * 1000);
+    const rate = await checkRateLimit(`resend-otp:${ip}`, 8, 15 * 60 * 1000);
     if (!rate.allowed) {
       return NextResponse.json(
         { error: "Too many OTP requests. Please wait a few minutes." },

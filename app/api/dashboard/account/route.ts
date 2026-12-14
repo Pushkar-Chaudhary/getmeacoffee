@@ -151,7 +151,7 @@ export async function POST(request: Request) {
       user.email,
       user.name,
       "Your password was changed",
-      "Your Get Me a Coffee password was updated from Account Settings. Earlier active sessions have been signed out."
+      "Your GetMeChiya password was updated from Account Settings. Earlier active sessions have been signed out."
     ).catch(() => {});
 
     return NextResponse.json({

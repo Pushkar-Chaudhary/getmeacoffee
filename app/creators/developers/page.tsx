@@ -4,7 +4,7 @@ import CategoryCreatorsView from "@/component/CategoryCreatorsView";
 export const metadata: Metadata = {
   title: "Support Nepali Developers",
   description:
-    "Discover and buy a coffee for Nepali software developers, open-source maintainers, and indie hackers in NPR.",
+    "Discover Nepali software developers, open-source maintainers, and indie hackers to support with a little chiya in NPR.",
   alternates: { canonical: "/creators/developers" },
 };
 

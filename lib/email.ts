@@ -111,12 +111,12 @@ export async function sendVerificationOtpEmail(
 ) {
   return sendGmailMessage({
     to: email,
-    subject: `${otpCode} is your Sajilo verification code`,
-    text: `Namaste ${name},\n\nYour Sajilo — Get Me a Coffee email verification code is: ${otpCode}\n\nThis code expires in 5 minutes and can only be used once.\n`,
+    subject: `${otpCode} is your GetMeChiya verification code`,
+    text: `Namaste ${name},\n\nYour GetMeChiya email verification code is: ${otpCode}\n\nThis code expires in 5 minutes and can only be used once.\n`,
     html: renderBrandedEmailLayout({
       eyebrow: "Email Verification",
       heading: "Verify your email address",
-      bodyHtml: `<p>Namaste ${escapeHtml(name)},</p><p>Enter the 6-digit code below on Sajilo to verify your Gmail address and activate your creator account.</p>`,
+      bodyHtml: `<p>Namaste ${escapeHtml(name)},</p><p>Enter the 6-digit code below on GetMeChiya to verify your Gmail address and activate your creator account.</p>`,
       otpCode,
       footerNote:
         "This code expires in 5 minutes and is single-use. Never share this code with anyone.",
@@ -131,12 +131,12 @@ export async function sendPasswordResetOtpEmail(
 ) {
   return sendGmailMessage({
     to: email,
-    subject: `${otpCode} is your Sajilo password reset code`,
-    text: `Namaste ${name},\n\nYour Sajilo — Get Me a Coffee password reset code is: ${otpCode}\n\nThis code expires in 5 minutes and can only be used once.\n`,
+    subject: `${otpCode} is your GetMeChiya password reset code`,
+    text: `Namaste ${name},\n\nYour GetMeChiya password reset code is: ${otpCode}\n\nThis code expires in 5 minutes and can only be used once.\n`,
     html: renderBrandedEmailLayout({
       eyebrow: "Password Reset",
       heading: "Reset your password",
-      bodyHtml: `<p>Namaste ${escapeHtml(name)},</p><p>Use the 6-digit verification code below to reset your Sajilo password.</p>`,
+      bodyHtml: `<p>Namaste ${escapeHtml(name)},</p><p>Use the 6-digit verification code below to reset your GetMeChiya password.</p>`,
       otpCode,
       footerNote:
         "This code expires in 5 minutes and is single-use. If you did not request a password reset, you can safely ignore this email.",
@@ -152,7 +152,7 @@ export async function sendSecurityNotificationEmail(
 ) {
   return sendGmailMessage({
     to: email,
-    subject: `Security alert: ${eventTitle} — Sajilo`,
+    subject: `Security alert: ${eventTitle} — GetMeChiya`,
     text: `Namaste ${name},\n\n${eventTitle}\n${eventDetail}\n\nIf you did not make this change, reset your password immediately.\n`,
     html: renderBrandedEmailLayout({
       eyebrow: "Account Security",
@@ -160,7 +160,7 @@ export async function sendSecurityNotificationEmail(
       bodyHtml: `<p>Namaste ${escapeHtml(name)},</p><p>${escapeHtml(eventDetail)}</p><p>If you do not recognize this activity, please reset your password immediately.</p>`,
       ctaLabel: "Account Settings",
       ctaUrl: `${getAppUrl()}/dashboard/settings`,
-      footerNote: "Sent by Sajilo — Get Me a Coffee security monitoring.",
+      footerNote: "Sent by GetMeChiya security monitoring.",
     }),
   });
 }
@@ -177,7 +177,7 @@ export async function sendDonationVerifiedEmails(params: {
   const amountFormatted = formatNpr(params.amountNpr);
   await sendGmailMessage({
     to: params.creatorEmail,
-    subject: `Verified ${amountFormatted} support recorded on Sajilo`,
+    subject: `Verified ${amountFormatted} support recorded on GetMeChiya`,
     text: `Namaste ${params.creatorName},\n\nYou marked ${amountFormatted} from ${params.supporterName} (eSewa Ref: ${params.transactionRef}) as VERIFIED.\n`,
     html: renderBrandedEmailLayout({
       eyebrow: "Donation Verified",

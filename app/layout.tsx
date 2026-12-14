@@ -26,7 +26,7 @@ const monoFont = JetBrains_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#563B2E",
+  themeColor: "#4c3428",
   width: "device-width",
   initialScale: 1,
 };
@@ -38,15 +38,15 @@ export function generateMetadata(): Metadata {
   return {
     metadataBase: new URL(baseUrl),
     title: {
-      default: "Sajilo – Support Nepali Developers, Creators & Designers",
-      template: "%s | Sajilo — Get Me a Coffee",
+      default: "GetMeChiya — A cozy corner for Nepal’s makers",
+      template: "%s | GetMeChiya",
     },
     description:
-      "Support independent developers, designers, and creators in Nepal. Discover creators, explore their work, and support them directly through eSewa.",
-    applicationName: "Sajilo — Get Me a Coffee",
+      "A cozy corner for Nepal's makers. Discover creators and support their work directly through eSewa.",
+    applicationName: "GetMeChiya",
     keywords: [
-      "Sajilo",
-      "Get Me a Coffee Nepal",
+      "GetMeChiya",
+      "Chiya Nepal",
       "Support Nepali developers",
       "Support Nepali creators",
       "eSewa creator support Nepal",
@@ -56,19 +56,18 @@ export function generateMetadata(): Metadata {
       ? { google: env.GOOGLE_SITE_VERIFICATION }
       : undefined,
     openGraph: {
-      title: "Sajilo – Support Nepali Developers, Creators & Designers",
+      title: "GetMeChiya — A cozy corner for Nepal’s makers",
       description:
-        "Support independent developers, designers, and creators in Nepal. Discover creators, explore their work, and support them directly through eSewa.",
-      siteName: "Sajilo — Get Me a Coffee",
+        "A cozy corner for Nepal's makers. Discover creators and support their work directly through eSewa.",
+      siteName: "GetMeChiya",
       type: "website",
       locale: "en_NP",
       url: baseUrl,
     },
     twitter: {
       card: "summary_large_image",
-      title: "Sajilo – Support Nepali Developers, Creators & Designers",
-      description:
-        "Support independent developers, designers, and creators in Nepal directly through eSewa.",
+      title: "GetMeChiya — A cozy corner for Nepal’s makers",
+      description: "A cozy corner for Nepal's makers. Support their work directly through eSewa.",
     },
   };
 }
@@ -83,13 +82,13 @@ export default function RootLayout({
     {
       "@context": "https://schema.org",
       "@type": "Organization",
-      name: "Sajilo — Get Me a Coffee",
+      name: "GetMeChiya",
       url: baseUrl,
     },
     {
       "@context": "https://schema.org",
       "@type": "WebSite",
-      name: "Sajilo — Get Me a Coffee",
+      name: "GetMeChiya",
       url: baseUrl,
     },
   ];
@@ -99,7 +98,7 @@ export default function RootLayout({
       lang="en"
       className={`${displayFont.variable} ${bodyFont.variable} ${monoFont.variable} h-full`}
     >
-      <body className="min-h-screen flex flex-col bg-[#FAF8F4] text-[#29231F]">
+      <body className="min-h-screen flex flex-col bg-[#f7f0e4] text-[#35251d]">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}

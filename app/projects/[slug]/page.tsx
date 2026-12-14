@@ -23,8 +23,8 @@ export async function generateMetadata({
   const { slug } = await params;
   const cleanSlug = slug.trim().toLowerCase();
 
-  let title = "Project — Sajilo";
-  let description = "Support this independent project directly through eSewa on Sajilo.";
+  let title = "Project — GetMeChiya";
+  let description = "Support this independent project directly through eSewa on GetMeChiya.";
 
   try {
     await connectToDatabase();
@@ -32,7 +32,7 @@ export async function generateMetadata({
       .select("title summary description")
       .lean();
     if (project) {
-      title = `${project.title} — Support on Sajilo`;
+      title = `${project.title} — Support on GetMeChiya`;
       description = project.summary || project.description.slice(0, 155);
     }
   } catch {

@@ -10,7 +10,7 @@ import { User } from "@/models/User";
 export async function POST(request: Request) {
   try {
     const ip = getIpFromRequest(request);
-    const rate = checkRateLimit(`reset-password:${ip}`, 10, 15 * 60 * 1000);
+    const rate = await checkRateLimit(`reset-password:${ip}`, 10, 15 * 60 * 1000);
     if (!rate.allowed) {
       return NextResponse.json(
         { error: "Too many password reset attempts. Please try again later." },
@@ -113,7 +113,7 @@ export async function POST(request: Request) {
       user.email,
       user.name,
       "Your password was reset",
-      "Your Sajilo password was changed using a 6-digit verification code, and previous sessions have been signed out."
+      "Your GetMeChiya password was changed using a 6-digit verification code, and previous sessions have been signed out."
     ).catch(() => {});
 
     return NextResponse.json({

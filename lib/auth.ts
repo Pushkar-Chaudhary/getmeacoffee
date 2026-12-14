@@ -65,7 +65,7 @@ export function getAuthOptions(): NextAuthOptions {
         }
 
         const ip = await getIpFromHeaders();
-        const rl = checkRateLimit(
+        const rl = await checkRateLimit(
           `login:${ip}:${parsed.data.email}`,
           10,
           15 * 60 * 1000

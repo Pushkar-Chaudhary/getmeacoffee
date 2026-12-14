@@ -18,7 +18,7 @@ async function ProfileLoader() {
     avatarUrl: profile?.avatarUrl ?? "/coffee-still.png",
     supportMessage:
       profile?.supportMessage ??
-      "Thank you for buying me a coffee and supporting my independent work.",
+      "Thank you for sending me a little chiya and supporting my independent work.",
     category: profile?.category ?? "Other",
     availabilityStatus: profile?.availabilityStatus ?? "accepting",
     suggestedAmounts: profile?.suggestedAmounts ?? [100, 250, 500, 1000],

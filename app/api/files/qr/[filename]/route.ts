@@ -18,7 +18,7 @@ export async function GET(
     headers: {
       "Content-Type": file.mimeType,
       "X-Content-Type-Options": "nosniff",
-      "Cache-Control": "public, max-age=86400",
+      "Cache-Control": "public, max-age=31536000, immutable",
     },
   });
 }

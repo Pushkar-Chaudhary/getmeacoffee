@@ -118,7 +118,7 @@ export function getGmailCredentials(): {
   const env = getEnv();
   const user = env.GMAIL_USER ?? env.EMAIL_SERVER_USER;
   const appPassword = env.GMAIL_APP_PASSWORD ?? env.EMAIL_SERVER_PASSWORD;
-  const from = env.EMAIL_FROM ?? (user ? `Sajilo — Get Me a Coffee <${user}>` : undefined);
+  const from = env.EMAIL_FROM ?? (user ? `GetMeChiya <${user}>` : undefined);
   return { user, appPassword, from };
 }
 

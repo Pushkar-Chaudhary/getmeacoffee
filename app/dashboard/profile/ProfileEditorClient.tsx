@@ -265,7 +265,7 @@ export default function ProfileEditorClient({
 
         <div>
           <label htmlFor="suggestedAmounts" className="block text-sm font-medium text-[#29231F]">
-            Suggested coffee amounts (NPR, comma-separated)
+            Suggested chiya amounts (NPR, comma-separated)
           </label>
           <input
             id="suggestedAmounts"

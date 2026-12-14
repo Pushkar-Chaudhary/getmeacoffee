@@ -1,14 +1,14 @@
 @import "tailwindcss";
 
 :root {
-  --bg-cream: #FAF8F4;
-  --surface-white: #FFFFFF;
-  --espresso-primary: #5B3828;
-  --espresso-hover: #492C1E;
-  --caramel-secondary: #A87958;
-  --ink-text: #29231F;
-  --taupe-muted: #81766E;
-  --linen-border: #EAE4DC;
+  --bg-cream: #F7F0E4;
+  --surface-white: #FFFAF1;
+  --espresso-primary: #4C3428;
+  --espresso-hover: #634332;
+  --caramel-secondary: #A45A3C;
+  --ink-text: #35251D;
+  --taupe-muted: #786757;
+  --linen-border: #DDCDB6;
 }
 
 @theme inline {
@@ -21,20 +21,20 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: #FAF8F4;
-  color: #29231F;
+  background-color: #F7F0E4;
+  color: #35251D;
 }
 
 body {
-  background-color: #FAF8F4;
-  color: #29231F;
+  background-color: #F7F0E4;
+  color: #35251D;
   font-family: var(--font-sans-body), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background: #5B3828;
-  color: #FAF8F4;
+  background: #4C3428;
+  color: #FFF7E9;
 }
 
 .font-display {

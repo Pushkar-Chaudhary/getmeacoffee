@@ -1,6 +1,6 @@
 "use client";
 
-import { AlertCircle, Check, CheckCircle2, Coffee, Copy, Upload } from "lucide-react";
+import { AlertCircle, Check, CheckCircle2, CupSoda, Copy, Upload } from "lucide-react";
 import { useMemo, useState } from "react";
 import { formatNpr } from "@/lib/format";
 
@@ -154,7 +154,7 @@ export default function EsewaDonationBox({
             Direct person-to-person support via eSewa QR (NPR)
           </p>
         </div>
-        <Coffee className="h-5 w-5 text-[#A67C5B]" strokeWidth={1.75} />
+        <CupSoda className="h-5 w-5 text-[#A67C5B]" strokeWidth={1.75} />
       </div>
 
       {isPaused ? (
@@ -426,7 +426,7 @@ export default function EsewaDonationBox({
             </button>
 
             <p className="text-center text-[11px] leading-relaxed text-[#81766E]">
-              Sajilo does not automatically verify personal eSewa transfers. The
+              GetMeChiya does not automatically verify personal eSewa transfers. The
               creator confirms receipt directly in their dashboard.
             </p>
           </form>

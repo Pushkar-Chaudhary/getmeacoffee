@@ -128,11 +128,8 @@ export async function PUT(request: Request) {
   } catch (error) {
     console.error("[dashboard/esewa PUT] Error:", error);
     return NextResponse.json(
-      {
-        error:
-          error instanceof Error ? error.message : "Failed to save eSewa settings.",
-      },
-      { status: 400 }
+      { error: "Failed to save eSewa settings. Please try again." },
+      { status: 500 }
     );
   }
 }

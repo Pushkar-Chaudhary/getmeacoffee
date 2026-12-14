@@ -1,6 +1,6 @@
 "use client";
 
-import { Coffee, LayoutDashboard, LogOut, Menu, Shield, X } from "lucide-react";
+import { CupSoda, LayoutDashboard, LogOut, Menu, Shield, X } from "lucide-react";
 import { signOut, useSession } from "next-auth/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -15,7 +15,7 @@ export default function Navbar() {
     pathname === href ? "text-[#5B3828] font-semibold" : "text-[#29231F]/80 hover:text-[#5B3828]";
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#EAE4DC] bg-[#FAF8F4]/95">
+    <header className="sticky top-0 z-40 border-b border-[#ddcdb6] bg-[#f7f0e4]/95 backdrop-blur-md">
       <nav
         aria-label="Primary navigation"
         className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6"
@@ -24,14 +24,14 @@ export default function Navbar() {
           href="/"
           className="inline-flex items-center gap-2.5 text-[#29231F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B3828] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF8F4] rounded-md"
         >
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#EAE4DC] bg-white text-[#5B3828]">
-            <Coffee className="h-4 w-4" strokeWidth={1.75} />
+          <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#ddcdb6] bg-[#eee2ce] text-[#a45a3c]">
+            <CupSoda className="h-4 w-4" strokeWidth={1.75} />
           </span>
           <span className="font-display text-lg font-semibold tracking-tight">
-            Sajilo
+            GetMeChiya
           </span>
           <span className="hidden rounded border border-[#E9E3DC] bg-white px-1.5 py-0.5 text-[11px] font-medium tracking-wide text-[#81766E] sm:inline-block">
-            Get Me a Coffee
+            A little warmth goes a long way
           </span>
         </Link>
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { AlertCircle, CheckCircle2, Coffee } from "lucide-react";
+import { AlertCircle, CheckCircle2, CupSoda } from "lucide-react";
 import { signIn } from "next-auth/react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -87,10 +87,10 @@ function LoginFormInner() {
       <div className="w-full rounded-xl border border-[#E9E3DC] bg-white p-6 sm:p-8">
         <div className="mb-7">
           <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#E9E3DC] bg-[#FAF8F4] text-[#563B2E]">
-            <Coffee className="h-5 w-5" strokeWidth={1.75} />
+            <CupSoda className="h-5 w-5" strokeWidth={1.75} />
           </div>
           <h1 className="font-display mt-4 text-2xl font-semibold text-[#29231F]">
-            Welcome back to Sajilo
+            Welcome back to GetMeChiya
           </h1>
           <p className="mt-1.5 text-sm text-[#81766E]">
             Sign in with your verified account to open your creator dashboard.
@@ -198,7 +198,7 @@ function LoginFormInner() {
         )}
 
         <p className="mt-6 text-center text-sm text-[#81766E]">
-          New to Sajilo?{" "}
+          New to GetMeChiya?{" "}
           <Link href="/signup" className="font-medium text-[#563B2E] hover:underline">
             Create a creator page
           </Link>

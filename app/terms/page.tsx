@@ -21,7 +21,7 @@ export default function TermsPage() {
               1. Voluntary creator support
             </h2>
             <p className="mt-2 text-[#81766E]">
-              Contributions made through Get Me a Coffee — Nepal are voluntary
+              Contributions made through GetMeChiya are voluntary
               gifts in Nepali Rupees (NPR) to support independent creators,
               unless explicitly stated otherwise by the creator.
             </p>
@@ -45,7 +45,7 @@ export default function TermsPage() {
             </h2>
             <p className="mt-2 text-[#81766E]">
               Donations are sent directly from supporter to creator via personal
-              eSewa QR codes. Sajilo does not process or custody funds and does
+              eSewa QR codes. GetMeChiya does not process or custody funds and does
               not automatically verify personal eSewa transfers; creators review
               and verify each submitted transaction reference directly.
             </p>

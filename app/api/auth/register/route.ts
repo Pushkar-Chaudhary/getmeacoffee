@@ -19,7 +19,7 @@ const OTP_TTL_MS = 5 * 60 * 1000;
 export async function POST(request: Request) {
   try {
     const ip = getIpFromRequest(request);
-    const rate = checkRateLimit(`register:${ip}`, 8, 15 * 60 * 1000);
+    const rate = await checkRateLimit(`register:${ip}`, 8, 15 * 60 * 1000);
     if (!rate.allowed) {
       return NextResponse.json(
         { error: "Too many registration attempts. Please try again shortly." },

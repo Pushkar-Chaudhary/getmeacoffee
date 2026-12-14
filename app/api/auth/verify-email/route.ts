@@ -9,7 +9,7 @@ import { User } from "@/models/User";
 export async function POST(request: Request) {
   try {
     const ip = getIpFromRequest(request);
-    const rate = checkRateLimit(`verify-otp:${ip}`, 15, 15 * 60 * 1000);
+    const rate = await checkRateLimit(`verify-otp:${ip}`, 15, 15 * 60 * 1000);
     if (!rate.allowed) {
       return NextResponse.json(
         { error: "Too many verification attempts. Please wait and try again." },

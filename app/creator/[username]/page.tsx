@@ -33,7 +33,7 @@ export async function generateMetadata({
   }
 
   let creatorName = `@${clean}`;
-  let description = `Discover @${clean}'s work and support their creative journey through Sajilo.`;
+  let description = `Discover @${clean}'s work and support their creative journey through GetMeChiya.`;
 
   try {
     await connectToDatabase();
@@ -42,7 +42,7 @@ export async function generateMetadata({
       .lean();
     if (creator) {
       creatorName = creator.displayName;
-      description = `Discover ${creator.displayName}'s work and support their creative journey through Sajilo.`;
+      description = `Discover ${creator.displayName}'s work and support their creative journey through GetMeChiya.`;
     }
   } catch {
     // Fallback metadata
@@ -50,7 +50,7 @@ export async function generateMetadata({
 
   const baseUrl = getAppUrl();
   const canonical = `${baseUrl}/creator/${clean}`;
-  const title = `Support ${creatorName} on Sajilo`;
+  const title = `Support ${creatorName} on GetMeChiya`;
 
   return {
     title,
