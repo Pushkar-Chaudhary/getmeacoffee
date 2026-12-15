@@ -3,9 +3,8 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { PROJECT_CATEGORIES } from "@/lib/constants";
 import { connectToDatabase } from "@/lib/db";
+import { findActiveProjects } from "@/lib/public-directory";
 import { CreatorProfile } from "@/models/CreatorProfile";
-import { Project } from "@/models/Project";
-import { User } from "@/models/User";
 import ProjectsDirectoryClient, {
   type PublicProjectItem,
 } from "./ProjectsDirectoryClient";
@@ -23,22 +22,14 @@ async function ProjectsLoader({ categoryFilter }: { categoryFilter?: string }) {
 
   try {
     await connectToDatabase();
-    const activeUsers = await User.find({ accountStatus: "active" }).distinct("_id");
     const filter: Record<string, unknown> = {
       status: "published",
-      creatorUserId: { $in: activeUsers },
     };
     if (categoryFilter) {
       filter.category = categoryFilter;
     }
 
-    const docs = await Project.find(filter)
-      .select(
-        "title slug summary coverImage category goalAmountNpr raisedAmountNpr deadline creatorId"
-      )
-      .sort({ createdAt: -1 })
-      .limit(48)
-      .lean();
+    const docs = await findActiveProjects(filter);
 
     const creatorIds = Array.from(new Set(docs.map((p) => p.creatorId.toString())));
     const creators = await CreatorProfile.find({ _id: { $in: creatorIds } })
@@ -84,13 +75,13 @@ export default function ProjectsPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
       <div className="max-w-2xl">
-        <p className="text-xs font-semibold uppercase tracking-widest text-[#A67C5B]">
+        <p className="text-xs font-semibold uppercase tracking-widest text-[#B86F48]">
           Project Funding
         </p>
         <h1 className="font-display mt-2 text-3xl font-semibold tracking-tight text-[#29231F] sm:text-4xl">
           Projects seeking support in Nepal
         </h1>
-        <p className="mt-3 text-sm leading-relaxed text-[#81766E] sm:text-base">
+        <p className="mt-3 text-sm leading-relaxed text-[#756353] sm:text-base">
           Goal-based campaigns for open-source software, Nepali writing,
           community tools, and creative releases. Contributions are voluntary
           support, not investments.
@@ -103,7 +94,7 @@ export default function ProjectsPage() {
             {[1, 2, 3].map((i) => (
               <div
                 key={i}
-                className="h-56 animate-pulse rounded-xl border border-[#E9E3DC] bg-white"
+                className="h-56 animate-pulse rounded-md border border-[#D9C9B1] bg-[#FFF8EC]"
               />
             ))}
           </div>

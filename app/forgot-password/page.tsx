@@ -40,11 +40,11 @@ export default function ForgotPasswordPage() {
 
   return (
     <div className="mx-auto flex min-h-[calc(100vh-140px)] max-w-md items-center px-4 py-14 sm:px-6">
-      <div className="w-full rounded-xl border border-[#E9E3DC] bg-white p-6 sm:p-8">
+      <div className="w-full rounded-md border border-[#D9C9B1] bg-[#FFF8EC] p-6 sm:p-8">
         <h1 className="font-display text-2xl font-semibold text-[#29231F]">
           Reset your password
         </h1>
-        <p className="mt-1.5 text-sm text-[#81766E]">
+        <p className="mt-1.5 text-sm text-[#756353]">
           Enter your verified email address. If an account matches, we will send
           a 6-digit reset code.
         </p>
@@ -71,20 +71,20 @@ export default function ForgotPasswordPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@gmail.com"
-              className="mt-1.5 w-full rounded-lg border border-[#E9E3DC] bg-[#FAF8F4] px-3.5 py-2.5 text-sm text-[#29231F] focus:border-[#563B2E] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#563B2E]"
+              className="mt-1.5 w-full rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] px-3.5 py-2.5 text-sm text-[#29231F] focus:border-[#75452B] focus:bg-[#FFF8EC] focus:outline-none focus:ring-1 focus:ring-[#75452B]"
             />
           </div>
 
           <button
             type="submit"
             disabled={submitting}
-            className="w-full rounded-lg bg-[#563B2E] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#462F24] disabled:opacity-60"
+            className="w-full rounded-lg bg-[#75452B] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#38251D] disabled:opacity-60"
           >
             {submitting ? "Sending code..." : "Send 6-digit reset code"}
           </button>
 
-          <p className="text-center text-sm text-[#81766E]">
-            <Link href="/login" className="font-medium text-[#563B2E] hover:underline">
+          <p className="text-center text-sm text-[#756353]">
+            <Link href="/login" className="font-medium text-[#75452B] hover:underline">
               Back to login
             </Link>
           </p>

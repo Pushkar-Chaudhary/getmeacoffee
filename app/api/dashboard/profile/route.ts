@@ -77,7 +77,7 @@ export async function PATCH(request: Request) {
           displayName: data.displayName,
           headline: data.headline,
           bio: data.bio,
-          avatarUrl: data.avatarUrl || "/coffee-still.png",
+          avatarUrl: data.avatarUrl || "/chiya-cup.svg",
           supportMessage: data.supportMessage,
           category: data.category,
           availabilityStatus: data.availabilityStatus,

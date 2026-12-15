@@ -44,6 +44,7 @@ export async function GET() {
 }
 
 export async function PUT(request: Request) {
+  let savedQrKey: string | null = null;
   try {
     const user = await getAuthenticatedUserOrNull();
     if (!user) {
@@ -91,6 +92,7 @@ export async function PUT(request: Request) {
 
     if (qrFile instanceof File && qrFile.size > 0) {
       const saved = await saveValidatedUpload(qrFile, "qr");
+      savedQrKey = saved.key;
       nextQrKey = saved.key;
     }
 
@@ -126,6 +128,9 @@ export async function PUT(request: Request) {
       },
     });
   } catch (error) {
+    if (savedQrKey) {
+      await deleteStoredUpload("qr", savedQrKey);
+    }
     console.error("[dashboard/esewa PUT] Error:", error);
     return NextResponse.json(
       { error: "Failed to save eSewa settings. Please try again." },

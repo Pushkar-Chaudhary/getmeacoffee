@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { connectToDatabase } from "@/lib/db";
-import { CREATOR_CATEGORIES, CreatorProfile } from "@/models/CreatorProfile";
-import { User } from "@/models/User";
+import { findActiveCreators } from "@/lib/public-directory";
+import { CREATOR_CATEGORIES } from "@/models/CreatorProfile";
 import CreatorsDirectoryClient, {
   type PublicCreatorItem,
 } from "./CreatorsDirectoryClient";
@@ -20,17 +20,7 @@ async function CreatorsListLoader() {
 
   try {
     await connectToDatabase();
-    const activeUsers = await User.find({ accountStatus: "active" }).distinct("_id");
-    const docs = await CreatorProfile.find({
-      isPublic: true,
-      userId: { $in: activeUsers },
-    })
-      .select(
-        "username displayName headline bio avatarUrl category availabilityStatus suggestedAmounts"
-      )
-      .sort({ featured: -1, createdAt: -1 })
-      .limit(48)
-      .lean();
+    const docs = await findActiveCreators({ isPublic: true });
 
     initialCreators = docs.map((d) => ({
       username: d.username,
@@ -58,13 +48,13 @@ export default function CreatorsPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
       <div className="max-w-2xl">
-        <p className="text-xs font-semibold uppercase tracking-widest text-[#A87958]">
+        <p className="text-xs font-semibold uppercase tracking-widest text-[#B86F48]">
           Creator Directory
         </p>
         <h1 className="font-display mt-2 text-3xl font-semibold tracking-tight text-[#29231F] sm:text-4xl">
           Independent creators in Nepal
         </h1>
-        <p className="mt-3 text-sm leading-relaxed text-[#81766E] sm:text-base">
+        <p className="mt-3 text-sm leading-relaxed text-[#756353] sm:text-base">
           Browse real creator pages registered on the platform and support the
           people whose work helps you learn, build, or stay inspired.
         </p>
@@ -76,7 +66,7 @@ export default function CreatorsPage() {
             {[1, 2, 3].map((i) => (
               <div
                 key={i}
-                className="h-44 animate-pulse rounded-xl border border-[#EAE4DC] bg-white"
+                className="h-44 animate-pulse rounded-md border border-[#D9C9B1] bg-[#FFF8EC]"
               />
             ))}
           </div>

@@ -128,18 +128,18 @@ async function DashboardOverviewContent() {
       {!user.emailVerifiedAt && <VerifyEmailBanner email={user.email} />}
 
       {!esewaReady && (
-        <div className="mb-6 flex flex-col justify-between gap-3 rounded-xl border border-[#E9E3DC] bg-white px-5 py-4 sm:flex-row sm:items-center">
+        <div className="mb-6 flex flex-col justify-between gap-3 rounded-md border border-[#D9C9B1] bg-[#FFF8EC] px-5 py-4 sm:flex-row sm:items-center">
           <div>
             <p className="text-sm font-semibold text-[#29231F]">
-              Complete your eSewa QR setup to accept donations
+              Put your eSewa QR on the counter to receive chiya orders
             </p>
-            <p className="mt-0.5 text-xs text-[#81766E]">
+            <p className="mt-0.5 text-xs text-[#756353]">
               Upload your personal eSewa QR code, phone number, and display name.
             </p>
           </div>
           <Link
             href="/dashboard/payments"
-            className="shrink-0 rounded-lg bg-[#563B2E] px-4 py-2 text-xs font-medium text-white hover:bg-[#462F24]"
+            className="shrink-0 rounded-lg bg-[#75452B] px-4 py-2 text-xs font-medium text-white hover:bg-[#38251D]"
           >
             Configure eSewa QR
           </Link>
@@ -148,8 +148,8 @@ async function DashboardOverviewContent() {
 
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-widest text-[#A67C5B]">
-            Creator Dashboard
+          <p className="text-xs font-semibold uppercase tracking-widest text-[#B86F48]">
+            Your tea shop
           </p>
           <h1 className="font-display mt-1 text-3xl font-semibold text-[#29231F]">
             Welcome back, {profile?.displayName ?? user.name}
@@ -159,15 +159,15 @@ async function DashboardOverviewContent() {
           <div className="flex items-center gap-2.5">
             <Link
               href={`/creator/${profile.username}`}
-              className="rounded-lg border border-[#E9E3DC] bg-white px-4 py-2 text-sm font-medium text-[#29231F] hover:border-[#A67C5B]"
+              className="rounded-lg border border-[#D9C9B1] bg-[#FFF8EC] px-4 py-2 text-sm font-medium text-[#29231F] hover:border-[#B86F48]"
             >
               View public page
             </Link>
             <Link
               href="/dashboard/contributions"
-              className="rounded-lg bg-[#563B2E] px-4 py-2 text-sm font-medium text-white hover:bg-[#462F24]"
+              className="rounded-lg bg-[#75452B] px-4 py-2 text-sm font-medium text-white hover:bg-[#38251D]"
             >
-              Review donations ({pendingCount})
+              Review cups ({pendingCount})
             </Link>
           </div>
         )}
@@ -175,55 +175,54 @@ async function DashboardOverviewContent() {
 
       {/* KPI Cards */}
       <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-xl border border-[#E9E3DC] bg-white p-5">
-          <p className="text-xs font-medium text-[#81766E]">Total verified</p>
+        <div className="rounded-md border border-[#D9C9B1] bg-[#FFF8EC] p-5">
+          <p className="text-xs font-medium text-[#756353]">Total chiya shared</p>
           <p className="font-display mt-2 text-2xl font-semibold text-[#29231F]">
             {formatNpr(totalVerified)}
           </p>
-          <p className="mt-1 text-xs text-[#81766E]">
-            {totalVerifiedCount} verified{" "}
-            {totalVerifiedCount === 1 ? "donation" : "donations"}
+          <p className="mt-1 text-xs text-[#756353]">
+            {totalVerifiedCount} confirmed {totalVerifiedCount === 1 ? "cup" : "cups"}
           </p>
         </div>
 
-        <div className="rounded-xl border border-[#E9E3DC] bg-white p-5">
-          <p className="text-xs font-medium text-[#81766E]">Pending verification</p>
+        <div className="rounded-md border border-[#D9C9B1] bg-[#FFF8EC] p-5">
+          <p className="text-xs font-medium text-[#756353]">Waiting for a look</p>
           <p className="font-display mt-2 text-2xl font-semibold text-[#29231F]">
             {pendingCount}
           </p>
-          <p className="mt-1 text-xs text-[#81766E]">
+          <p className="mt-1 text-xs text-[#756353]">
             {pendingTotal > 0
-              ? `${formatNpr(pendingTotal)} awaiting your review`
-              : "No pending donations"}
+              ? `${formatNpr(pendingTotal)} waiting for your eSewa check`
+              : "Nothing waiting today"}
           </p>
         </div>
 
-        <div className="rounded-xl border border-[#E9E3DC] bg-white p-5">
-          <p className="text-xs font-medium text-[#81766E]">This month (verified)</p>
+        <div className="rounded-md border border-[#D9C9B1] bg-[#FFF8EC] p-5">
+          <p className="text-xs font-medium text-[#756353]">This month’s confirmed cups</p>
           <p className="font-display mt-2 text-2xl font-semibold text-[#29231F]">
             {formatNpr(monthlyEarnings)}
           </p>
-          <p className="mt-1 text-xs text-[#81766E]">
+          <p className="mt-1 text-xs text-[#756353]">
             Confirmed in {now.toLocaleDateString("en-US", { month: "long" })}
           </p>
         </div>
 
-        <div className="rounded-xl border border-[#E9E3DC] bg-white p-5">
-          <p className="text-xs font-medium text-[#81766E]">Rejected</p>
+        <div className="rounded-md border border-[#D9C9B1] bg-[#FFF8EC] p-5">
+          <p className="text-xs font-medium text-[#756353]">Couldn’t confirm</p>
           <p className="font-display mt-2 text-2xl font-semibold text-[#29231F]">
             {rejectedStats}
           </p>
-          <p className="mt-1 text-xs text-[#81766E]">Unconfirmed submissions</p>
+          <p className="mt-1 text-xs text-[#756353]">Unconfirmed submissions</p>
         </div>
       </div>
 
       {/* Analytics */}
-      <section className="mt-8 rounded-xl border border-[#E9E3DC] bg-white p-6">
+      <section className="mt-8 rounded-md border border-[#D9C9B1] bg-[#FFF8EC] p-6">
         <h2 className="font-display text-lg font-semibold text-[#29231F]">
-          Monthly verified earnings (last 6 months)
+          Cups shared over the last six months
         </h2>
-        <p className="mt-1 text-xs text-[#81766E]">
-          Only donations marked VERIFIED by you count toward earnings.
+        <p className="mt-1 text-xs text-[#756353]">
+          Only cups you’ve confirmed in eSewa appear here.
         </p>
 
         <div className="mt-6 space-y-3">
@@ -238,10 +237,10 @@ async function DashboardOverviewContent() {
                 key={row.label}
                 className="grid grid-cols-[64px_1fr_96px] items-center gap-3 text-xs"
               >
-                <span className="font-medium text-[#81766E]">{row.label}</span>
-                <div className="h-3 overflow-hidden rounded-full bg-[#FAF8F4]">
+                <span className="font-medium text-[#756353]">{row.label}</span>
+                <div className="h-3 overflow-hidden rounded-full bg-[#F3E8D3]">
                   <div
-                    className="h-full rounded-full bg-[#563B2E]"
+                    className="h-full rounded-full bg-[#75452B]"
                     style={{ width: `${widthPct}%` }}
                   />
                 </div>
@@ -255,50 +254,50 @@ async function DashboardOverviewContent() {
       </section>
 
       {/* Recent activity */}
-      <section className="mt-8 rounded-xl border border-[#E9E3DC] bg-white p-6">
+      <section className="mt-8 rounded-md border border-[#D9C9B1] bg-[#FFF8EC] p-6">
         <div className="flex items-center justify-between">
           <h2 className="font-display text-lg font-semibold text-[#29231F]">
-            Recent donation activity
+            Recent cups shared
           </h2>
           <Link
             href="/dashboard/contributions"
-            className="text-xs font-medium text-[#563B2E] hover:underline"
+            className="text-xs font-medium text-[#75452B] hover:underline"
           >
-            Manage &amp; verify all
+            Check the order book
           </Link>
         </div>
 
         {recentDonations.length === 0 ? (
-          <div className="mt-6 rounded-lg border border-[#E9E3DC] bg-[#FAF8F4] p-6 text-center">
-            <p className="text-sm text-[#81766E]">
-              No donations submitted yet. Share your link
+          <div className="mt-6 rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] p-6 text-center">
+            <p className="text-sm text-[#756353]">
+              No cups shared yet. Put your shop link out there
               {profile?.username ? ` (/creator/${profile.username})` : ""} to start
-              receiving eSewa support.
+              and friends can stop by.
             </p>
           </div>
         ) : (
           <div className="mt-4 overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead>
-                <tr className="border-b border-[#E9E3DC] text-xs text-[#81766E]">
-                  <th className="py-2.5 pr-4 font-medium">Donor</th>
+                <tr className="border-b border-[#D9C9B1] text-xs text-[#756353]">
+                  <th className="py-2.5 pr-4 font-medium">Chiya friend</th>
                   <th className="py-2.5 pr-4 font-medium">Amount</th>
                   <th className="py-2.5 pr-4 font-medium">eSewa Ref</th>
                   <th className="py-2.5 pr-4 font-medium">Status</th>
                   <th className="py-2.5 font-medium">Date</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E9E3DC]">
+              <tbody className="divide-y divide-[#D9C9B1]">
                 {recentDonations.map((item) => (
                   <tr key={item._id.toString()}>
                     <td className="py-3 pr-4">
                       <p className="font-medium text-[#29231F]">
                         {item.isAnonymous
-                          ? "Anonymous Supporter"
+                          ? "A quiet chiya friend"
                           : item.supporterName}
                       </p>
                       {item.message && (
-                        <p className="mt-0.5 line-clamp-1 text-xs text-[#81766E]">
+                        <p className="mt-0.5 line-clamp-1 text-xs text-[#756353]">
                           {item.message}
                         </p>
                       )}
@@ -306,13 +305,13 @@ async function DashboardOverviewContent() {
                     <td className="py-3 pr-4 font-semibold text-[#29231F]">
                       {formatNpr(item.amount)}
                     </td>
-                    <td className="py-3 pr-4 font-mono text-xs text-[#81766E]">
+                    <td className="py-3 pr-4 font-mono text-xs text-[#756353]">
                       {item.transactionRef}
                     </td>
                     <td className="py-3 pr-4">
                       <StatusPill status={item.status} />
                     </td>
-                    <td className="py-3 text-xs text-[#81766E]">
+                    <td className="py-3 text-xs text-[#756353]">
                       {formatDateNp(item.createdAt)}
                     </td>
                   </tr>
@@ -329,7 +328,7 @@ async function DashboardOverviewContent() {
 function StatusPill({ status }: { status: string }) {
   const classes =
     status === "VERIFIED"
-      ? "border-emerald-200 bg-emerald-50 text-emerald-800"
+      ? "border-[#657451]/40 bg-[#657451]/10 text-[#465638]"
       : status === "PENDING"
         ? "border-amber-200 bg-amber-50 text-amber-800"
         : "border-red-200 bg-red-50 text-red-800";
@@ -338,7 +337,7 @@ function StatusPill({ status }: { status: string }) {
     <span
       className={`inline-block rounded-full border px-2.5 py-0.5 text-xs font-medium ${classes}`}
     >
-      {status}
+      {status === "VERIFIED" ? "Confirmed" : status === "PENDING" ? "Needs a look" : "Not confirmed"}
     </span>
   );
 }
@@ -348,12 +347,12 @@ export default function DashboardOverviewPage() {
     <Suspense
       fallback={
         <div className="space-y-6">
-          <div className="h-12 w-72 animate-pulse rounded-lg bg-[#E9E3DC]/60" />
+          <div className="h-12 w-72 animate-pulse rounded-lg bg-[#D9C9B1]/60" />
           <div className="grid gap-4 sm:grid-cols-4">
             {[1, 2, 3, 4].map((i) => (
               <div
                 key={i}
-                className="h-28 animate-pulse rounded-xl border border-[#E9E3DC] bg-white"
+                className="h-28 animate-pulse rounded-md border border-[#D9C9B1] bg-[#FFF8EC]"
               />
             ))}
           </div>

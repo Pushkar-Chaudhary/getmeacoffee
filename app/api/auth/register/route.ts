@@ -105,7 +105,7 @@ export async function POST(request: Request) {
         userId: createdUser._id,
         username,
         displayName: name,
-        avatarUrl: "/coffee-still.png",
+        avatarUrl: "/chiya-cup.svg",
         suggestedAmounts: [50, 100, 200, 500],
       });
     } catch (profileError) {

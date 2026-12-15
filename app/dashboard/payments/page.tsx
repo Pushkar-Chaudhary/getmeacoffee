@@ -42,16 +42,15 @@ export default function DashboardPaymentsPage() {
   return (
     <div className="max-w-3xl">
       <h1 className="font-display text-2xl font-semibold text-[#29231F] sm:text-3xl">
-        eSewa donation setup
+        Your eSewa QR at the counter
       </h1>
-      <p className="mt-1.5 text-sm text-[#81766E]">
-        Upload your personal eSewa QR code so supporters can send NPR directly
-        to your account.
+      <p className="mt-1.5 text-sm text-[#756353]">
+        Upload your personal eSewa QR so chiya friends can send NPR directly to you.
       </p>
 
       <Suspense
         fallback={
-          <div className="mt-6 h-80 animate-pulse rounded-xl border border-[#E9E3DC] bg-white" />
+          <div className="mt-6 h-80 animate-pulse rounded-md border border-[#D9C9B1] bg-[#FFF8EC]" />
         }
       >
         <PaymentsLoader />

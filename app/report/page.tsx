@@ -43,11 +43,11 @@ export default function ReportAbusePage() {
 
   return (
     <div className="mx-auto max-w-xl px-4 py-14 sm:px-6">
-      <div className="rounded-xl border border-[#EAE4DC] bg-white p-6 sm:p-8">
+      <div className="rounded-md border border-[#D9C9B1] bg-[#FFF8EC] p-6 sm:p-8">
         <h1 className="font-display text-2xl font-semibold text-[#29231F]">
           Report a concern
         </h1>
-        <p className="mt-2 text-sm text-[#81766E]">
+        <p className="mt-2 text-sm text-[#756353]">
           Flag suspicious pages, impersonation, or policy violations for our
           review team.
         </p>
@@ -82,7 +82,7 @@ export default function ReportAbusePage() {
                 value={creatorUsername}
                 onChange={(e) => setCreatorUsername(e.target.value)}
                 placeholder="e.g. pushkar"
-                className="mt-1.5 w-full rounded-lg border border-[#EAE4DC] bg-[#FAF8F4] px-3.5 py-2.5 text-sm text-[#29231F] focus:border-[#5B3828] focus:bg-white focus:outline-none"
+                className="mt-1.5 w-full rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] px-3.5 py-2.5 text-sm text-[#29231F] focus:border-[#75452B] focus:bg-[#FFF8EC] focus:outline-none"
               />
             </div>
 
@@ -97,7 +97,7 @@ export default function ReportAbusePage() {
                 value={reporterEmail}
                 onChange={(e) => setReporterEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="mt-1.5 w-full rounded-lg border border-[#EAE4DC] bg-[#FAF8F4] px-3.5 py-2.5 text-sm text-[#29231F] focus:border-[#5B3828] focus:bg-white focus:outline-none"
+                className="mt-1.5 w-full rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] px-3.5 py-2.5 text-sm text-[#29231F] focus:border-[#75452B] focus:bg-[#FFF8EC] focus:outline-none"
               />
             </div>
 
@@ -109,7 +109,7 @@ export default function ReportAbusePage() {
                 id="reason"
                 value={reason}
                 onChange={(e) => setReason(e.target.value)}
-                className="mt-1.5 w-full rounded-lg border border-[#EAE4DC] bg-[#FAF8F4] px-3.5 py-2.5 text-sm text-[#29231F] focus:border-[#5B3828] focus:bg-white focus:outline-none"
+                className="mt-1.5 w-full rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] px-3.5 py-2.5 text-sm text-[#29231F] focus:border-[#75452B] focus:bg-[#FFF8EC] focus:outline-none"
               >
                 <option value="Impersonation or fraud">Impersonation or fraud</option>
                 <option value="Suspicious payment activity">Suspicious payment activity</option>
@@ -131,14 +131,14 @@ export default function ReportAbusePage() {
                 value={details}
                 onChange={(e) => setDetails(e.target.value)}
                 placeholder="Describe what happened..."
-                className="mt-1.5 w-full rounded-lg border border-[#EAE4DC] bg-[#FAF8F4] px-3.5 py-2.5 text-sm text-[#29231F] focus:border-[#5B3828] focus:bg-white focus:outline-none"
+                className="mt-1.5 w-full rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] px-3.5 py-2.5 text-sm text-[#29231F] focus:border-[#75452B] focus:bg-[#FFF8EC] focus:outline-none"
               />
             </div>
 
             <button
               type="submit"
               disabled={submitting}
-              className="w-full rounded-lg bg-[#5B3828] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#492C1E] disabled:opacity-60"
+              className="w-full rounded-lg bg-[#75452B] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#38251D] disabled:opacity-60"
             >
               {submitting ? "Submitting..." : "Submit report"}
             </button>

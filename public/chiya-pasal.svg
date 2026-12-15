@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" fill="none">
+  <defs>
+    <linearGradient id="wall" x1="600" y1="90" x2="600" y2="650" gradientUnits="userSpaceOnUse"><stop stop-color="#F1D8B7"/><stop offset="1" stop-color="#D9B58C"/></linearGradient>
+    <linearGradient id="wood" x1="600" y1="370" x2="600" y2="650" gradientUnits="userSpaceOnUse"><stop stop-color="#895533"/><stop offset="1" stop-color="#56331F"/></linearGradient>
+    <pattern id="awning" width="120" height="30" patternUnits="userSpaceOnUse"><path fill="#A3422D" d="M0 0h60v30H0z"/><path fill="#F7E9D1" d="M60 0h60v30H60z"/></pattern>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="13" stdDeviation="12" flood-color="#38251D" flood-opacity=".22"/></filter>
+  </defs>
+  <rect width="1200" height="720" rx="28" fill="#E9D3B6"/>
+  <path d="M0 544c160-35 300 33 446 8 165-28 317-31 467-2 127 25 212-4 287-21v191H0V544Z" fill="#C9A67B"/>
+  <circle cx="1010" cy="112" r="44" fill="#F1C978" opacity=".85"/>
+  <path d="M0 591h1200v129H0z" fill="#AF885F"/>
+  <path d="M0 630c240-22 417 11 653-8 224-18 375 10 547-4" stroke="#D3B48D" stroke-width="5" opacity=".6"/>
+  <g filter="url(#shadow)">
+    <path d="M178 247 300 118h600l122 129H178Z" fill="#56331F"/>
+    <path d="M222 232 322 139h556l100 93H222Z" fill="#8D4D30"/>
+    <path d="M257 233h686v47H257z" fill="url(#awning)"/>
+    <path d="M257 280c0 28 58 28 58 0 0 28 58 28 58 0 0 28 58 28 58 0 0 28 58 28 58 0 0 28 58 28 58 0 0 28 58 28 58 0 0 28 58 28 58 0 0 28 58 28 58 0 0 28 58 28 58 0" fill="#F7E9D1" stroke="#8D4D30" stroke-width="3"/>
+    <path d="M298 283h604v284H298z" fill="url(#wall)" stroke="#56331F" stroke-width="12"/>
+    <path d="M378 314h445v57H378z" rx="4" fill="#553A2B"/>
+    <path d="M398 352h405" stroke="#E9D3B6" stroke-width="2" opacity=".35"/>
+    <text x="600" y="353" text-anchor="middle" fill="#F8EBD6" font-family="Georgia,serif" font-size="33" font-style="italic" letter-spacing="2">GET ME CHIYA</text>
+    <path d="M322 395h556v99H322z" fill="#38251D"/>
+    <path d="M349 421h139M349 449h102M735 421h110M735 449h140" stroke="#EAD6B8" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+    <text x="600" y="439" text-anchor="middle" fill="#F1C978" font-family="Georgia,serif" font-size="19" font-style="italic">a little warmth, every day</text>
+    <path d="M281 494h638v78H281z" fill="url(#wood)" stroke="#56331F" stroke-width="10"/>
+    <path d="M309 514h580M309 539h580" stroke="#C28B58" stroke-width="5" opacity=".65"/>
+    <path d="M365 572v63M831 572v63" stroke="#56331F" stroke-width="15"/>
+    <path d="M338 636h78M804 636h78" stroke="#56331F" stroke-width="14" stroke-linecap="round"/>
+  </g>
+  <g>
+    <path d="M480 484c2-25 18-39 41-41h64c26 1 43 18 45 41l-7 18H487l-7-18Z" fill="#C9CED0" stroke="#56331F" stroke-width="5"/>
+    <path d="M504 443c4-20 28-31 59-31 32 0 53 11 57 31" stroke="#56331F" stroke-width="5"/>
+    <path d="M512 440c-8-13 11-18 3-32m36 32c-8-13 11-18 3-32m35 32c-8-13 11-18 3-32" stroke="#FFF1D8" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+    <path d="M626 456h15c15 0 15 21 0 21h-16" stroke="#56331F" stroke-width="5"/>
+    <path d="M503 482h111" stroke="#A3422D" stroke-width="4"/>
+  </g>
+  <g fill="#F3D28A" stroke="#7A4C2F" stroke-width="3">
+    <path d="M287 200v-37c0-17 25-17 25 0v37"/><path d="M888 200v-37c0-17 25-17 25 0v37"/>
+  </g>
+  <path d="M299 180c-10-17 12-20 4-34m596 34c-10-17 12-20 4-34" stroke="#FFF1D8" stroke-width="4" stroke-linecap="round"/>
+  <g fill="#F1C978"><circle cx="239" cy="101" r="4"/><circle cx="975" cy="184" r="5"/><circle cx="1029" cy="298" r="3"/><circle cx="171" cy="377" r="4"/></g>
+  <path d="M140 573h92v21h-92z" fill="#75452B"/><path d="M150 594v48m73-48v48" stroke="#56331F" stroke-width="10"/><path d="M150 590h73" stroke="#D7AA73" stroke-width="5"/>
+  <path d="M973 573h92v21h-92z" fill="#75452B"/><path d="M983 594v48m73-48v48" stroke="#56331F" stroke-width="10"/><path d="M983 590h73" stroke="#D7AA73" stroke-width="5"/>
+</svg>

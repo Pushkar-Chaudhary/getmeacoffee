@@ -1,10 +1,9 @@
 import { connection, NextResponse } from "next/server";
 import { connectToDatabase } from "@/lib/db";
 import { PROJECT_CATEGORIES } from "@/lib/constants";
+import { findActiveProjects } from "@/lib/public-directory";
 import { escapeRegex } from "@/lib/security";
 import { CreatorProfile } from "@/models/CreatorProfile";
-import { Project } from "@/models/Project";
-import { User } from "@/models/User";
 
 export async function GET(request: Request) {
   await connection();
@@ -14,11 +13,8 @@ export async function GET(request: Request) {
     const category = url.searchParams.get("category")?.trim() ?? "";
 
     await connectToDatabase();
-    const activeUserIds = await User.find({ accountStatus: "active" }).distinct("_id");
-
     const filter: Record<string, unknown> = {
       status: "published",
-      creatorUserId: { $in: activeUserIds },
     };
 
     if (
@@ -34,13 +30,7 @@ export async function GET(request: Request) {
       filter.$or = [{ title: regex }, { summary: regex }, { description: regex }];
     }
 
-    const projects = await Project.find(filter)
-      .select(
-        "title slug summary coverImage category goalAmountNpr raisedAmountNpr deadline creatorId createdAt"
-      )
-      .sort({ createdAt: -1 })
-      .limit(48)
-      .lean();
+    const projects = await findActiveProjects(filter);
 
     const creatorIds = Array.from(
       new Set(projects.map((p) => p.creatorId.toString()))

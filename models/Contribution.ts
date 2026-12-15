@@ -14,6 +14,7 @@ export interface IContribution extends Document {
   amount: number;
   currency: "NPR";
   transactionRef: string;
+  statusTokenHash?: string | null;
   message: string;
   isAnonymous: boolean;
   screenshotKey?: string | null;
@@ -78,6 +79,12 @@ const ContributionSchema = new Schema<IContribution>(
       uppercase: true,
       minlength: 4,
       maxlength: 64,
+    },
+    statusTokenHash: {
+      type: String,
+      default: null,
+      select: false,
+      trim: true,
     },
     message: {
       type: String,

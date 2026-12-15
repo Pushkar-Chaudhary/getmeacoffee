@@ -26,7 +26,7 @@ const monoFont = JetBrains_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#4c3428",
+  themeColor: "#38251D",
   width: "device-width",
   initialScale: 1,
 };
@@ -106,7 +106,7 @@ export default function RootLayout({
         <SessionWrapper>
           <Suspense
             fallback={
-              <div className="h-[69px] border-b border-[#E9E3DC] bg-[#FAF8F4]" />
+              <div className="h-[69px] border-b border-[#D9C9B1] bg-[#F3E8D3]" />
             }
           >
             <Navbar />

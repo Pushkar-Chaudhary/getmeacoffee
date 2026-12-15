@@ -15,7 +15,7 @@ async function ProfileLoader() {
     displayName: profile?.displayName ?? user.name,
     headline: profile?.headline ?? "",
     bio: profile?.bio ?? "",
-    avatarUrl: profile?.avatarUrl ?? "/coffee-still.png",
+    avatarUrl: profile?.avatarUrl ?? "/chiya-cup.svg",
     supportMessage:
       profile?.supportMessage ??
       "Thank you for sending me a little chiya and supporting my independent work.",
@@ -47,16 +47,15 @@ export default function DashboardProfilePage() {
   return (
     <div className="max-w-3xl">
       <h1 className="font-display text-2xl font-semibold text-[#29231F] sm:text-3xl">
-        Creator profile
+        Your tea shop sign
       </h1>
-      <p className="mt-1.5 text-sm text-[#81766E]">
-        Customize how visitors see your page, biography, and suggested NPR
-        amounts.
+      <p className="mt-1.5 text-sm text-[#756353]">
+        Set the name, story, and cup amounts visitors see when they stop by.
       </p>
 
       <Suspense
         fallback={
-          <div className="mt-6 h-96 animate-pulse rounded-xl border border-[#EAE4DC] bg-white" />
+          <div className="mt-6 h-96 animate-pulse rounded-md border border-[#D9C9B1] bg-[#FFF8EC]" />
         }
       >
         <ProfileLoader />

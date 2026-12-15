@@ -23,10 +23,10 @@ async function DashboardHeaderGuard() {
 
 export default function DashboardLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="min-h-[calc(100vh-140px)] bg-[#FAF8F4]">
+    <div className="min-h-[calc(100vh-140px)] bg-[#F3E8D3]">
       <Suspense
         fallback={
-          <div className="h-14 border-b border-[#EAE4DC] bg-white" />
+          <div className="h-14 border-b border-[#D9C9B1] bg-[#FFF8EC]" />
         }
       >
         <DashboardHeaderGuard />

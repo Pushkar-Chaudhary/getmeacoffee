@@ -90,7 +90,7 @@ export async function PATCH(
     existing.slug = parsed.data.slug;
     existing.summary = parsed.data.summary;
     existing.description = parsed.data.description;
-    existing.coverImage = parsed.data.coverImage || "/coffee-still.png";
+    existing.coverImage = parsed.data.coverImage || "/chiya-cup.svg";
     existing.category = parsed.data.category;
     existing.goalAmountNpr = parsed.data.goalAmountNpr;
     existing.deadline = parsed.data.deadline ? new Date(parsed.data.deadline) : null;

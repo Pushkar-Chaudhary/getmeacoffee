@@ -1,8 +1,8 @@
 import { connection, NextResponse } from "next/server";
 import { connectToDatabase } from "@/lib/db";
 import { escapeRegex } from "@/lib/security";
-import { CREATOR_CATEGORIES, CreatorProfile } from "@/models/CreatorProfile";
-import { User } from "@/models/User";
+import { findActiveCreators } from "@/lib/public-directory";
+import { CREATOR_CATEGORIES } from "@/models/CreatorProfile";
 
 export async function GET(request: Request) {
   await connection();
@@ -13,10 +13,8 @@ export async function GET(request: Request) {
 
     await connectToDatabase();
 
-    const activeUserIds = await User.find({ accountStatus: "active" }).distinct("_id");
     const filter: Record<string, unknown> = {
       isPublic: true,
-      userId: { $in: activeUserIds },
     };
 
     if (
@@ -32,11 +30,7 @@ export async function GET(request: Request) {
       filter.$or = [{ displayName: regex }, { username: regex }, { headline: regex }];
     }
 
-    const creators = await CreatorProfile.find(filter)
-      .select("username displayName headline bio avatarUrl category availabilityStatus suggestedAmounts featured")
-      .sort({ featured: -1, createdAt: -1 })
-      .limit(48)
-      .lean();
+    const creators = await findActiveCreators(filter);
 
     return NextResponse.json({ creators });
   } catch (error) {

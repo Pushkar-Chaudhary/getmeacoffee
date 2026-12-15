@@ -33,7 +33,7 @@ export default function VerifyEmailBanner({ email }: { email: string }) {
   }
 
   return (
-    <div className="mb-6 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3.5 text-sm text-amber-950">
+    <div className="mb-6 rounded-md border border-amber-200 bg-amber-50 px-4 py-3.5 text-sm text-amber-950">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div className="flex items-start gap-2.5">
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" />
@@ -49,13 +49,13 @@ export default function VerifyEmailBanner({ email }: { email: string }) {
             type="button"
             onClick={handleResend}
             disabled={sending}
-            className="rounded-lg border border-amber-300 bg-white px-3 py-1.5 text-xs font-medium text-amber-950 hover:bg-amber-100 disabled:opacity-60"
+            className="rounded-lg border border-amber-300 bg-[#FFF8EC] px-3 py-1.5 text-xs font-medium text-amber-950 hover:bg-amber-100 disabled:opacity-60"
           >
             {sending ? "Sending..." : "Send OTP"}
           </button>
           <Link
             href={`/verify-email?email=${encodeURIComponent(email)}`}
-            className="rounded-lg bg-[#563B2E] px-3 py-1.5 text-xs font-medium text-white"
+            className="rounded-lg bg-[#75452B] px-3 py-1.5 text-xs font-medium text-white"
           >
             Enter code
           </Link>

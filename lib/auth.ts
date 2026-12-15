@@ -207,7 +207,7 @@ export function getAuthOptions(): NextAuthOptions {
               userId: dbUser._id,
               username,
               displayName: dbUser.name,
-              avatarUrl: dbUser.image || "/coffee-still.png",
+              avatarUrl: dbUser.image || "/chiya-cup.svg",
               suggestedAmounts: [100, 250, 500, 1000],
             });
           }

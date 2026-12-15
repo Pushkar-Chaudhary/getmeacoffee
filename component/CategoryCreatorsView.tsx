@@ -6,8 +6,7 @@ import CreatorsDirectoryClient, {
 } from "@/app/creators/CreatorsDirectoryClient";
 import { CREATOR_CATEGORIES, type CreatorCategory } from "@/lib/constants";
 import { connectToDatabase } from "@/lib/db";
-import { CreatorProfile } from "@/models/CreatorProfile";
-import { User } from "@/models/User";
+import { findActiveCreators } from "@/lib/public-directory";
 
 async function CategoryCreatorsLoader({ category }: { category: CreatorCategory }) {
   await connection();
@@ -15,18 +14,10 @@ async function CategoryCreatorsLoader({ category }: { category: CreatorCategory 
 
   try {
     await connectToDatabase();
-    const activeUsers = await User.find({ accountStatus: "active" }).distinct("_id");
-    const docs = await CreatorProfile.find({
+    const docs = await findActiveCreators({
       isPublic: true,
       category,
-      userId: { $in: activeUsers },
-    })
-      .select(
-        "username displayName headline bio avatarUrl category availabilityStatus suggestedAmounts"
-      )
-      .sort({ featured: -1, createdAt: -1 })
-      .limit(48)
-      .lean();
+    });
 
     initialCreators = docs.map((d) => ({
       username: d.username,
@@ -65,15 +56,15 @@ export default function CategoryCreatorsView({
   return (
     <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
       <div className="max-w-2xl">
-        <p className="text-xs font-semibold uppercase tracking-widest text-[#A67C5B]">
+        <p className="text-xs font-semibold uppercase tracking-widest text-[#B86F48]">
           {eyebrow}
         </p>
         <h1 className="font-display mt-2 text-3xl font-semibold tracking-tight text-[#29231F] sm:text-4xl">
           {title}
         </h1>
-        <p className="mt-3 text-sm leading-relaxed text-[#81766E] sm:text-base">
+        <p className="mt-3 text-sm leading-relaxed text-[#756353] sm:text-base">
           {description}{" "}
-          <Link href="/creators" className="text-[#563B2E] underline underline-offset-4">
+          <Link href="/creators" className="text-[#75452B] underline underline-offset-4">
             Browse all creators
           </Link>
           .
@@ -86,7 +77,7 @@ export default function CategoryCreatorsView({
             {[1, 2, 3].map((i) => (
               <div
                 key={i}
-                className="h-44 animate-pulse rounded-xl border border-[#E9E3DC] bg-white"
+                className="h-44 animate-pulse rounded-md border border-[#D9C9B1] bg-[#FFF8EC]"
               />
             ))}
           </div>

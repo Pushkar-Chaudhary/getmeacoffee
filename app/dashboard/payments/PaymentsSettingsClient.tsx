@@ -102,8 +102,8 @@ export default function PaymentsSettingsClient({
   return (
     <form onSubmit={handleSave} className="mt-6 space-y-6">
       {!emailVerified && (
-        <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950">
-          Verify your email address before configuring eSewa donations.
+        <div className="rounded-md border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950">
+          Verify your email address before putting your QR on the counter.
         </div>
       )}
 
@@ -124,14 +124,14 @@ export default function PaymentsSettingsClient({
         </div>
       )}
 
-      <div className="rounded-xl border border-[#E9E3DC] bg-white p-6 space-y-5">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E9E3DC] pb-4">
+      <div className="rounded-md border border-[#D9C9B1] bg-[#FFF8EC] p-6 space-y-5">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D9C9B1] pb-4">
           <div>
             <h2 className="font-display text-lg font-semibold text-[#29231F]">
-              Personal eSewa QR setup
+              eSewa QR at your counter
             </h2>
-            <p className="mt-1 text-xs text-[#81766E]">
-              Supporters scan your personal eSewa QR and pay you directly—no
+            <p className="mt-1 text-xs text-[#756353]">
+              Chiya friends scan your personal eSewa QR and pay you directly—no
               merchant account or PAN required.
             </p>
           </div>
@@ -148,17 +148,17 @@ export default function PaymentsSettingsClient({
 
         {/* QR Upload + Preview */}
         <div className="grid gap-6 sm:grid-cols-[200px_1fr] sm:items-start">
-          <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-[#E9E3DC] bg-[#FAF8F4] p-4">
+          <div className="flex flex-col items-center justify-center rounded-md border border-dashed border-[#D9C9B1] bg-[#F3E8D3] p-4">
             {previewUrl ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
                 src={previewUrl}
                 alt="Your eSewa QR code preview"
-                className="h-40 w-40 rounded-lg border border-[#E9E3DC] bg-white object-contain"
+                className="h-40 w-40 rounded-lg border border-[#D9C9B1] bg-[#FFF8EC] object-contain"
               />
             ) : (
-              <div className="flex h-40 w-40 flex-col items-center justify-center text-center text-xs text-[#81766E]">
-                <QrCode className="mb-2 h-8 w-8 text-[#A67C5B]" strokeWidth={1.5} />
+              <div className="flex h-40 w-40 flex-col items-center justify-center text-center text-xs text-[#756353]">
+                <QrCode className="mb-2 h-8 w-8 text-[#B86F48]" strokeWidth={1.5} />
                 <span>No QR uploaded</span>
               </div>
             )}
@@ -168,13 +168,13 @@ export default function PaymentsSettingsClient({
             <p className="text-sm font-medium text-[#29231F]">
               Upload your eSewa QR image
             </p>
-            <p className="text-xs leading-relaxed text-[#81766E]">
+            <p className="text-xs leading-relaxed text-[#756353]">
               Open your eSewa app &rarr; My QR &rarr; Save QR image, then upload
               it here. Accepted formats: PNG, JPG, WEBP (max 2 MB).
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
-              <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[#E9E3DC] bg-[#FAF8F4] px-4 py-2 text-xs font-medium text-[#29231F] hover:border-[#A67C5B]">
+              <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] px-4 py-2 text-xs font-medium text-[#29231F] hover:border-[#B86F48]">
                 <Upload className="h-3.5 w-3.5" />
                 <span>{previewUrl ? "Replace QR image" : "Choose QR image"}</span>
                 <input
@@ -189,7 +189,7 @@ export default function PaymentsSettingsClient({
                 <button
                   type="button"
                   onClick={handleRemoveQr}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#E9E3DC] bg-white px-3 py-2 text-xs font-medium text-red-700 hover:bg-red-50"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#D9C9B1] bg-[#FFF8EC] px-3 py-2 text-xs font-medium text-red-700 hover:bg-red-50"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                   <span>Remove QR</span>
@@ -214,7 +214,7 @@ export default function PaymentsSettingsClient({
               value={accountHolderName}
               onChange={(e) => setAccountHolderName(e.target.value)}
               placeholder="Pushkar Adhikari"
-              className="mt-1.5 w-full rounded-lg border border-[#E9E3DC] bg-[#FAF8F4] px-3.5 py-2.5 text-sm text-[#29231F] focus:border-[#563B2E] focus:bg-white focus:outline-none"
+              className="mt-1.5 w-full rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] px-3.5 py-2.5 text-sm text-[#29231F] focus:border-[#75452B] focus:bg-[#FFF8EC] focus:outline-none"
             />
           </div>
 
@@ -233,9 +233,9 @@ export default function PaymentsSettingsClient({
                 setEsewaPhone(e.target.value.replace(/\D/g, "").slice(0, 10))
               }
               placeholder="98XXXXXXXX"
-              className="mt-1.5 w-full rounded-lg border border-[#E9E3DC] bg-[#FAF8F4] px-3.5 py-2.5 text-sm text-[#29231F] focus:border-[#563B2E] focus:bg-white focus:outline-none"
+              className="mt-1.5 w-full rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] px-3.5 py-2.5 text-sm text-[#29231F] focus:border-[#75452B] focus:bg-[#FFF8EC] focus:outline-none"
             />
-            <p className="mt-1 text-xs text-[#81766E]">
+            <p className="mt-1 text-xs text-[#756353]">
               10-digit Nepal mobile number starting with 98 or 97.
             </p>
           </div>
@@ -246,9 +246,9 @@ export default function PaymentsSettingsClient({
             type="checkbox"
             checked={isEnabled}
             onChange={(e) => setIsEnabled(e.target.checked)}
-            className="h-4 w-4 rounded accent-[#563B2E]"
+            className="h-4 w-4 rounded accent-[#75452B]"
           />
-          <span>Enable eSewa donations on my public creator page</span>
+          <span>Show my eSewa QR on the public tea-shop page</span>
         </label>
       </div>
 
@@ -256,7 +256,7 @@ export default function PaymentsSettingsClient({
         <button
           type="submit"
           disabled={saving || !emailVerified}
-          className="rounded-lg bg-[#563B2E] px-6 py-2.5 text-sm font-medium text-white hover:bg-[#462F24] disabled:cursor-not-allowed disabled:opacity-60"
+          className="rounded-lg bg-[#75452B] px-6 py-2.5 text-sm font-medium text-white hover:bg-[#38251D] disabled:cursor-not-allowed disabled:opacity-60"
         >
           {saving ? "Saving..." : "Save eSewa settings"}
         </button>

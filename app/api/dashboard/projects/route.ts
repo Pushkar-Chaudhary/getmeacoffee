@@ -82,7 +82,7 @@ export async function POST(request: Request) {
       slug: parsed.data.slug,
       summary: parsed.data.summary,
       description: parsed.data.description,
-      coverImage: parsed.data.coverImage || "/coffee-still.png",
+      coverImage: parsed.data.coverImage || "/chiya-cup.svg",
       category: parsed.data.category,
       goalAmountNpr: parsed.data.goalAmountNpr,
       deadline: deadlineDate,

@@ -61,10 +61,11 @@ The migration copies files and keeps the originals, so it can be rerun safely. D
 ## Scaling notes
 
 - MongoDB-backed limits are consistent across app instances. Keep the app and database in nearby regions and monitor Atlas connections and storage growth.
+- At high request volume, move the fixed-window limiter to a dedicated Redis service to reduce write pressure on MongoDB.
 - Image uploads are limited to 2 MB and are shared across instances through GridFS. For high image traffic or large media volume, move the storage adapter to object storage and a CDN before increasing the upload limit.
 - Creator/project directory endpoints cap each response at 48 entries. Add cursor pagination before growing the directory beyond that cap.
 - eSewa transfers are direct personal transfers. The app records pending confirmations and relies on creators to verify them; it does not process or automatically reconcile payments.
 
 ## Deployment
 
-Deploy the `donation` directory as a Node.js Next.js application. Set the production environment variables before serving traffic, run the production build in CI, and keep MongoDB backups enabled. After deployment, verify registration email delivery, Google OAuth if enabled, QR upload/display, contribution submission, and creator verification against the live environment.
+Deploy the `donation` directory as a Node.js Next.js application. Set the production environment variables before serving traffic, run the production build in CI, and keep MongoDB backups enabled. After deployment, verify `/api/health`, registration email delivery, Google OAuth if enabled, QR upload/display, contribution submission, and creator verification against the live environment.

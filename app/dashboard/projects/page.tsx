@@ -42,16 +42,15 @@ export default function DashboardProjectsPage() {
   return (
     <div className="max-w-4xl">
       <h1 className="font-display text-2xl font-semibold text-[#29231F] sm:text-3xl">
-        Projects & goals
+        Projects on the menu
       </h1>
-      <p className="mt-1.5 text-sm text-[#81766E]">
-        Create goal-based campaigns for open-source releases, art series, or
-        writing projects.
+      <p className="mt-1.5 text-sm text-[#756353]">
+        Put open-source releases, art series, and writing projects on the menu.
       </p>
 
       <Suspense
         fallback={
-          <div className="mt-6 h-80 animate-pulse rounded-xl border border-[#E9E3DC] bg-white" />
+          <div className="mt-6 h-80 animate-pulse rounded-md border border-[#D9C9B1] bg-[#FFF8EC]" />
         }
       >
         <ProjectsManagerLoader />

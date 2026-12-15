@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { generateRandomToken, hashToken } from "@/lib/security";
 import { connectToDatabase } from "@/lib/db";
 import { checkRateLimit, getIpFromRequest } from "@/lib/rate-limit";
 import { deleteStoredUpload, saveValidatedUpload } from "@/lib/storage";
@@ -145,6 +146,7 @@ export async function POST(request: Request) {
         ? "Anonymous Supporter"
         : supporterName.trim();
 
+    const statusToken = generateRandomToken();
     const created = await Contribution.create({
       creatorId: creator._id,
       creatorUserId: creator.userId,
@@ -154,6 +156,7 @@ export async function POST(request: Request) {
       amount,
       currency: "NPR",
       transactionRef,
+      statusTokenHash: hashToken(statusToken),
       message,
       isAnonymous: isAnonymous || !supporterName.trim(),
       screenshotKey: savedScreenshotKey,
@@ -168,6 +171,7 @@ export async function POST(request: Request) {
           status: created.status,
           amount: created.amount,
           transactionRef: created.transactionRef,
+          statusToken,
         },
         message:
           "Donation confirmation submitted as PENDING. The creator will verify receipt in their eSewa account.",

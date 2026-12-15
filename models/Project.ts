@@ -83,7 +83,7 @@ const ProjectSchema = new Schema<IProject>(
     },
     coverImage: {
       type: String,
-      default: "/coffee-still.png",
+      default: "/chiya-cup.svg",
       trim: true,
       maxlength: 500,
     },
@@ -130,6 +130,8 @@ const ProjectSchema = new Schema<IProject>(
 );
 
 ProjectSchema.index({ status: 1, category: 1, createdAt: -1 });
+ProjectSchema.index({ status: 1, createdAt: -1, _id: -1 });
+ProjectSchema.index({ status: 1, category: 1, createdAt: -1, _id: -1 });
 ProjectSchema.index({ creatorId: 1, status: 1, createdAt: -1 });
 ProjectSchema.index({ creatorUserId: 1, createdAt: -1 });
 

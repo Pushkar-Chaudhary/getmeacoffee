@@ -41,16 +41,15 @@ export default function DashboardContributionsPage() {
   return (
     <div>
       <h1 className="font-display text-2xl font-semibold text-[#29231F] sm:text-3xl">
-        Donations & verification
+        Cups shared & order book
       </h1>
-      <p className="mt-1.5 text-sm text-[#81766E]">
-        Check your eSewa statement for each pending reference number and mark
-        donations as VERIFIED or REJECTED.
+      <p className="mt-1.5 text-sm text-[#756353]">
+        Match each pending reference against your eSewa statement, then confirm the cup or mark it as not received.
       </p>
 
       <Suspense
         fallback={
-          <div className="mt-6 h-72 animate-pulse rounded-xl border border-[#E9E3DC] bg-white" />
+          <div className="mt-6 h-72 animate-pulse rounded-md border border-[#D9C9B1] bg-[#FFF8EC]" />
         }
       >
         <ContributionsLoader />

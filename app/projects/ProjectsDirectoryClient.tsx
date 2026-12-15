@@ -63,20 +63,20 @@ export default function ProjectsDirectoryClient({
         className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center"
       >
         <div className="relative flex-1">
-          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#81766E]" />
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#756353]" />
           <input
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search creative or open-source projects..."
             aria-label="Search projects"
-            className="w-full rounded-lg border border-[#E9E3DC] bg-white py-2.5 pl-10 pr-4 text-sm text-[#29231F] placeholder:text-[#81766E] focus:border-[#563B2E] focus:outline-none"
+            className="w-full rounded-lg border border-[#D9C9B1] bg-[#FFF8EC] py-2.5 pl-10 pr-4 text-sm text-[#29231F] placeholder:text-[#756353] focus:border-[#75452B] focus:outline-none"
           />
         </div>
         <button
           type="submit"
           disabled={loading}
-          className="rounded-lg bg-[#563B2E] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#462F24] disabled:opacity-60"
+          className="rounded-lg bg-[#75452B] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#38251D] disabled:opacity-60"
         >
           {loading ? "Searching..." : "Search"}
         </button>
@@ -95,8 +95,8 @@ export default function ProjectsDirectoryClient({
               }}
               className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors ${
                 active
-                  ? "border-[#563B2E] bg-[#563B2E] text-white"
-                  : "border-[#E9E3DC] bg-white text-[#81766E] hover:border-[#A67C5B] hover:text-[#29231F]"
+                  ? "border-[#75452B] bg-[#75452B] text-white"
+                  : "border-[#D9C9B1] bg-[#FFF8EC] text-[#756353] hover:border-[#B86F48] hover:text-[#29231F]"
               }`}
             >
               {cat}
@@ -106,17 +106,17 @@ export default function ProjectsDirectoryClient({
       </div>
 
       {projects.length === 0 ? (
-        <div className="mt-10 rounded-xl border border-[#E9E3DC] bg-white p-10 text-center">
+        <div className="mt-10 rounded-md border border-[#D9C9B1] bg-[#FFF8EC] p-10 text-center">
           <p className="font-display text-lg font-semibold text-[#29231F]">
             No published projects found
           </p>
-          <p className="mt-2 text-sm text-[#81766E]">
+          <p className="mt-2 text-sm text-[#756353]">
             Try a different category, or launch a goal-based project from your
             creator dashboard.
           </p>
           <Link
             href="/dashboard/projects"
-            className="mt-5 inline-block rounded-lg bg-[#563B2E] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#462F24]"
+            className="mt-5 inline-block rounded-lg bg-[#75452B] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#38251D]"
           >
             Launch a project
           </Link>
@@ -132,35 +132,35 @@ export default function ProjectsDirectoryClient({
               <Link
                 key={proj._id}
                 href={`/projects/${proj.slug}`}
-                className="group flex flex-col justify-between rounded-xl border border-[#E9E3DC] bg-white p-5 transition-colors hover:border-[#A67C5B]"
+                className="group flex flex-col justify-between rounded-md border border-[#D9C9B1] bg-[#FFF8EC] p-5 transition-colors hover:border-[#B86F48]"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="rounded border border-[#E9E3DC] bg-[#FAF8F4] px-2.5 py-0.5 text-[11px] font-medium text-[#563B2E]">
+                    <span className="rounded border border-[#D9C9B1] bg-[#F3E8D3] px-2.5 py-0.5 text-[11px] font-medium text-[#75452B]">
                       {proj.category}
                     </span>
                     {proj.deadline && (
-                      <span className="text-[11px] text-[#81766E]">
+                      <span className="text-[11px] text-[#756353]">
                         Ends {formatDateNp(proj.deadline)}
                       </span>
                     )}
                   </div>
 
-                  <h2 className="font-display mt-3 text-lg font-semibold text-[#29231F] group-hover:text-[#563B2E]">
+                  <h2 className="font-display mt-3 text-lg font-semibold text-[#29231F] group-hover:text-[#75452B]">
                     {proj.title}
                   </h2>
 
                   {proj.summary && (
-                    <p className="mt-2 line-clamp-2 text-sm text-[#81766E]">
+                    <p className="mt-2 line-clamp-2 text-sm text-[#756353]">
                       {proj.summary}
                     </p>
                   )}
                 </div>
 
                 <div className="mt-5">
-                  <div className="h-2 overflow-hidden rounded-full bg-[#FAF8F4]">
+                  <div className="h-2 overflow-hidden rounded-full bg-[#F3E8D3]">
                     <div
-                      className="h-full rounded-full bg-[#563B2E]"
+                      className="h-full rounded-full bg-[#75452B]"
                       style={{ width: `${pct}%` }}
                     />
                   </div>
@@ -168,22 +168,22 @@ export default function ProjectsDirectoryClient({
                     <span className="font-semibold text-[#29231F]">
                       {formatNpr(proj.raisedAmountNpr)}
                     </span>
-                    <span className="text-[#81766E]">
+                    <span className="text-[#756353]">
                       of {formatNpr(proj.goalAmountNpr)} ({pct}%)
                     </span>
                   </div>
 
                   {proj.creator && (
-                    <div className="mt-4 flex items-center gap-2 border-t border-[#E9E3DC] pt-3">
+                    <div className="mt-4 flex items-center gap-2 border-t border-[#D9C9B1] pt-3">
                       <Image
-                        src={proj.creator.avatarUrl || "/coffee-still.png"}
+                        src={proj.creator.avatarUrl || "/chiya-cup.svg"}
                         alt={proj.creator.displayName}
                         width={24}
                         height={24}
                         unoptimized
-                        className="h-6 w-6 rounded-full border border-[#E9E3DC] object-cover"
+                        className="h-6 w-6 rounded-full border border-[#D9C9B1] object-cover"
                       />
-                      <span className="text-xs text-[#81766E]">
+                      <span className="text-xs text-[#756353]">
                         by{" "}
                         <span className="font-medium text-[#29231F]">
                           {proj.creator.displayName}

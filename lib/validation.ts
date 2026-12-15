@@ -112,7 +112,7 @@ export const creatorProfileUpdateSchema = z.object({
     .max(500)
     .refine(isSafeHttpOrRelativeUrl, "Avatar URL must be an http(s) URL or local path.")
     .optional()
-    .default("/coffee-still.png"),
+    .default("/chiya-cup.svg"),
   supportMessage: z.string().trim().max(300).optional().default(""),
   category: z.enum(CREATOR_CATEGORIES).default("Other"),
   availabilityStatus: z.enum(["accepting", "busy", "paused"]).default("accepting"),
@@ -218,7 +218,7 @@ export const projectUpsertSchema = z.object({
     .max(500)
     .refine(isSafeHttpOrRelativeUrl, "Cover image must be a valid http(s) URL or local path.")
     .optional()
-    .default("/coffee-still.png"),
+    .default("/chiya-cup.svg"),
   category: z.enum(PROJECT_CATEGORIES).default("Open-Source"),
   goalAmountNpr: z.coerce
     .number()

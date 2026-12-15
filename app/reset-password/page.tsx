@@ -59,16 +59,16 @@ function ResetPasswordInner() {
 
   return (
     <div className="mx-auto flex min-h-[calc(100vh-140px)] max-w-md items-center px-4 py-14 sm:px-6">
-      <div className="w-full rounded-xl border border-[#E9E3DC] bg-white p-6 sm:p-8">
+      <div className="w-full rounded-md border border-[#D9C9B1] bg-[#FFF8EC] p-6 sm:p-8">
         <h1 className="font-display text-2xl font-semibold text-[#29231F]">
           Reset your password
         </h1>
-        <p className="mt-1.5 text-sm text-[#81766E]">
+        <p className="mt-1.5 text-sm text-[#756353]">
           Enter the 6-digit code sent to your email and choose a new password.
         </p>
 
         {justSent && !error && !done && (
-          <div className="mt-5 rounded-lg border border-[#E9E3DC] bg-[#FAF8F4] px-3.5 py-3 text-sm text-[#563B2E]">
+          <div className="mt-5 rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] px-3.5 py-3 text-sm text-[#75452B]">
             If a verified account matches, a 6-digit reset code was sent (valid
             for 5 minutes).
           </div>
@@ -92,7 +92,7 @@ function ResetPasswordInner() {
             </div>
             <Link
               href="/login?reset=1"
-              className="block w-full rounded-lg bg-[#563B2E] px-4 py-2.5 text-center text-sm font-medium text-white"
+              className="block w-full rounded-lg bg-[#75452B] px-4 py-2.5 text-center text-sm font-medium text-white"
             >
               Go to login
             </Link>
@@ -110,7 +110,7 @@ function ResetPasswordInner() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@gmail.com"
-                className="mt-1.5 w-full rounded-lg border border-[#E9E3DC] bg-[#FAF8F4] px-3.5 py-2.5 text-sm text-[#29231F] focus:border-[#563B2E] focus:bg-white focus:outline-none"
+                className="mt-1.5 w-full rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] px-3.5 py-2.5 text-sm text-[#29231F] focus:border-[#75452B] focus:bg-[#FFF8EC] focus:outline-none"
               />
             </div>
 
@@ -128,7 +128,7 @@ function ResetPasswordInner() {
                 value={otp}
                 onChange={(e) => setOtp(e.target.value.replace(/\D/g, "").slice(0, 6))}
                 placeholder="123456"
-                className="mt-1.5 w-full rounded-lg border border-[#E9E3DC] bg-[#FAF8F4] px-3.5 py-2.5 text-center font-mono text-lg tracking-[0.3em] text-[#29231F] focus:border-[#563B2E] focus:bg-white focus:outline-none"
+                className="mt-1.5 w-full rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] px-3.5 py-2.5 text-center font-mono text-lg tracking-[0.3em] text-[#29231F] focus:border-[#75452B] focus:bg-[#FFF8EC] focus:outline-none"
               />
             </div>
 
@@ -143,7 +143,7 @@ function ResetPasswordInner() {
                 minLength={8}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="mt-1.5 w-full rounded-lg border border-[#E9E3DC] bg-[#FAF8F4] px-3.5 py-2.5 text-sm text-[#29231F] focus:border-[#563B2E] focus:bg-white focus:outline-none"
+                className="mt-1.5 w-full rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] px-3.5 py-2.5 text-sm text-[#29231F] focus:border-[#75452B] focus:bg-[#FFF8EC] focus:outline-none"
               />
             </div>
 
@@ -161,14 +161,14 @@ function ResetPasswordInner() {
                 minLength={8}
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
-                className="mt-1.5 w-full rounded-lg border border-[#E9E3DC] bg-[#FAF8F4] px-3.5 py-2.5 text-sm text-[#29231F] focus:border-[#563B2E] focus:bg-white focus:outline-none"
+                className="mt-1.5 w-full rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] px-3.5 py-2.5 text-sm text-[#29231F] focus:border-[#75452B] focus:bg-[#FFF8EC] focus:outline-none"
               />
             </div>
 
             <button
               type="submit"
               disabled={submitting}
-              className="w-full rounded-lg bg-[#563B2E] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#462F24] disabled:opacity-60"
+              className="w-full rounded-lg bg-[#75452B] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#38251D] disabled:opacity-60"
             >
               {submitting ? "Updating password..." : "Update password"}
             </button>
@@ -184,7 +184,7 @@ export default function ResetPasswordPage() {
     <Suspense
       fallback={
         <div className="mx-auto flex min-h-[calc(100vh-140px)] max-w-md items-center px-4 py-14">
-          <div className="h-72 w-full animate-pulse rounded-xl border border-[#E9E3DC] bg-white" />
+          <div className="h-72 w-full animate-pulse rounded-md border border-[#D9C9B1] bg-[#FFF8EC]" />
         </div>
       }
     >

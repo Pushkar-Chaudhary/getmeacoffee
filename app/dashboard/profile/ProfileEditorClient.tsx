@@ -109,15 +109,15 @@ export default function ProfileEditorClient({
         </div>
       )}
 
-      <div className="rounded-xl border border-[#EAE4DC] bg-white p-6 space-y-5">
+      <div className="rounded-md border border-[#D9C9B1] bg-[#FFF8EC] p-6 space-y-5">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
           <Image
-            src={form.avatarUrl || "/coffee-still.png"}
+            src={form.avatarUrl || "/chiya-cup.svg"}
             alt={form.displayName}
             width={64}
             height={64}
             unoptimized
-            className="h-16 w-16 rounded-full border border-[#EAE4DC] bg-[#FAF8F4] object-cover"
+            className="h-16 w-16 rounded-full border border-[#D9C9B1] bg-[#F3E8D3] object-cover"
           />
           <div className="flex-1">
             <label htmlFor="avatarUrl" className="block text-sm font-medium text-[#29231F]">
@@ -128,8 +128,8 @@ export default function ProfileEditorClient({
               type="text"
               value={form.avatarUrl}
               onChange={(e) => setForm({ ...form, avatarUrl: e.target.value })}
-              placeholder="/coffee-still.png or https://..."
-              className="mt-1.5 w-full rounded-lg border border-[#EAE4DC] bg-[#FAF8F4] px-3.5 py-2 text-sm text-[#29231F] focus:border-[#5B3828] focus:bg-white focus:outline-none"
+              placeholder="/chiya-cup.svg or https://..."
+              className="mt-1.5 w-full rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] px-3.5 py-2 text-sm text-[#29231F] focus:border-[#75452B] focus:bg-[#FFF8EC] focus:outline-none"
             />
           </div>
         </div>
@@ -147,7 +147,7 @@ export default function ProfileEditorClient({
               maxLength={80}
               value={form.displayName}
               onChange={(e) => setForm({ ...form, displayName: e.target.value })}
-              className="mt-1.5 w-full rounded-lg border border-[#EAE4DC] bg-[#FAF8F4] px-3.5 py-2 text-sm text-[#29231F] focus:border-[#5B3828] focus:bg-white focus:outline-none"
+              className="mt-1.5 w-full rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] px-3.5 py-2 text-sm text-[#29231F] focus:border-[#75452B] focus:bg-[#FFF8EC] focus:outline-none"
             />
           </div>
 
@@ -155,8 +155,8 @@ export default function ProfileEditorClient({
             <label htmlFor="username" className="block text-sm font-medium text-[#29231F]">
               Public handle
             </label>
-            <div className="mt-1.5 flex rounded-lg border border-[#EAE4DC] bg-[#FAF8F4] focus-within:border-[#5B3828] focus-within:bg-white">
-              <span className="inline-flex items-center border-r border-[#EAE4DC] px-3 text-xs text-[#81766E]">
+            <div className="mt-1.5 flex rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] focus-within:border-[#75452B] focus-within:bg-[#FFF8EC]">
+              <span className="inline-flex items-center border-r border-[#D9C9B1] px-3 text-xs text-[#756353]">
                 /creator/
               </span>
               <input
@@ -187,7 +187,7 @@ export default function ProfileEditorClient({
               id="category"
               value={form.category}
               onChange={(e) => setForm({ ...form, category: e.target.value })}
-              className="mt-1.5 w-full rounded-lg border border-[#EAE4DC] bg-[#FAF8F4] px-3.5 py-2 text-sm text-[#29231F] focus:border-[#5B3828] focus:outline-none"
+              className="mt-1.5 w-full rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] px-3.5 py-2 text-sm text-[#29231F] focus:border-[#75452B] focus:outline-none"
             >
               {categories.map((cat) => (
                 <option key={cat} value={cat}>
@@ -210,7 +210,7 @@ export default function ProfileEditorClient({
                   availabilityStatus: e.target.value as ProfileEditorData["availabilityStatus"],
                 })
               }
-              className="mt-1.5 w-full rounded-lg border border-[#EAE4DC] bg-[#FAF8F4] px-3.5 py-2 text-sm text-[#29231F] focus:border-[#5B3828] focus:outline-none"
+              className="mt-1.5 w-full rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] px-3.5 py-2 text-sm text-[#29231F] focus:border-[#75452B] focus:outline-none"
             >
               <option value="accepting">Accepting support</option>
               <option value="busy">Heads down building (still accepting)</option>
@@ -230,7 +230,7 @@ export default function ProfileEditorClient({
             value={form.headline}
             onChange={(e) => setForm({ ...form, headline: e.target.value })}
             placeholder="Building open-source Nepali developer tools"
-            className="mt-1.5 w-full rounded-lg border border-[#EAE4DC] bg-[#FAF8F4] px-3.5 py-2 text-sm text-[#29231F] focus:border-[#5B3828] focus:bg-white focus:outline-none"
+            className="mt-1.5 w-full rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] px-3.5 py-2 text-sm text-[#29231F] focus:border-[#75452B] focus:bg-[#FFF8EC] focus:outline-none"
           />
         </div>
 
@@ -245,7 +245,7 @@ export default function ProfileEditorClient({
             value={form.bio}
             onChange={(e) => setForm({ ...form, bio: e.target.value })}
             placeholder="Tell visitors what you are creating and how their support helps."
-            className="mt-1.5 w-full rounded-lg border border-[#EAE4DC] bg-[#FAF8F4] px-3.5 py-2 text-sm text-[#29231F] focus:border-[#5B3828] focus:bg-white focus:outline-none"
+            className="mt-1.5 w-full rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] px-3.5 py-2 text-sm text-[#29231F] focus:border-[#75452B] focus:bg-[#FFF8EC] focus:outline-none"
           />
         </div>
 
@@ -259,7 +259,7 @@ export default function ProfileEditorClient({
             maxLength={300}
             value={form.supportMessage}
             onChange={(e) => setForm({ ...form, supportMessage: e.target.value })}
-            className="mt-1.5 w-full rounded-lg border border-[#EAE4DC] bg-[#FAF8F4] px-3.5 py-2 text-sm text-[#29231F] focus:border-[#5B3828] focus:bg-white focus:outline-none"
+            className="mt-1.5 w-full rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] px-3.5 py-2 text-sm text-[#29231F] focus:border-[#75452B] focus:bg-[#FFF8EC] focus:outline-none"
           />
         </div>
 
@@ -273,7 +273,7 @@ export default function ProfileEditorClient({
             value={amountsInput}
             onChange={(e) => setAmountsInput(e.target.value)}
             placeholder="100, 250, 500, 1000"
-            className="mt-1.5 w-full rounded-lg border border-[#EAE4DC] bg-[#FAF8F4] px-3.5 py-2 text-sm text-[#29231F] focus:border-[#5B3828] focus:bg-white focus:outline-none"
+            className="mt-1.5 w-full rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] px-3.5 py-2 text-sm text-[#29231F] focus:border-[#75452B] focus:bg-[#FFF8EC] focus:outline-none"
           />
         </div>
 
@@ -282,7 +282,7 @@ export default function ProfileEditorClient({
             type="checkbox"
             checked={form.showTotalReceived}
             onChange={(e) => setForm({ ...form, showTotalReceived: e.target.checked })}
-            className="h-4 w-4 rounded accent-[#5B3828]"
+            className="h-4 w-4 rounded accent-[#75452B]"
           />
           <span>Display total verified NPR received on my public page</span>
         </label>
@@ -292,14 +292,14 @@ export default function ProfileEditorClient({
             type="checkbox"
             checked={form.isPublic}
             onChange={(e) => setForm({ ...form, isPublic: e.target.checked })}
-            className="h-4 w-4 rounded accent-[#5B3828]"
+            className="h-4 w-4 rounded accent-[#75452B]"
           />
           <span>List my creator page publicly in the creator directory</span>
         </label>
       </div>
 
       {/* Social Links */}
-      <div className="rounded-xl border border-[#EAE4DC] bg-white p-6">
+      <div className="rounded-md border border-[#D9C9B1] bg-[#FFF8EC] p-6">
         <h2 className="font-display text-lg font-semibold text-[#29231F]">
           Social & project links
         </h2>
@@ -316,7 +316,7 @@ export default function ProfileEditorClient({
             ] as const
           ).map(([key, label]) => (
             <div key={key}>
-              <label htmlFor={`social-${key}`} className="block text-xs font-medium text-[#81766E]">
+              <label htmlFor={`social-${key}`} className="block text-xs font-medium text-[#756353]">
                 {label}
               </label>
               <input
@@ -330,7 +330,7 @@ export default function ProfileEditorClient({
                   })
                 }
                 placeholder="https://..."
-                className="mt-1 w-full rounded-lg border border-[#EAE4DC] bg-[#FAF8F4] px-3 py-2 text-sm text-[#29231F] focus:border-[#5B3828] focus:bg-white focus:outline-none"
+                className="mt-1 w-full rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] px-3 py-2 text-sm text-[#29231F] focus:border-[#75452B] focus:bg-[#FFF8EC] focus:outline-none"
               />
             </div>
           ))}
@@ -341,7 +341,7 @@ export default function ProfileEditorClient({
         <button
           type="submit"
           disabled={saving}
-          className="rounded-lg bg-[#5B3828] px-6 py-2.5 text-sm font-medium text-white hover:bg-[#492C1E] disabled:opacity-60"
+          className="rounded-lg bg-[#75452B] px-6 py-2.5 text-sm font-medium text-white hover:bg-[#38251D] disabled:opacity-60"
         >
           {saving ? "Saving changes..." : "Save profile"}
         </button>

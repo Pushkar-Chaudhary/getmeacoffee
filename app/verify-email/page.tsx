@@ -98,14 +98,14 @@ function VerifyEmailOtpInner() {
 
   return (
     <div className="mx-auto flex min-h-[calc(100vh-140px)] max-w-md items-center px-4 py-14 sm:px-6">
-      <div className="w-full rounded-xl border border-[#E9E3DC] bg-white p-6 sm:p-8">
-        <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#E9E3DC] bg-[#FAF8F4] text-[#563B2E]">
+      <div className="w-full rounded-md border border-[#D9C9B1] bg-[#FFF8EC] p-6 sm:p-8">
+        <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] text-[#75452B]">
           <Mail className="h-5 w-5" strokeWidth={1.75} />
         </div>
         <h1 className="font-display mt-4 text-2xl font-semibold text-[#29231F]">
           Verify your email
         </h1>
-        <p className="mt-1.5 text-sm text-[#81766E]">
+        <p className="mt-1.5 text-sm text-[#756353]">
           Enter the 6-digit code sent to your Gmail address. Codes expire after 5
           minutes.
         </p>
@@ -121,7 +121,7 @@ function VerifyEmailOtpInner() {
         )}
 
         {info && !verified && (
-          <div className="mt-5 rounded-lg border border-[#E9E3DC] bg-[#FAF8F4] px-3.5 py-3 text-sm text-[#563B2E]">
+          <div className="mt-5 rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] px-3.5 py-3 text-sm text-[#75452B]">
             {info}
           </div>
         )}
@@ -134,7 +134,7 @@ function VerifyEmailOtpInner() {
             </div>
             <Link
               href="/login?verified=1"
-              className="block w-full rounded-lg bg-[#563B2E] px-4 py-2.5 text-center text-sm font-medium text-white"
+              className="block w-full rounded-lg bg-[#75452B] px-4 py-2.5 text-center text-sm font-medium text-white"
             >
               Sign in now
             </Link>
@@ -152,7 +152,7 @@ function VerifyEmailOtpInner() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@gmail.com"
-                className="mt-1.5 w-full rounded-lg border border-[#E9E3DC] bg-[#FAF8F4] px-3.5 py-2.5 text-sm text-[#29231F] focus:border-[#563B2E] focus:bg-white focus:outline-none"
+                className="mt-1.5 w-full rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] px-3.5 py-2.5 text-sm text-[#29231F] focus:border-[#75452B] focus:bg-[#FFF8EC] focus:outline-none"
               />
             </div>
 
@@ -170,24 +170,24 @@ function VerifyEmailOtpInner() {
                 value={otp}
                 onChange={(e) => setOtp(e.target.value.replace(/\D/g, "").slice(0, 6))}
                 placeholder="123456"
-                className="mt-1.5 w-full rounded-lg border border-[#E9E3DC] bg-[#FAF8F4] px-3.5 py-3 text-center font-mono text-xl tracking-[0.35em] text-[#29231F] focus:border-[#563B2E] focus:bg-white focus:outline-none"
+                className="mt-1.5 w-full rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] px-3.5 py-3 text-center font-mono text-xl tracking-[0.35em] text-[#29231F] focus:border-[#75452B] focus:bg-[#FFF8EC] focus:outline-none"
               />
             </div>
 
             <button
               type="submit"
               disabled={submitting || otp.length !== 6}
-              className="w-full rounded-lg bg-[#563B2E] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#462F24] disabled:cursor-not-allowed disabled:opacity-60"
+              className="w-full rounded-lg bg-[#75452B] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#38251D] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {submitting ? "Verifying..." : "Verify email"}
             </button>
 
-            <div className="flex items-center justify-between pt-2 text-xs text-[#81766E]">
+            <div className="flex items-center justify-between pt-2 text-xs text-[#756353]">
               <button
                 type="button"
                 onClick={handleResend}
                 disabled={resending || cooldown > 0}
-                className="font-medium text-[#563B2E] hover:underline disabled:cursor-not-allowed disabled:opacity-50"
+                className="font-medium text-[#75452B] hover:underline disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {resending
                   ? "Sending..."
@@ -212,7 +212,7 @@ export default function VerifyEmailPage() {
     <Suspense
       fallback={
         <div className="mx-auto flex min-h-[calc(100vh-140px)] max-w-md items-center px-4 py-14">
-          <div className="h-72 w-full animate-pulse rounded-xl border border-[#E9E3DC] bg-white" />
+          <div className="h-72 w-full animate-pulse rounded-md border border-[#D9C9B1] bg-[#FFF8EC]" />
         </div>
       }
     >

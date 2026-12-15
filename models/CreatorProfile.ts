@@ -82,14 +82,14 @@ const CreatorProfileSchema = new Schema<ICreatorProfile>(
     },
     avatarUrl: {
       type: String,
-      default: "/coffee-still.png",
+      default: "/chiya-cup.svg",
       trim: true,
       maxlength: 500,
     },
     supportMessage: {
       type: String,
       default:
-        "Thank you for buying me a coffee and supporting my independent work.",
+        "Thank you for sharing a cup of chiya and supporting my independent work.",
       trim: true,
       maxlength: 300,
     },
@@ -160,6 +160,13 @@ const CreatorProfileSchema = new Schema<ICreatorProfile>(
 
 CreatorProfileSchema.index({ isPublic: 1, featured: -1, createdAt: -1 });
 CreatorProfileSchema.index({ isPublic: 1, category: 1 });
+CreatorProfileSchema.index({
+  isPublic: 1,
+  category: 1,
+  featured: -1,
+  createdAt: -1,
+  _id: -1,
+});
 
 export function isCreatorEsewaReady(profile: {
   esewaConfig?: Partial<IEsewaQrConfig> | null;

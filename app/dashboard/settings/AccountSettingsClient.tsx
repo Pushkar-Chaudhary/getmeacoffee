@@ -106,7 +106,7 @@ export default function AccountSettingsClient({
       {/* General account */}
       <form
         onSubmit={handleAccountSave}
-        className="rounded-xl border border-[#EAE4DC] bg-white p-6 space-y-5"
+        className="rounded-md border border-[#D9C9B1] bg-[#FFF8EC] p-6 space-y-5"
       >
         <div className="flex items-center justify-between">
           <h2 className="font-display text-lg font-semibold text-[#29231F]">
@@ -148,7 +148,7 @@ export default function AccountSettingsClient({
               minLength={2}
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="mt-1.5 w-full rounded-lg border border-[#EAE4DC] bg-[#FAF8F4] px-3.5 py-2 text-sm text-[#29231F] focus:border-[#5B3828] focus:bg-white focus:outline-none"
+              className="mt-1.5 w-full rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] px-3.5 py-2 text-sm text-[#29231F] focus:border-[#75452B] focus:bg-[#FFF8EC] focus:outline-none"
             />
           </div>
 
@@ -166,7 +166,7 @@ export default function AccountSettingsClient({
               onChange={(e) =>
                 setUsername(e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, ""))
               }
-              className="mt-1.5 w-full rounded-lg border border-[#EAE4DC] bg-[#FAF8F4] px-3.5 py-2 text-sm text-[#29231F] focus:border-[#5B3828] focus:bg-white focus:outline-none"
+              className="mt-1.5 w-full rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] px-3.5 py-2 text-sm text-[#29231F] focus:border-[#75452B] focus:bg-[#FFF8EC] focus:outline-none"
             />
           </div>
         </div>
@@ -181,7 +181,7 @@ export default function AccountSettingsClient({
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="mt-1.5 w-full rounded-lg border border-[#EAE4DC] bg-[#FAF8F4] px-3.5 py-2 text-sm text-[#29231F] focus:border-[#5B3828] focus:bg-white focus:outline-none"
+            className="mt-1.5 w-full rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] px-3.5 py-2 text-sm text-[#29231F] focus:border-[#75452B] focus:bg-[#FFF8EC] focus:outline-none"
           />
         </div>
 
@@ -191,7 +191,7 @@ export default function AccountSettingsClient({
               type="checkbox"
               checked={emailOnContribution}
               onChange={(e) => setEmailOnContribution(e.target.checked)}
-              className="h-4 w-4 rounded accent-[#5B3828]"
+              className="h-4 w-4 rounded accent-[#75452B]"
             />
             <span>Notify me when I receive a verified contribution</span>
           </label>
@@ -200,7 +200,7 @@ export default function AccountSettingsClient({
               type="checkbox"
               checked={marketingEmails}
               onChange={(e) => setMarketingEmails(e.target.checked)}
-              className="h-4 w-4 rounded accent-[#5B3828]"
+              className="h-4 w-4 rounded accent-[#75452B]"
             />
             <span>Receive occasional Nepal creator platform updates</span>
           </label>
@@ -209,7 +209,7 @@ export default function AccountSettingsClient({
         <button
           type="submit"
           disabled={savingAccount}
-          className="rounded-lg bg-[#5B3828] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#492C1E] disabled:opacity-60"
+          className="rounded-lg bg-[#75452B] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#38251D] disabled:opacity-60"
         >
           {savingAccount ? "Saving..." : "Save account settings"}
         </button>
@@ -218,12 +218,12 @@ export default function AccountSettingsClient({
       {/* Password */}
       <form
         onSubmit={handlePasswordSave}
-        className="rounded-xl border border-[#EAE4DC] bg-white p-6 space-y-4"
+        className="rounded-md border border-[#D9C9B1] bg-[#FFF8EC] p-6 space-y-4"
       >
         <h2 className="font-display text-lg font-semibold text-[#29231F]">
           {initial.hasPassword ? "Change password" : "Set an account password"}
         </h2>
-        <p className="text-xs text-[#81766E]">
+        <p className="text-xs text-[#756353]">
           Updating your password invalidates active sessions on other devices.
         </p>
 
@@ -251,7 +251,7 @@ export default function AccountSettingsClient({
               required
               value={currentPassword}
               onChange={(e) => setCurrentPassword(e.target.value)}
-              className="mt-1.5 w-full rounded-lg border border-[#EAE4DC] bg-[#FAF8F4] px-3.5 py-2 text-sm text-[#29231F] focus:border-[#5B3828] focus:bg-white focus:outline-none"
+              className="mt-1.5 w-full rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] px-3.5 py-2 text-sm text-[#29231F] focus:border-[#75452B] focus:bg-[#FFF8EC] focus:outline-none"
             />
           </div>
         )}
@@ -267,14 +267,14 @@ export default function AccountSettingsClient({
             minLength={8}
             value={newPassword}
             onChange={(e) => setNewPassword(e.target.value)}
-            className="mt-1.5 w-full rounded-lg border border-[#EAE4DC] bg-[#FAF8F4] px-3.5 py-2 text-sm text-[#29231F] focus:border-[#5B3828] focus:bg-white focus:outline-none"
+            className="mt-1.5 w-full rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] px-3.5 py-2 text-sm text-[#29231F] focus:border-[#75452B] focus:bg-[#FFF8EC] focus:outline-none"
           />
         </div>
 
         <button
           type="submit"
           disabled={savingPassword}
-          className="rounded-lg border border-[#5B3828] bg-white px-5 py-2.5 text-sm font-medium text-[#5B3828] hover:bg-[#5B3828] hover:text-white disabled:opacity-60"
+          className="rounded-lg border border-[#75452B] bg-[#FFF8EC] px-5 py-2.5 text-sm font-medium text-[#75452B] hover:bg-[#75452B] hover:text-white disabled:opacity-60"
         >
           {savingPassword ? "Updating..." : "Update password"}
         </button>

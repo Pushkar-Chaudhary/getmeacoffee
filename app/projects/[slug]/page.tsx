@@ -153,13 +153,13 @@ async function ProjectDetailContent({
 
       <div className="grid items-start gap-8 lg:grid-cols-[1.1fr_0.9fr]">
         <div className="space-y-6">
-          <section className="rounded-xl border border-[#E9E3DC] bg-white p-6 sm:p-8">
+          <section className="rounded-md border border-[#D9C9B1] bg-[#FFF8EC] p-6 sm:p-8">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="rounded border border-[#E9E3DC] bg-[#FAF8F4] px-2.5 py-0.5 text-xs font-medium text-[#563B2E]">
+              <span className="rounded border border-[#D9C9B1] bg-[#F3E8D3] px-2.5 py-0.5 text-xs font-medium text-[#75452B]">
                 {project.category}
               </span>
               {project.deadline && (
-                <span className="text-xs text-[#81766E]">
+                <span className="text-xs text-[#756353]">
                   Deadline: {formatDateNp(project.deadline)}
                 </span>
               )}
@@ -170,54 +170,54 @@ async function ProjectDetailContent({
             </h1>
 
             {project.summary && (
-              <p className="mt-2 text-base text-[#81766E]">{project.summary}</p>
+              <p className="mt-2 text-base text-[#756353]">{project.summary}</p>
             )}
 
             <div className="mt-5 flex items-center gap-3">
               <Image
-                src={creator.avatarUrl || "/coffee-still.png"}
+                src={creator.avatarUrl || "/chiya-cup.svg"}
                 alt={`${creator.displayName} avatar`}
                 width={40}
                 height={40}
                 unoptimized
-                className="h-10 w-10 rounded-full border border-[#E9E3DC] object-cover"
+                className="h-10 w-10 rounded-full border border-[#D9C9B1] object-cover"
               />
               <div className="text-sm">
                 <p className="font-medium text-[#29231F]">
                   Created by{" "}
                   <Link
                     href={`/creator/${creator.username}`}
-                    className="text-[#563B2E] underline underline-offset-4"
+                    className="text-[#75452B] underline underline-offset-4"
                   >
                     {creator.displayName}
                   </Link>
                 </p>
-                <p className="text-xs text-[#81766E]">@{creator.username}</p>
+                <p className="text-xs text-[#756353]">@{creator.username}</p>
               </div>
             </div>
 
-            <div className="mt-6 rounded-lg border border-[#E9E3DC] bg-[#FAF8F4] p-4">
+            <div className="mt-6 rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] p-4">
               <div className="flex items-baseline justify-between gap-2">
                 <p className="font-display text-2xl font-semibold text-[#29231F]">
                   {formatNpr(project.raisedAmountNpr)}
                 </p>
-                <p className="text-xs text-[#81766E]">
+                <p className="text-xs text-[#756353]">
                   Goal: {formatNpr(project.goalAmountNpr)} ({pct}%)
                 </p>
               </div>
-              <div className="mt-3 h-2.5 overflow-hidden rounded-full bg-[#E9E3DC]">
+              <div className="mt-3 h-2.5 overflow-hidden rounded-full bg-[#D9C9B1]">
                 <div
-                  className="h-full rounded-full bg-[#563B2E]"
+                  className="h-full rounded-full bg-[#75452B]"
                   style={{ width: `${pct}%` }}
                 />
               </div>
-              <p className="mt-2.5 text-xs text-[#81766E]">
-                Only donations verified by the creator count toward this goal.
+              <p className="mt-2.5 text-xs text-[#756353]">
+                Only cups confirmed by the creator count toward this project.
               </p>
             </div>
 
-            <div className="mt-6 border-t border-[#E9E3DC] pt-5">
-              <h2 className="text-xs font-semibold uppercase tracking-wider text-[#81766E]">
+            <div className="mt-6 border-t border-[#D9C9B1] pt-5">
+              <h2 className="text-xs font-semibold uppercase tracking-wider text-[#756353]">
                 Project story
               </h2>
               <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-[#29231F]/90 sm:text-base">
@@ -226,12 +226,12 @@ async function ProjectDetailContent({
             </div>
           </section>
 
-          <section className="rounded-xl border border-[#E9E3DC] bg-white p-6 sm:p-7">
+          <section className="rounded-md border border-[#D9C9B1] bg-[#FFF8EC] p-6 sm:p-7">
             <h2 className="font-display text-lg font-semibold text-[#29231F]">
               Project updates
             </h2>
             {!project.updates || project.updates.length === 0 ? (
-              <p className="mt-3 text-sm text-[#81766E]">
+              <p className="mt-3 text-sm text-[#756353]">
                 No milestone updates posted yet.
               </p>
             ) : (
@@ -239,13 +239,13 @@ async function ProjectDetailContent({
                 {project.updates.map((u, idx) => (
                   <li
                     key={u._id?.toString() ?? String(idx)}
-                    className="rounded-lg border border-[#E9E3DC] bg-[#FAF8F4] p-4"
+                    className="rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] p-4"
                   >
                     <div className="flex items-baseline justify-between gap-2">
                       <h3 className="text-sm font-semibold text-[#29231F]">
                         {u.title}
                       </h3>
-                      <span className="text-xs text-[#81766E]">
+                      <span className="text-xs text-[#756353]">
                         {formatDateNp(u.createdAt)}
                       </span>
                     </div>
@@ -258,28 +258,28 @@ async function ProjectDetailContent({
             )}
           </section>
 
-          <section className="rounded-xl border border-[#E9E3DC] bg-white p-6 sm:p-7">
+          <section className="rounded-md border border-[#D9C9B1] bg-[#FFF8EC] p-6 sm:p-7">
             <h2 className="font-display text-lg font-semibold text-[#29231F]">
-              Verified project supporters
+              Chiya friends who backed this project
             </h2>
             {verifiedSupporters.length === 0 ? (
-              <p className="mt-3 text-sm text-[#81766E]">
+              <p className="mt-3 text-sm text-[#756353]">
                 Be the first to support this project.
               </p>
             ) : (
-              <ul className="mt-4 divide-y divide-[#E9E3DC]">
+              <ul className="mt-4 divide-y divide-[#D9C9B1]">
                 {verifiedSupporters.map((s) => (
                   <li key={s._id.toString()} className="py-3.5 first:pt-1 last:pb-1">
                     <div className="flex justify-between text-sm">
                       <span className="font-medium text-[#29231F]">
-                        {s.isAnonymous ? "Anonymous Supporter" : s.supporterName}
+                        {s.isAnonymous ? "A quiet chiya friend" : s.supporterName}
                       </span>
-                      <span className="font-semibold text-[#563B2E]">
+                      <span className="font-semibold text-[#75452B]">
                         {formatNpr(s.amount)}
                       </span>
                     </div>
                     {s.message && (
-                      <p className="mt-1 text-xs text-[#81766E]">{s.message}</p>
+                      <p className="mt-1 text-xs text-[#756353]">{s.message}</p>
                     )}
                   </li>
                 ))}
@@ -290,12 +290,12 @@ async function ProjectDetailContent({
 
         <div className="lg:sticky lg:top-24">
           {isExpired ? (
-            <div className="rounded-xl border border-[#E9E3DC] bg-white p-6 text-sm text-[#81766E]">
+            <div className="rounded-md border border-[#D9C9B1] bg-[#FFF8EC] p-6 text-sm text-[#756353]">
               This project&apos;s funding deadline has passed. You can still
               support{" "}
               <Link
                 href={`/creator/${creator.username}`}
-                className="font-medium text-[#563B2E] underline"
+                className="font-medium text-[#75452B] underline"
               >
                 {creator.displayName} directly
               </Link>
@@ -334,8 +334,8 @@ export default function ProjectDetailPage({
       fallback={
         <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
           <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
-            <div className="h-96 animate-pulse rounded-xl border border-[#E9E3DC] bg-white" />
-            <div className="h-96 animate-pulse rounded-xl border border-[#E9E3DC] bg-white" />
+            <div className="h-96 animate-pulse rounded-md border border-[#D9C9B1] bg-[#FFF8EC]" />
+            <div className="h-96 animate-pulse rounded-md border border-[#D9C9B1] bg-[#FFF8EC]" />
           </div>
         </div>
       }

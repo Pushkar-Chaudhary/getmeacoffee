@@ -14,20 +14,20 @@ import { usePathname } from "next/navigation";
 
 const navItems = [
   { href: "/dashboard", label: "Overview", icon: LayoutDashboard },
-  { href: "/dashboard/contributions", label: "Donations", icon: ListOrdered },
+  { href: "/dashboard/contributions", label: "Cups shared", icon: ListOrdered },
   { href: "/dashboard/projects", label: "Projects", icon: FolderKanban },
-  { href: "/dashboard/profile", label: "Profile", icon: UserPen },
+  { href: "/dashboard/profile", label: "Your shop", icon: UserPen },
   { href: "/dashboard/payments", label: "eSewa QR", icon: CreditCard },
-  { href: "/dashboard/settings", label: "Settings", icon: Settings },
+  { href: "/dashboard/settings", label: "Shop settings", icon: Settings },
 ];
 
 export default function DashboardNav({ username }: { username?: string }) {
   const pathname = usePathname();
 
   return (
-    <div className="border-b border-[#E9E3DC] bg-white">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3 sm:px-6">
-        <nav aria-label="Dashboard navigation" className="flex flex-wrap items-center gap-1.5">
+    <div className="border-b border-[#D9C9B1] bg-[#FFF8EC]">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+        <nav aria-label="Tea shop dashboard" className="flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto pb-1">
           {navItems.map((item) => {
             const Icon = item.icon;
             const active =
@@ -39,10 +39,10 @@ export default function DashboardNav({ username }: { username?: string }) {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+                className={`inline-flex shrink-0 items-center gap-2 border-b-2 px-3 py-2 text-xs font-medium transition-colors sm:text-sm ${
                   active
-                    ? "bg-[#563B2E] text-white"
-                    : "text-[#81766E] hover:bg-[#FAF8F4] hover:text-[#29231F]"
+                    ? "border-[#75452B] text-[#75452B]"
+                    : "border-transparent text-[#756353] hover:border-[#B86F48] hover:text-[#29231F]"
                 }`}
               >
                 <Icon className="h-4 w-4" strokeWidth={1.75} />
@@ -55,7 +55,7 @@ export default function DashboardNav({ username }: { username?: string }) {
         {username && (
           <Link
             href={`/creator/${username}`}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#E9E3DC] bg-[#FAF8F4] px-3 py-1.5 text-xs font-medium text-[#563B2E] transition-colors hover:border-[#A67C5B]"
+            className="hidden shrink-0 items-center gap-1.5 border-l border-[#D9C9B1] pl-3 text-xs font-medium text-[#75452B] transition-colors hover:text-[#38251D] sm:inline-flex"
           >
             <span>/creator/{username}</span>
             <ExternalLink className="h-3.5 w-3.5" />

@@ -4,9 +4,8 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { PROJECT_CATEGORIES } from "@/lib/constants";
 import { connectToDatabase } from "@/lib/db";
+import { findActiveProjects } from "@/lib/public-directory";
 import { CreatorProfile } from "@/models/CreatorProfile";
-import { Project } from "@/models/Project";
-import { User } from "@/models/User";
 import ProjectsDirectoryClient, {
   type PublicProjectItem,
 } from "../ProjectsDirectoryClient";
@@ -24,18 +23,10 @@ async function OpenSourceLoader() {
 
   try {
     await connectToDatabase();
-    const activeUsers = await User.find({ accountStatus: "active" }).distinct("_id");
-    const docs = await Project.find({
+    const docs = await findActiveProjects({
       status: "published",
       category: "Open-Source",
-      creatorUserId: { $in: activeUsers },
-    })
-      .select(
-        "title slug summary coverImage category goalAmountNpr raisedAmountNpr deadline creatorId"
-      )
-      .sort({ createdAt: -1 })
-      .limit(48)
-      .lean();
+    });
 
     const creatorIds = Array.from(new Set(docs.map((p) => p.creatorId.toString())));
     const creators = await CreatorProfile.find({ _id: { $in: creatorIds } })
@@ -81,16 +72,16 @@ export default function OpenSourceProjectsPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
       <div className="max-w-2xl">
-        <p className="text-xs font-semibold uppercase tracking-widest text-[#A67C5B]">
+        <p className="text-xs font-semibold uppercase tracking-widest text-[#B86F48]">
           Open-Source Nepal
         </p>
         <h1 className="font-display mt-2 text-3xl font-semibold tracking-tight text-[#29231F] sm:text-4xl">
           Open-source projects in Nepal
         </h1>
-        <p className="mt-3 text-sm leading-relaxed text-[#81766E] sm:text-base">
+        <p className="mt-3 text-sm leading-relaxed text-[#756353] sm:text-base">
           Help Nepali maintainers sustain open-source libraries, Nepali
           language tools, and community infrastructure.{" "}
-          <Link href="/projects" className="text-[#563B2E] underline underline-offset-4">
+          <Link href="/projects" className="text-[#75452B] underline underline-offset-4">
             View all project categories
           </Link>
           .
@@ -103,7 +94,7 @@ export default function OpenSourceProjectsPage() {
             {[1, 2, 3].map((i) => (
               <div
                 key={i}
-                className="h-56 animate-pulse rounded-xl border border-[#E9E3DC] bg-white"
+                className="h-56 animate-pulse rounded-md border border-[#D9C9B1] bg-[#FFF8EC]"
               />
             ))}
           </div>
