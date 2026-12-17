@@ -106,10 +106,10 @@ export default function AccountSettingsClient({
       {/* General account */}
       <form
         onSubmit={handleAccountSave}
-        className="rounded-md border border-[#D9C9B1] bg-[#FFF8EC] p-6 space-y-5"
+        className="rounded-2xl border border-[#EAE6DE] bg-[#FFFFFF] p-6 space-y-5"
       >
         <div className="flex items-center justify-between">
-          <h2 className="font-display text-lg font-semibold text-[#29231F]">
+          <h2 className="font-display text-lg font-semibold text-[#292824]">
             Account & preferences
           </h2>
           <span
@@ -138,7 +138,7 @@ export default function AccountSettingsClient({
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label htmlFor="acc-name" className="block text-sm font-medium text-[#29231F]">
+            <label htmlFor="acc-name" className="block text-sm font-medium text-[#292824]">
               Full name
             </label>
             <input
@@ -148,12 +148,12 @@ export default function AccountSettingsClient({
               minLength={2}
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="mt-1.5 w-full rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] px-3.5 py-2 text-sm text-[#29231F] focus:border-[#75452B] focus:bg-[#FFF8EC] focus:outline-none"
+              className="mt-1.5 w-full rounded-lg border border-[#EAE6DE] bg-[#FBF9F5] px-3.5 py-2 text-sm text-[#292824] focus:border-[#292824] focus:bg-[#FFFFFF] focus:outline-none"
             />
           </div>
 
           <div>
-            <label htmlFor="acc-username" className="block text-sm font-medium text-[#29231F]">
+            <label htmlFor="acc-username" className="block text-sm font-medium text-[#292824]">
               Creator handle
             </label>
             <input
@@ -166,13 +166,13 @@ export default function AccountSettingsClient({
               onChange={(e) =>
                 setUsername(e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, ""))
               }
-              className="mt-1.5 w-full rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] px-3.5 py-2 text-sm text-[#29231F] focus:border-[#75452B] focus:bg-[#FFF8EC] focus:outline-none"
+              className="mt-1.5 w-full rounded-lg border border-[#EAE6DE] bg-[#FBF9F5] px-3.5 py-2 text-sm text-[#292824] focus:border-[#292824] focus:bg-[#FFFFFF] focus:outline-none"
             />
           </div>
         </div>
 
         <div>
-          <label htmlFor="acc-email" className="block text-sm font-medium text-[#29231F]">
+          <label htmlFor="acc-email" className="block text-sm font-medium text-[#292824]">
             Email address
           </label>
           <input
@@ -181,26 +181,26 @@ export default function AccountSettingsClient({
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="mt-1.5 w-full rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] px-3.5 py-2 text-sm text-[#29231F] focus:border-[#75452B] focus:bg-[#FFF8EC] focus:outline-none"
+            className="mt-1.5 w-full rounded-lg border border-[#EAE6DE] bg-[#FBF9F5] px-3.5 py-2 text-sm text-[#292824] focus:border-[#292824] focus:bg-[#FFFFFF] focus:outline-none"
           />
         </div>
 
         <div className="space-y-2.5 pt-1">
-          <label className="flex cursor-pointer items-center gap-2.5 text-sm text-[#29231F]">
+          <label className="flex cursor-pointer items-center gap-2.5 text-sm text-[#292824]">
             <input
               type="checkbox"
               checked={emailOnContribution}
               onChange={(e) => setEmailOnContribution(e.target.checked)}
-              className="h-4 w-4 rounded accent-[#75452B]"
+              className="h-4 w-4 rounded accent-[#292824]"
             />
             <span>Notify me when I receive a verified contribution</span>
           </label>
-          <label className="flex cursor-pointer items-center gap-2.5 text-sm text-[#29231F]">
+          <label className="flex cursor-pointer items-center gap-2.5 text-sm text-[#292824]">
             <input
               type="checkbox"
               checked={marketingEmails}
               onChange={(e) => setMarketingEmails(e.target.checked)}
-              className="h-4 w-4 rounded accent-[#75452B]"
+              className="h-4 w-4 rounded accent-[#292824]"
             />
             <span>Receive occasional Nepal creator platform updates</span>
           </label>
@@ -209,7 +209,7 @@ export default function AccountSettingsClient({
         <button
           type="submit"
           disabled={savingAccount}
-          className="rounded-lg bg-[#75452B] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#38251D] disabled:opacity-60"
+          className="rounded-lg bg-[#292824] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#292824] disabled:opacity-60"
         >
           {savingAccount ? "Saving..." : "Save account settings"}
         </button>
@@ -218,12 +218,12 @@ export default function AccountSettingsClient({
       {/* Password */}
       <form
         onSubmit={handlePasswordSave}
-        className="rounded-md border border-[#D9C9B1] bg-[#FFF8EC] p-6 space-y-4"
+        className="rounded-2xl border border-[#EAE6DE] bg-[#FFFFFF] p-6 space-y-4"
       >
-        <h2 className="font-display text-lg font-semibold text-[#29231F]">
+        <h2 className="font-display text-lg font-semibold text-[#292824]">
           {initial.hasPassword ? "Change password" : "Set an account password"}
         </h2>
-        <p className="text-xs text-[#756353]">
+        <p className="text-xs text-[#68665E]">
           Updating your password invalidates active sessions on other devices.
         </p>
 
@@ -242,7 +242,7 @@ export default function AccountSettingsClient({
 
         {initial.hasPassword && (
           <div>
-            <label htmlFor="curr-pw" className="block text-sm font-medium text-[#29231F]">
+            <label htmlFor="curr-pw" className="block text-sm font-medium text-[#292824]">
               Current password
             </label>
             <input
@@ -251,13 +251,13 @@ export default function AccountSettingsClient({
               required
               value={currentPassword}
               onChange={(e) => setCurrentPassword(e.target.value)}
-              className="mt-1.5 w-full rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] px-3.5 py-2 text-sm text-[#29231F] focus:border-[#75452B] focus:bg-[#FFF8EC] focus:outline-none"
+              className="mt-1.5 w-full rounded-lg border border-[#EAE6DE] bg-[#FBF9F5] px-3.5 py-2 text-sm text-[#292824] focus:border-[#292824] focus:bg-[#FFFFFF] focus:outline-none"
             />
           </div>
         )}
 
         <div>
-          <label htmlFor="new-pw" className="block text-sm font-medium text-[#29231F]">
+          <label htmlFor="new-pw" className="block text-sm font-medium text-[#292824]">
             New password
           </label>
           <input
@@ -267,14 +267,14 @@ export default function AccountSettingsClient({
             minLength={8}
             value={newPassword}
             onChange={(e) => setNewPassword(e.target.value)}
-            className="mt-1.5 w-full rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] px-3.5 py-2 text-sm text-[#29231F] focus:border-[#75452B] focus:bg-[#FFF8EC] focus:outline-none"
+            className="mt-1.5 w-full rounded-lg border border-[#EAE6DE] bg-[#FBF9F5] px-3.5 py-2 text-sm text-[#292824] focus:border-[#292824] focus:bg-[#FFFFFF] focus:outline-none"
           />
         </div>
 
         <button
           type="submit"
           disabled={savingPassword}
-          className="rounded-lg border border-[#75452B] bg-[#FFF8EC] px-5 py-2.5 text-sm font-medium text-[#75452B] hover:bg-[#75452B] hover:text-white disabled:opacity-60"
+          className="rounded-lg border border-[#292824] bg-[#FFFFFF] px-5 py-2.5 text-sm font-medium text-[#292824] hover:bg-[#292824] hover:text-white disabled:opacity-60"
         >
           {savingPassword ? "Updating..." : "Update password"}
         </button>

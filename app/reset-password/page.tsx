@@ -59,16 +59,16 @@ function ResetPasswordInner() {
 
   return (
     <div className="mx-auto flex min-h-[calc(100vh-140px)] max-w-md items-center px-4 py-14 sm:px-6">
-      <div className="w-full rounded-md border border-[#D9C9B1] bg-[#FFF8EC] p-6 sm:p-8">
-        <h1 className="font-display text-2xl font-semibold text-[#29231F]">
+      <div className="w-full rounded-2xl border border-[#EAE6DE] bg-[#FFFFFF] p-6 sm:p-8">
+        <h1 className="font-display text-2xl font-semibold text-[#292824]">
           Reset your password
         </h1>
-        <p className="mt-1.5 text-sm text-[#756353]">
+        <p className="mt-1.5 text-sm text-[#68665E]">
           Enter the 6-digit code sent to your email and choose a new password.
         </p>
 
         {justSent && !error && !done && (
-          <div className="mt-5 rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] px-3.5 py-3 text-sm text-[#75452B]">
+          <div className="mt-5 rounded-lg border border-[#EAE6DE] bg-[#FBF9F5] px-3.5 py-3 text-sm text-[#292824]">
             If a verified account matches, a 6-digit reset code was sent (valid
             for 5 minutes).
           </div>
@@ -92,7 +92,7 @@ function ResetPasswordInner() {
             </div>
             <Link
               href="/login?reset=1"
-              className="block w-full rounded-lg bg-[#75452B] px-4 py-2.5 text-center text-sm font-medium text-white"
+              className="block w-full rounded-lg bg-[#292824] px-4 py-2.5 text-center text-sm font-medium text-white"
             >
               Go to login
             </Link>
@@ -100,7 +100,7 @@ function ResetPasswordInner() {
         ) : (
           <form onSubmit={handleSubmit} className="mt-6 space-y-4">
             <div>
-              <label htmlFor="reset-email" className="block text-sm font-medium text-[#29231F]">
+              <label htmlFor="reset-email" className="block text-sm font-medium text-[#292824]">
                 Email address
               </label>
               <input
@@ -110,12 +110,12 @@ function ResetPasswordInner() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@gmail.com"
-                className="mt-1.5 w-full rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] px-3.5 py-2.5 text-sm text-[#29231F] focus:border-[#75452B] focus:bg-[#FFF8EC] focus:outline-none"
+                className="mt-1.5 w-full rounded-lg border border-[#EAE6DE] bg-[#FBF9F5] px-3.5 py-2.5 text-sm text-[#292824] focus:border-[#292824] focus:bg-[#FFFFFF] focus:outline-none"
               />
             </div>
 
             <div>
-              <label htmlFor="reset-otp" className="block text-sm font-medium text-[#29231F]">
+              <label htmlFor="reset-otp" className="block text-sm font-medium text-[#292824]">
                 6-digit reset code
               </label>
               <input
@@ -128,12 +128,12 @@ function ResetPasswordInner() {
                 value={otp}
                 onChange={(e) => setOtp(e.target.value.replace(/\D/g, "").slice(0, 6))}
                 placeholder="123456"
-                className="mt-1.5 w-full rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] px-3.5 py-2.5 text-center font-mono text-lg tracking-[0.3em] text-[#29231F] focus:border-[#75452B] focus:bg-[#FFF8EC] focus:outline-none"
+                className="mt-1.5 w-full rounded-lg border border-[#EAE6DE] bg-[#FBF9F5] px-3.5 py-2.5 text-center font-mono text-lg tracking-[0.3em] text-[#292824] focus:border-[#292824] focus:bg-[#FFFFFF] focus:outline-none"
               />
             </div>
 
             <div>
-              <label htmlFor="password" className="block text-sm font-medium text-[#29231F]">
+              <label htmlFor="password" className="block text-sm font-medium text-[#292824]">
                 New password
               </label>
               <input
@@ -143,14 +143,14 @@ function ResetPasswordInner() {
                 minLength={8}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="mt-1.5 w-full rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] px-3.5 py-2.5 text-sm text-[#29231F] focus:border-[#75452B] focus:bg-[#FFF8EC] focus:outline-none"
+                className="mt-1.5 w-full rounded-lg border border-[#EAE6DE] bg-[#FBF9F5] px-3.5 py-2.5 text-sm text-[#292824] focus:border-[#292824] focus:bg-[#FFFFFF] focus:outline-none"
               />
             </div>
 
             <div>
               <label
                 htmlFor="confirmPassword"
-                className="block text-sm font-medium text-[#29231F]"
+                className="block text-sm font-medium text-[#292824]"
               >
                 Confirm new password
               </label>
@@ -161,14 +161,14 @@ function ResetPasswordInner() {
                 minLength={8}
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
-                className="mt-1.5 w-full rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] px-3.5 py-2.5 text-sm text-[#29231F] focus:border-[#75452B] focus:bg-[#FFF8EC] focus:outline-none"
+                className="mt-1.5 w-full rounded-lg border border-[#EAE6DE] bg-[#FBF9F5] px-3.5 py-2.5 text-sm text-[#292824] focus:border-[#292824] focus:bg-[#FFFFFF] focus:outline-none"
               />
             </div>
 
             <button
               type="submit"
               disabled={submitting}
-              className="w-full rounded-lg bg-[#75452B] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#38251D] disabled:opacity-60"
+              className="w-full rounded-lg bg-[#292824] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#292824] disabled:opacity-60"
             >
               {submitting ? "Updating password..." : "Update password"}
             </button>
@@ -184,7 +184,7 @@ export default function ResetPasswordPage() {
     <Suspense
       fallback={
         <div className="mx-auto flex min-h-[calc(100vh-140px)] max-w-md items-center px-4 py-14">
-          <div className="h-72 w-full animate-pulse rounded-md border border-[#D9C9B1] bg-[#FFF8EC]" />
+          <div className="h-72 w-full animate-pulse rounded-2xl border border-[#EAE6DE] bg-[#FFFFFF]" />
         </div>
       }
     >

@@ -75,15 +75,15 @@ export default function SignupPage() {
 
   return (
     <div className="mx-auto flex min-h-[calc(100vh-140px)] max-w-md items-center px-4 py-14 sm:px-6">
-      <div className="w-full rounded-md border border-[#D9C9B1] bg-[#FFF8EC] p-6 sm:p-8">
+      <div className="w-full rounded-2xl border border-[#EAE6DE] bg-[#FFFFFF] p-6 sm:p-8">
         <div className="mb-7">
-          <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] text-[#75452B]">
+          <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#EAE6DE] bg-[#FBF9F5] text-[#292824]">
             <CupSoda className="h-5 w-5" strokeWidth={1.75} />
           </div>
-          <h1 className="font-display mt-4 text-2xl font-semibold text-[#29231F]">
+          <h1 className="font-display mt-4 text-2xl font-semibold text-[#292824]">
             Open your tea shop
           </h1>
-          <p className="mt-1.5 text-sm text-[#756353]">
+          <p className="mt-1.5 text-sm text-[#68665E]">
             We’ll send a six-digit note to your email to make sure the keys get to you.
           </p>
         </div>
@@ -110,7 +110,7 @@ export default function SignupPage() {
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label htmlFor="name" className="block text-sm font-medium text-[#29231F]">
+            <label htmlFor="name" className="block text-sm font-medium text-[#292824]">
               Full name
             </label>
             <input
@@ -123,16 +123,16 @@ export default function SignupPage() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Pushkar Adhikari"
-              className="mt-1.5 w-full rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] px-3.5 py-2.5 text-sm text-[#29231F] focus:border-[#75452B] focus:bg-[#FFF8EC] focus:outline-none focus:ring-1 focus:ring-[#75452B]"
+              className="mt-1.5 w-full rounded-lg border border-[#EAE6DE] bg-[#FBF9F5] px-3.5 py-2.5 text-sm text-[#292824] focus:border-[#292824] focus:bg-[#FFFFFF] focus:outline-none focus:ring-1 focus:ring-[#292824]"
             />
           </div>
 
           <div>
-            <label htmlFor="username" className="block text-sm font-medium text-[#29231F]">
+            <label htmlFor="username" className="block text-sm font-medium text-[#292824]">
               Tea-shop handle
             </label>
-            <div className="mt-1.5 flex rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] focus-within:border-[#75452B] focus-within:bg-[#FFF8EC] focus-within:ring-1 focus-within:ring-[#75452B]">
-              <span className="inline-flex items-center border-r border-[#D9C9B1] px-3 text-xs text-[#756353]">
+            <div className="mt-1.5 flex rounded-lg border border-[#EAE6DE] bg-[#FBF9F5] focus-within:border-[#292824] focus-within:bg-[#FFFFFF] focus-within:ring-1 focus-within:ring-[#292824]">
+              <span className="inline-flex items-center border-r border-[#EAE6DE] px-3 text-xs text-[#68665E]">
                 /creator/
               </span>
               <input
@@ -148,16 +148,16 @@ export default function SignupPage() {
                   setUsername(e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, ""))
                 }
                 placeholder="pushkar"
-                className="w-full bg-transparent px-3 py-2.5 text-sm text-[#29231F] focus:outline-none"
+                className="w-full bg-transparent px-3 py-2.5 text-sm text-[#292824] focus:outline-none"
               />
             </div>
-            <p className="mt-1 text-xs text-[#756353]">
+            <p className="mt-1 text-xs text-[#68665E]">
               Lowercase letters, numbers, and single hyphens (3–30 chars).
             </p>
           </div>
 
           <div>
-            <label htmlFor="email" className="block text-sm font-medium text-[#29231F]">
+            <label htmlFor="email" className="block text-sm font-medium text-[#292824]">
               Email address
             </label>
             <input
@@ -169,12 +169,12 @@ export default function SignupPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@gmail.com"
-              className="mt-1.5 w-full rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] px-3.5 py-2.5 text-sm text-[#29231F] focus:border-[#75452B] focus:bg-[#FFF8EC] focus:outline-none focus:ring-1 focus:ring-[#75452B]"
+              className="mt-1.5 w-full rounded-lg border border-[#EAE6DE] bg-[#FBF9F5] px-3.5 py-2.5 text-sm text-[#292824] focus:border-[#292824] focus:bg-[#FFFFFF] focus:outline-none focus:ring-1 focus:ring-[#292824]"
             />
           </div>
 
           <div>
-            <label htmlFor="password" className="block text-sm font-medium text-[#29231F]">
+            <label htmlFor="password" className="block text-sm font-medium text-[#292824]">
               Password
             </label>
             <input
@@ -186,9 +186,9 @@ export default function SignupPage() {
               autoComplete="new-password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="mt-1.5 w-full rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] px-3.5 py-2.5 text-sm text-[#29231F] focus:border-[#75452B] focus:bg-[#FFF8EC] focus:outline-none focus:ring-1 focus:ring-[#75452B]"
+              className="mt-1.5 w-full rounded-lg border border-[#EAE6DE] bg-[#FBF9F5] px-3.5 py-2.5 text-sm text-[#292824] focus:border-[#292824] focus:bg-[#FFFFFF] focus:outline-none focus:ring-1 focus:ring-[#292824]"
             />
-            <p className="mt-1 text-xs text-[#756353]">
+            <p className="mt-1 text-xs text-[#68665E]">
               At least 8 characters including letters and numbers.
             </p>
           </div>
@@ -196,7 +196,7 @@ export default function SignupPage() {
           <div>
             <label
               htmlFor="confirmPassword"
-              className="block text-sm font-medium text-[#29231F]"
+              className="block text-sm font-medium text-[#292824]"
             >
               Confirm password
             </label>
@@ -209,14 +209,14 @@ export default function SignupPage() {
               autoComplete="new-password"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
-              className="mt-1.5 w-full rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] px-3.5 py-2.5 text-sm text-[#29231F] focus:border-[#75452B] focus:bg-[#FFF8EC] focus:outline-none focus:ring-1 focus:ring-[#75452B]"
+              className="mt-1.5 w-full rounded-lg border border-[#EAE6DE] bg-[#FBF9F5] px-3.5 py-2.5 text-sm text-[#292824] focus:border-[#292824] focus:bg-[#FFFFFF] focus:outline-none focus:ring-1 focus:ring-[#292824]"
             />
           </div>
 
           <button
             type="submit"
             disabled={submitting}
-            className="w-full rounded-lg bg-[#75452B] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#38251D] disabled:cursor-not-allowed disabled:opacity-60"
+            className="w-full rounded-lg bg-[#292824] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#292824] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {submitting ? "Sending verification code..." : "Continue & verify email"}
           </button>
@@ -225,36 +225,36 @@ export default function SignupPage() {
         {googleEnabled && (
           <>
             <div className="my-6 flex items-center gap-3">
-              <div className="h-px flex-1 bg-[#D9C9B1]" />
-              <span className="text-xs text-[#756353]">or</span>
-              <div className="h-px flex-1 bg-[#D9C9B1]" />
+              <div className="h-px flex-1 bg-[#EAE6DE]" />
+              <span className="text-xs text-[#68665E]">or</span>
+              <div className="h-px flex-1 bg-[#EAE6DE]" />
             </div>
 
             <button
               type="button"
               onClick={() => signIn("google", { callbackUrl: "/dashboard" })}
-              className="flex w-full items-center justify-center gap-2.5 rounded-lg border border-[#D9C9B1] bg-[#FFF8EC] px-4 py-2.5 text-sm font-medium text-[#29231F] transition-colors hover:border-[#B86F48]"
+              className="flex w-full items-center justify-center gap-2.5 rounded-lg border border-[#EAE6DE] bg-[#FFFFFF] px-4 py-2.5 text-sm font-medium text-[#292824] transition-colors hover:border-[#A54A35]"
             >
               Continue with Google
             </button>
           </>
         )}
 
-        <p className="mt-6 text-center text-xs text-[#756353]">
+        <p className="mt-6 text-center text-xs text-[#68665E]">
           By creating an account, you agree to our{" "}
-          <Link href="/terms" className="underline hover:text-[#29231F]">
+          <Link href="/terms" className="underline hover:text-[#292824]">
             Terms
           </Link>{" "}
           and{" "}
-          <Link href="/privacy" className="underline hover:text-[#29231F]">
+          <Link href="/privacy" className="underline hover:text-[#292824]">
             Privacy Policy
           </Link>
           .
         </p>
 
-        <p className="mt-4 text-center text-sm text-[#756353]">
+        <p className="mt-4 text-center text-sm text-[#68665E]">
           Already verified?{" "}
-          <Link href="/login" className="font-medium text-[#75452B] hover:underline">
+          <Link href="/login" className="font-medium text-[#292824] hover:underline">
             Sign in
           </Link>
         </p>

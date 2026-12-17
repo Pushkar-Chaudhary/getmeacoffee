@@ -40,11 +40,11 @@ export default function ForgotPasswordPage() {
 
   return (
     <div className="mx-auto flex min-h-[calc(100vh-140px)] max-w-md items-center px-4 py-14 sm:px-6">
-      <div className="w-full rounded-md border border-[#D9C9B1] bg-[#FFF8EC] p-6 sm:p-8">
-        <h1 className="font-display text-2xl font-semibold text-[#29231F]">
+      <div className="w-full rounded-2xl border border-[#EAE6DE] bg-[#FFFFFF] p-6 sm:p-8">
+        <h1 className="font-display text-2xl font-semibold text-[#292824]">
           Reset your password
         </h1>
-        <p className="mt-1.5 text-sm text-[#756353]">
+        <p className="mt-1.5 text-sm text-[#68665E]">
           Enter your verified email address. If an account matches, we will send
           a 6-digit reset code.
         </p>
@@ -61,7 +61,7 @@ export default function ForgotPasswordPage() {
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           <div>
-            <label htmlFor="email" className="block text-sm font-medium text-[#29231F]">
+            <label htmlFor="email" className="block text-sm font-medium text-[#292824]">
               Email address
             </label>
             <input
@@ -71,20 +71,20 @@ export default function ForgotPasswordPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@gmail.com"
-              className="mt-1.5 w-full rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] px-3.5 py-2.5 text-sm text-[#29231F] focus:border-[#75452B] focus:bg-[#FFF8EC] focus:outline-none focus:ring-1 focus:ring-[#75452B]"
+              className="mt-1.5 w-full rounded-lg border border-[#EAE6DE] bg-[#FBF9F5] px-3.5 py-2.5 text-sm text-[#292824] focus:border-[#292824] focus:bg-[#FFFFFF] focus:outline-none focus:ring-1 focus:ring-[#292824]"
             />
           </div>
 
           <button
             type="submit"
             disabled={submitting}
-            className="w-full rounded-lg bg-[#75452B] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#38251D] disabled:opacity-60"
+            className="w-full rounded-lg bg-[#292824] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#292824] disabled:opacity-60"
           >
             {submitting ? "Sending code..." : "Send 6-digit reset code"}
           </button>
 
-          <p className="text-center text-sm text-[#756353]">
-            <Link href="/login" className="font-medium text-[#75452B] hover:underline">
+          <p className="text-center text-sm text-[#68665E]">
+            <Link href="/login" className="font-medium text-[#292824] hover:underline">
               Back to login
             </Link>
           </p>

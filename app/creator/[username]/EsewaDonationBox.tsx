@@ -53,8 +53,10 @@ export default function EsewaDonationBox({
   );
   const [customAmount, setCustomAmount] = useState("");
   const [copied, setCopied] = useState(false);
+  const [copyFailed, setCopyFailed] = useState(false);
 
   const [supporterName, setSupporterName] = useState(defaultSupporterName);
+  const [paymentCompleted, setPaymentCompleted] = useState(false);
   const [isAnonymous, setIsAnonymous] = useState(false);
   const [transactionRef, setTransactionRef] = useState("");
   const [message, setMessage] = useState("");
@@ -148,7 +150,11 @@ export default function EsewaDonationBox({
           }
           if (result.status === "REJECTED") {
             setPaymentState("rejected");
-            sessionStorage.removeItem(trackingKey);
+            try {
+              sessionStorage.removeItem(trackingKey);
+            } catch {
+              // Storage can be disabled; the rejected state still displays.
+            }
             return;
           }
         }
@@ -176,13 +182,32 @@ export default function EsewaDonationBox({
 
   async function handleCopyPhone() {
     if (!esewaPhone) return;
+    let copySucceeded = false;
     try {
       await navigator.clipboard.writeText(esewaPhone);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      copySucceeded = true;
     } catch {
-      // Clipboard fallback not needed; user can still select text
+      try {
+        const input = document.createElement("textarea");
+        input.value = esewaPhone;
+        input.setAttribute("readonly", "");
+        input.style.position = "fixed";
+        input.style.opacity = "0";
+        document.body.appendChild(input);
+        input.select();
+        copySucceeded = document.execCommand("copy");
+        input.remove();
+      } catch {
+        copySucceeded = false;
+      }
     }
+
+    setCopied(copySucceeded);
+    setCopyFailed(!copySucceeded);
+    setTimeout(() => {
+      setCopied(false);
+      setCopyFailed(false);
+    }, 2500);
   }
 
   function handleScreenshotChange(e: React.ChangeEvent<HTMLInputElement>) {
@@ -259,6 +284,7 @@ export default function EsewaDonationBox({
       setTransactionRef("");
       setMessage("");
       setScreenshotFile(null);
+      setPaymentCompleted(false);
     } catch {
       setError("Network error while submitting confirmation.");
     } finally {
@@ -267,27 +293,27 @@ export default function EsewaDonationBox({
   }
 
   return (
-    <div className="rounded-md border border-[#D9C9B1] bg-[#FFF8EC] p-6 sm:p-7">
-      <div className="flex items-center justify-between border-b border-[#D9C9B1] pb-4">
+    <div className="rounded-2xl border border-[#EAE6DE] bg-[#FFFFFF] p-6 sm:p-7">
+      <div className="flex items-center justify-between border-b border-[#EAE6DE] pb-4">
         <div>
-          <h2 className="font-display text-xl font-semibold text-[#29231F]">
+          <h2 className="font-display text-xl font-semibold text-[#292824]">
             {projectTitle
               ? `A cup for “${projectTitle}”`
               : `Buy ${creatorDisplayName} a cup of chiya`}
           </h2>
-          <p className="mt-1 text-xs text-[#756353]">
+          <p className="mt-1 text-xs text-[#68665E]">
             A little chai love, sent directly through eSewa.
           </p>
         </div>
-        <CupSoda className="h-5 w-5 text-[#B86F48]" strokeWidth={1.75} />
+        <CupSoda className="h-5 w-5 text-[#A54A35]" strokeWidth={1.75} />
       </div>
 
       {isPaused ? (
-        <div className="mt-5 rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] p-4 text-sm text-[#756353]">
+        <div className="mt-5 rounded-lg border border-[#EAE6DE] bg-[#FBF9F5] p-4 text-sm text-[#68665E]">
           {creatorDisplayName} has put the kettle down for a little while.
         </div>
       ) : !esewaReady || !qrImageUrl ? (
-        <div className="mt-5 rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] p-4 text-sm text-[#756353]">
+        <div className="mt-5 rounded-lg border border-[#EAE6DE] bg-[#FBF9F5] p-4 text-sm text-[#68665E]">
           {creatorDisplayName} has not completed their personal eSewa QR setup
           yet.
         </div>
@@ -295,7 +321,7 @@ export default function EsewaDonationBox({
         <div className="mt-5 space-y-6">
           {/* Step 1: Select amount */}
           <div>
-            <span className="block text-sm font-medium text-[#29231F]">
+            <span className="block text-sm font-medium text-[#292824]">
               1. Choose your cup size
             </span>
             <div className="mt-2 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
@@ -307,12 +333,13 @@ export default function EsewaDonationBox({
                     type="button"
                     onClick={() => {
                       setSelectedPreset(amount);
+                      setPaymentCompleted(false);
                       setError(null);
                     }}
                     className={`rounded-lg border px-3 py-2.5 text-sm font-semibold transition-colors ${
                       active
-                        ? "border-[#75452B] bg-[#75452B] text-white"
-                        : "border-[#D9C9B1] bg-[#F3E8D3] text-[#29231F] hover:border-[#B86F48]"
+                        ? "border-[#292824] bg-[#292824] text-white"
+                        : "border-[#EAE6DE] bg-[#FBF9F5] text-[#292824] hover:border-[#A54A35]"
                     }`}
                   >
                     {formatNpr(amount)}
@@ -324,17 +351,20 @@ export default function EsewaDonationBox({
             <div className="mt-2.5">
               <button
                 type="button"
-                onClick={() => setSelectedPreset("custom")}
+                onClick={() => {
+                  setSelectedPreset("custom");
+                  setPaymentCompleted(false);
+                }}
                 className={`text-xs font-medium underline-offset-4 hover:underline ${
-                  selectedPreset === "custom" ? "text-[#75452B]" : "text-[#756353]"
+                  selectedPreset === "custom" ? "text-[#292824]" : "text-[#68665E]"
                 }`}
               >
                 Or choose another amount
               </button>
 
               {selectedPreset === "custom" && (
-                <div className="mt-2 flex items-center rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] focus-within:border-[#75452B] focus-within:bg-[#FFF8EC]">
-                  <span className="border-r border-[#D9C9B1] px-3 py-2 text-xs font-semibold text-[#756353]">
+                <div className="mt-2 flex items-center rounded-lg border border-[#EAE6DE] bg-[#FBF9F5] focus-within:border-[#292824] focus-within:bg-[#FFFFFF]">
+                  <span className="border-r border-[#EAE6DE] px-3 py-2 text-xs font-semibold text-[#68665E]">
                     NPR
                   </span>
                   <input
@@ -344,10 +374,13 @@ export default function EsewaDonationBox({
                     max={maxContributionNpr}
                     step={1}
                     value={customAmount}
-                    onChange={(e) => setCustomAmount(e.target.value)}
+                    onChange={(e) => {
+                      setCustomAmount(e.target.value);
+                      setPaymentCompleted(false);
+                    }}
                     placeholder={`${minContributionNpr} – ${maxContributionNpr}`}
                     aria-label="Custom amount in Nepali rupees"
-                    className="w-full bg-transparent px-3 py-2 text-sm text-[#29231F] focus:outline-none"
+                    className="w-full bg-transparent px-3 py-2 text-sm text-[#292824] focus:outline-none"
                   />
                 </div>
               )}
@@ -355,34 +388,35 @@ export default function EsewaDonationBox({
           </div>
 
           {/* Step 2: Scan eSewa QR */}
-          <div className="rounded-md border border-[#D9C9B1] bg-[#F3E8D3] p-4">
-            <p className="text-sm font-medium text-[#29231F]">
+          <div className="rounded-md border border-[#EAE6DE] bg-[#FBF9F5] p-4">
+            <p className="text-sm font-medium text-[#292824]">
               2. Scan the QR and send{" "}
-              <span className="font-semibold text-[#75452B]">
+              <span className="font-semibold text-[#292824]">
                 {Number.isInteger(effectiveAmount) && effectiveAmount > 0
                   ? formatNpr(effectiveAmount)
                   : "your chosen amount"}
               </span>
             </p>
 
-            <div className="mt-4 flex flex-col items-center rounded-lg border border-[#D9C9B1] bg-[#FFF8EC] p-4">
+            <div className="mt-4 flex flex-col items-center rounded-lg border border-[#EAE6DE] bg-[#FFFFFF] p-4">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={qrImageUrl}
                 alt={`${creatorDisplayName} personal eSewa QR code`}
                 className="h-56 w-56 max-w-full object-contain sm:h-64 sm:w-64"
               />
-              <p className="mt-3 text-sm font-semibold text-[#29231F]">
+              <p className="mt-3 text-sm font-semibold text-[#292824]">
                 {accountHolderName}
               </p>
               <div className="mt-1.5 flex items-center gap-2">
-                <span className="font-mono text-sm text-[#75452B]">
+                <span className="font-mono text-sm text-[#292824]">
                   {esewaPhone}
                 </span>
                 <button
                   type="button"
                   onClick={handleCopyPhone}
-                  className="inline-flex items-center gap-1 rounded border border-[#D9C9B1] bg-[#F3E8D3] px-2.5 py-1 text-xs font-medium text-[#29231F] hover:border-[#B86F48]"
+                  aria-live="polite"
+                  className="inline-flex items-center gap-1 rounded border border-[#EAE6DE] bg-[#FBF9F5] px-2.5 py-1 text-xs font-medium text-[#292824] hover:border-[#A54A35]"
                 >
                   {copied ? (
                     <>
@@ -392,14 +426,14 @@ export default function EsewaDonationBox({
                   ) : (
                     <>
                       <Copy className="h-3.5 w-3.5" />
-                      <span>Copy number</span>
+                      <span>{copyFailed ? "Select number to copy" : "Copy number"}</span>
                     </>
                   )}
                 </button>
               </div>
             </div>
 
-            <ol className="mt-3.5 list-decimal space-y-1 pl-4 text-xs leading-relaxed text-[#756353]">
+            <ol className="mt-3.5 list-decimal space-y-1 pl-4 text-xs leading-relaxed text-[#68665E]">
               <li>Open eSewa and scan the QR code above.</li>
               <li>
                 Verify the recipient name (<strong>{accountHolderName}</strong>) and
@@ -422,8 +456,8 @@ export default function EsewaDonationBox({
           </div>
 
           {/* Step 3: Confirmation form */}
-          <form onSubmit={handleSubmit} className="space-y-4 border-t border-[#D9C9B1] pt-5">
-            <h3 className="text-sm font-medium text-[#29231F]">
+          <form onSubmit={handleSubmit} className="space-y-4 border-t border-[#EAE6DE] pt-5">
+            <h3 className="text-sm font-medium text-[#292824]">
               3. Leave a note for the tea shop
             </h3>
 
@@ -438,17 +472,17 @@ export default function EsewaDonationBox({
             )}
 
             {paymentState === "pending" && trackedContribution && (
-              <p role="status" aria-live="polite" className="border-y border-[#D9C9B1] py-3 text-sm leading-6 text-[#756353]">
-                {submittedRef ? <>Reference <span className="font-mono text-[#29231F]">{submittedRef}</span> is with {creatorDisplayName} for confirmation.</> : <>Your chiya reference is awaiting a check from {creatorDisplayName}.</>} We’ll keep checking while you’re here.
+              <p role="status" aria-live="polite" className="border-y border-[#EAE6DE] py-3 text-sm leading-6 text-[#68665E]">
+                {submittedRef ? <>Reference <span className="font-mono text-[#292824]">{submittedRef}</span> is with {creatorDisplayName} for confirmation.</> : <>Your chiya reference is awaiting a check from {creatorDisplayName}.</>} We’ll keep checking while you’re here.
               </p>
             )}
             {paymentState === "checking" && (
-              <p role="status" className="border-y border-[#D9C9B1] py-3 text-sm leading-6 text-[#756353]">
+              <p role="status" className="border-y border-[#EAE6DE] py-3 text-sm leading-6 text-[#68665E]">
                 Still waiting for {creatorDisplayName} to confirm. You can leave this page and return later; nothing is marked complete until they verify it.
               </p>
             )}
             {paymentState === "rejected" && (
-              <p role="status" className="border-y border-[#D9C9B1] py-3 text-sm leading-6 text-[#75452B]">
+              <p role="status" className="border-y border-[#EAE6DE] py-3 text-sm leading-6 text-[#292824]">
                 {creatorDisplayName} couldn’t confirm this reference. Please check your eSewa receipt and contact them if something looks wrong.
               </p>
             )}
@@ -456,7 +490,7 @@ export default function EsewaDonationBox({
               showThankYouAnimation ? (
                 <ChiyaThankYou amount={trackedContribution?.amount ?? effectiveAmount} />
               ) : (
-                <p role="status" className="border-y border-[#D9C9B1] py-3 text-sm leading-6 text-[#75452B]">
+                <p role="status" className="border-y border-[#EAE6DE] py-3 text-sm leading-6 text-[#292824]">
                   Dhanyabad for sharing {formatNpr(trackedContribution?.amount ?? effectiveAmount)} of chiya love. This cup was already celebrated.
                 </p>
               )
@@ -464,7 +498,7 @@ export default function EsewaDonationBox({
 
             <div className="grid gap-3.5 sm:grid-cols-2">
               <div>
-                <label htmlFor="supporter-name" className="block text-xs font-medium text-[#29231F]">
+                <label htmlFor="supporter-name" className="block text-xs font-medium text-[#292824]">
                   Name for the note (optional)
                 </label>
                 <input
@@ -475,12 +509,12 @@ export default function EsewaDonationBox({
                   value={isAnonymous ? "" : supporterName}
                   onChange={(e) => setSupporterName(e.target.value)}
                   placeholder="Sita Sharma"
-                  className="mt-1 w-full rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] px-3 py-2 text-sm text-[#29231F] disabled:opacity-50 focus:border-[#75452B] focus:bg-[#FFF8EC] focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-[#EAE6DE] bg-[#FBF9F5] px-3 py-2 text-sm text-[#292824] disabled:opacity-50 focus:border-[#292824] focus:bg-[#FFFFFF] focus:outline-none"
                 />
               </div>
 
               <div>
-                <label htmlFor="tx-ref" className="block text-xs font-medium text-[#29231F]">
+                <label htmlFor="tx-ref" className="block text-xs font-medium text-[#292824]">
                   eSewa transaction ID / ref *
                 </label>
                 <input
@@ -496,23 +530,23 @@ export default function EsewaDonationBox({
                     )
                   }
                   placeholder="e.g. 007ABCD"
-                  className="mt-1 w-full rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] px-3 py-2 font-mono text-sm text-[#29231F] focus:border-[#75452B] focus:bg-[#FFF8EC] focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-[#EAE6DE] bg-[#FBF9F5] px-3 py-2 font-mono text-sm text-[#292824] focus:border-[#292824] focus:bg-[#FFFFFF] focus:outline-none"
                 />
               </div>
             </div>
 
-            <label className="flex cursor-pointer items-center gap-2 text-xs text-[#29231F]">
+            <label className="flex cursor-pointer items-center gap-2 text-xs text-[#292824]">
               <input
                 type="checkbox"
                 checked={isAnonymous}
                 onChange={(e) => setIsAnonymous(e.target.checked)}
-                className="h-4 w-4 rounded accent-[#75452B]"
+                className="h-4 w-4 rounded accent-[#292824]"
               />
               <span>Keep my name off the note</span>
             </label>
 
             <div>
-              <label htmlFor="supporter-msg" className="block text-xs font-medium text-[#29231F]">
+              <label htmlFor="supporter-msg" className="block text-xs font-medium text-[#292824]">
                 Note for {creatorDisplayName} (optional)
               </label>
               <textarea
@@ -522,21 +556,21 @@ export default function EsewaDonationBox({
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="Keep building!"
-                className="mt-1 w-full rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] px-3 py-2 text-sm text-[#29231F] focus:border-[#75452B] focus:bg-[#FFF8EC] focus:outline-none"
+                className="mt-1 w-full rounded-lg border border-[#EAE6DE] bg-[#FBF9F5] px-3 py-2 text-sm text-[#292824] focus:border-[#292824] focus:bg-[#FFFFFF] focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#29231F]">
+              <label className="block text-xs font-medium text-[#292824]">
                 eSewa receipt screenshot (optional, up to 2 MB)
               </label>
-              <label className="mt-1.5 flex cursor-pointer items-center justify-between rounded-lg border border-dashed border-[#D9C9B1] bg-[#F3E8D3] px-3.5 py-2.5 text-xs text-[#756353] hover:border-[#B86F48]">
+              <label className="mt-1.5 flex cursor-pointer items-center justify-between rounded-lg border border-dashed border-[#EAE6DE] bg-[#FBF9F5] px-3.5 py-2.5 text-xs text-[#68665E] hover:border-[#A54A35]">
                 <span className="truncate">
                   {screenshotFile
                     ? screenshotFile.name
                     : "Attach eSewa receipt screenshot"}
                 </span>
-                <Upload className="h-4 w-4 shrink-0 text-[#75452B]" />
+                <Upload className="h-4 w-4 shrink-0 text-[#292824]" />
                 <input
                   type="file"
                   accept="image/png,image/jpeg,image/webp"
@@ -546,22 +580,27 @@ export default function EsewaDonationBox({
               </label>
             </div>
 
+            <label className="flex cursor-pointer items-start gap-2 text-xs leading-5 text-[#292824]">
+              <input
+                type="checkbox"
+                required
+                checked={paymentCompleted}
+                onChange={(e) => setPaymentCompleted(e.target.checked)}
+                className="mt-0.5 h-4 w-4 shrink-0 accent-[#292824]"
+              />
+              <span>I have already sent {formatNpr(effectiveAmount)} to {accountHolderName} using eSewa.</span>
+            </label>
+
             <button
               type="submit"
-              disabled={submitting}
-              className="w-full rounded-lg bg-[#75452B] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#38251D] disabled:opacity-60"
+              disabled={submitting || !paymentCompleted}
+              className="w-full rounded-lg bg-[#292824] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#171715] disabled:cursor-not-allowed disabled:opacity-50"
             >
-              {submitting
-                ? "Submitting confirmation..."
-                : `Send ${
-                    Number.isInteger(effectiveAmount) && effectiveAmount > 0
-                      ? formatNpr(effectiveAmount)
-                      : ""
-                  } chiya`}
+              {submitting ? "Submitting confirmation..." : "Submit payment confirmation"}
             </button>
 
-            <p className="text-center text-[11px] leading-relaxed text-[#756353]">
-              Your eSewa transfer goes directly to {creatorDisplayName}. They’ll confirm it in their tea-shop dashboard; a submitted reference alone never marks a payment as paid.
+            <p className="text-center text-[11px] leading-relaxed text-[#68665E]">
+              This records your transfer for {creatorDisplayName} to verify. It does not make an eSewa payment; scan the QR above to send the money directly.
             </p>
           </form>
         </div>
@@ -578,18 +617,18 @@ function ChiyaThankYou({ amount }: { amount: number }) {
         <path className="cup-steam cup-steam-two" d="M90 50c-9-9 9-13 0-23" />
         <path className="cup-steam cup-steam-three" d="M113 54c-9-9 9-13 0-23" />
         <g className="cup-group">
-          <path d="M44 67h83l-7 47c-1 8-7 13-15 13H67c-8 0-14-5-15-13l-8-47Z" fill="#FFF8EC" stroke="#75452B" strokeWidth="3" />
-          <path d="M127 77h10c23 0 22 35 0 35h-13" fill="none" stroke="#75452B" strokeWidth="7" strokeLinecap="round" />
-          <path d="M49 78h73l-4 31H54l-5-31Z" fill="#B86F48" className="tea-fill" />
+          <path d="M44 67h83l-7 47c-1 8-7 13-15 13H67c-8 0-14-5-15-13l-8-47Z" fill="#FFFFFF" stroke="#292824" strokeWidth="3" />
+          <path d="M127 77h10c23 0 22 35 0 35h-13" fill="none" stroke="#292824" strokeWidth="7" strokeLinecap="round" />
+          <path d="M49 78h73l-4 31H54l-5-31Z" fill="#A54A35" className="tea-fill" />
         </g>
-        <path d="M39 132h104" stroke="#75452B" strokeWidth="3" strokeLinecap="round" />
+        <path d="M39 132h104" stroke="#292824" strokeWidth="3" strokeLinecap="round" />
       </svg>
-      <p className="handwritten mt-1 text-2xl text-[#75452B]">धन्यवाद!</p>
-      <p className="font-display mt-1 text-lg font-medium text-[#29231F]">
+      <p className="handwritten mt-1 text-2xl text-[#292824]">धन्यवाद!</p>
+      <p className="font-display mt-1 text-lg font-medium text-[#292824]">
         Dhanyabad for the cup of chiya.
       </p>
-      <p className="mt-1 text-sm font-semibold text-[#75452B]">{formatNpr(amount)} shared</p>
-      <p className="mx-auto mt-2 max-w-xs text-xs leading-5 text-[#756353]">
+      <p className="mt-1 text-sm font-semibold text-[#292824]">{formatNpr(amount)} shared</p>
+      <p className="mx-auto mt-2 max-w-xs text-xs leading-5 text-[#68665E]">
         You’ve made someone’s day a little warmer.
       </p>
     </div>

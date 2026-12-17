@@ -49,13 +49,13 @@ export default function VerifyEmailBanner({ email }: { email: string }) {
             type="button"
             onClick={handleResend}
             disabled={sending}
-            className="rounded-lg border border-amber-300 bg-[#FFF8EC] px-3 py-1.5 text-xs font-medium text-amber-950 hover:bg-amber-100 disabled:opacity-60"
+            className="rounded-lg border border-amber-300 bg-[#FFFFFF] px-3 py-1.5 text-xs font-medium text-amber-950 hover:bg-amber-100 disabled:opacity-60"
           >
             {sending ? "Sending..." : "Send OTP"}
           </button>
           <Link
             href={`/verify-email?email=${encodeURIComponent(email)}`}
-            className="rounded-lg bg-[#75452B] px-3 py-1.5 text-xs font-medium text-white"
+            className="rounded-lg bg-[#292824] px-3 py-1.5 text-xs font-medium text-white"
           >
             Enter code
           </Link>

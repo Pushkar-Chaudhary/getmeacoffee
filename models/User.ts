@@ -16,6 +16,8 @@ export interface IUser extends Document {
   googleId?: string | null;
   image?: string | null;
   passwordChangedAt?: Date | null;
+  welcomeEmailSentAt?: Date | null;
+  welcomeEmailClaimedAt?: Date | null;
   preferences: {
     emailOnContribution: boolean;
     marketingEmails: boolean;
@@ -77,6 +79,14 @@ const UserSchema = new Schema<IUser>(
       maxlength: 500,
     },
     passwordChangedAt: {
+      type: Date,
+      default: null,
+    },
+    welcomeEmailSentAt: {
+      type: Date,
+      default: null,
+    },
+    welcomeEmailClaimedAt: {
       type: Date,
       default: null,
     },

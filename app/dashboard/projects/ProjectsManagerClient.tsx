@@ -198,13 +198,13 @@ export default function ProjectsManagerClient({
       )}
 
       {/* Existing projects */}
-      <section className="rounded-md border border-[#D9C9B1] bg-[#FFF8EC] p-6">
-        <h2 className="font-display text-lg font-semibold text-[#29231F]">
+      <section className="rounded-2xl border border-[#EAE6DE] bg-[#FFFFFF] p-6">
+        <h2 className="font-display text-lg font-semibold text-[#292824]">
           Your projects
         </h2>
 
         {projects.length === 0 ? (
-          <p className="mt-3 text-sm text-[#756353]">
+          <p className="mt-3 text-sm text-[#68665E]">
             No projects created yet. Use the form below to launch a goal-based
             project campaign.
           </p>
@@ -218,19 +218,19 @@ export default function ProjectsManagerClient({
               return (
                 <li
                   key={proj._id}
-                  className="rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] p-4"
+                  className="rounded-lg border border-[#EAE6DE] bg-[#FBF9F5] p-4"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
                       <div className="flex flex-wrap items-center gap-2">
-                        <h3 className="font-display text-base font-semibold text-[#29231F]">
+                        <h3 className="font-display text-base font-semibold text-[#292824]">
                           {proj.title}
                         </h3>
-                        <span className="rounded-full border border-[#D9C9B1] bg-[#FFF8EC] px-2.5 py-0.5 text-[11px] font-medium capitalize text-[#75452B]">
+                        <span className="rounded-full border border-[#EAE6DE] bg-[#FFFFFF] px-2.5 py-0.5 text-[11px] font-medium capitalize text-[#292824]">
                           {proj.status}
                         </span>
                       </div>
-                      <p className="mt-1 text-xs text-[#756353]">
+                      <p className="mt-1 text-xs text-[#68665E]">
                         {proj.category} · Goal {formatNpr(proj.goalAmountNpr)} · Raised{" "}
                         {formatNpr(proj.raisedAmountNpr)} ({pct}%)
                         {proj.deadline ? ` · Deadline ${formatDateNp(proj.deadline)}` : ""}
@@ -241,7 +241,7 @@ export default function ProjectsManagerClient({
                       {proj.status === "published" && (
                         <Link
                           href={`/projects/${proj.slug}`}
-                          className="inline-flex items-center gap-1 rounded border border-[#D9C9B1] bg-[#FFF8EC] px-2.5 py-1 text-xs font-medium text-[#75452B]"
+                          className="inline-flex items-center gap-1 rounded border border-[#EAE6DE] bg-[#FFFFFF] px-2.5 py-1 text-xs font-medium text-[#292824]"
                         >
                           <span>View</span>
                           <ExternalLink className="h-3 w-3" />
@@ -251,7 +251,7 @@ export default function ProjectsManagerClient({
                         <button
                           type="button"
                           onClick={() => changeStatus(proj._id, "published")}
-                          className="rounded bg-[#75452B] px-2.5 py-1 text-xs font-medium text-white"
+                          className="rounded bg-[#292824] px-2.5 py-1 text-xs font-medium text-white"
                         >
                           Publish
                         </button>
@@ -260,7 +260,7 @@ export default function ProjectsManagerClient({
                         <button
                           type="button"
                           onClick={() => changeStatus(proj._id, "draft")}
-                          className="rounded border border-[#D9C9B1] bg-[#FFF8EC] px-2.5 py-1 text-xs font-medium text-[#29231F]"
+                          className="rounded border border-[#EAE6DE] bg-[#FFFFFF] px-2.5 py-1 text-xs font-medium text-[#292824]"
                         >
                           Unpublish
                         </button>
@@ -269,7 +269,7 @@ export default function ProjectsManagerClient({
                         <button
                           type="button"
                           onClick={() => changeStatus(proj._id, "archived")}
-                          className="rounded border border-[#D9C9B1] bg-[#FFF8EC] px-2.5 py-1 text-xs font-medium text-[#756353]"
+                          className="rounded border border-[#EAE6DE] bg-[#FFFFFF] px-2.5 py-1 text-xs font-medium text-[#68665E]"
                         >
                           Archive
                         </button>
@@ -279,7 +279,7 @@ export default function ProjectsManagerClient({
                         onClick={() =>
                           setNoteTargetId(noteTargetId === proj._id ? null : proj._id)
                         }
-                        className="rounded border border-[#D9C9B1] bg-[#FFF8EC] px-2.5 py-1 text-xs font-medium text-[#75452B]"
+                        className="rounded border border-[#EAE6DE] bg-[#FFFFFF] px-2.5 py-1 text-xs font-medium text-[#292824]"
                       >
                         Post update ({proj.updatesCount})
                       </button>
@@ -289,7 +289,7 @@ export default function ProjectsManagerClient({
                   {noteTargetId === proj._id && (
                     <form
                       onSubmit={handlePostUpdate}
-                      className="mt-4 space-y-3 border-t border-[#D9C9B1] pt-4"
+                      className="mt-4 space-y-3 border-t border-[#EAE6DE] pt-4"
                     >
                       <input
                         type="text"
@@ -299,7 +299,7 @@ export default function ProjectsManagerClient({
                         value={noteTitle}
                         onChange={(e) => setNoteTitle(e.target.value)}
                         placeholder="Update headline"
-                        className="w-full rounded-lg border border-[#D9C9B1] bg-[#FFF8EC] px-3 py-2 text-sm"
+                        className="w-full rounded-lg border border-[#EAE6DE] bg-[#FFFFFF] px-3 py-2 text-sm"
                       />
                       <textarea
                         rows={3}
@@ -309,11 +309,11 @@ export default function ProjectsManagerClient({
                         value={noteBody}
                         onChange={(e) => setNoteBody(e.target.value)}
                         placeholder="Share a small update with your chiya friends..."
-                        className="w-full rounded-lg border border-[#D9C9B1] bg-[#FFF8EC] px-3 py-2 text-sm"
+                        className="w-full rounded-lg border border-[#EAE6DE] bg-[#FFFFFF] px-3 py-2 text-sm"
                       />
                       <button
                         type="submit"
-                        className="rounded-lg bg-[#75452B] px-4 py-2 text-xs font-medium text-white"
+                        className="rounded-lg bg-[#292824] px-4 py-2 text-xs font-medium text-white"
                       >
                         Publish update
                       </button>
@@ -329,12 +329,12 @@ export default function ProjectsManagerClient({
       {/* Create project */}
       <form
         onSubmit={handleCreate}
-        className="rounded-md border border-[#D9C9B1] bg-[#FFF8EC] p-6 space-y-4"
+        className="rounded-2xl border border-[#EAE6DE] bg-[#FFFFFF] p-6 space-y-4"
       >
-        <h2 className="font-display text-lg font-semibold text-[#29231F]">
+        <h2 className="font-display text-lg font-semibold text-[#292824]">
           Launch a new project
         </h2>
-        <p className="text-xs text-[#756353]">
+        <p className="text-xs text-[#68665E]">
           Goal-based project pages let chiya friends contribute toward a specific
           creative milestone or open-source release. Contributions are voluntary
           support, not equity or investment.
@@ -342,7 +342,7 @@ export default function ProjectsManagerClient({
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label htmlFor="proj-title" className="block text-sm font-medium text-[#29231F]">
+            <label htmlFor="proj-title" className="block text-sm font-medium text-[#292824]">
               Project title
             </label>
             <input
@@ -354,12 +354,12 @@ export default function ProjectsManagerClient({
               value={title}
               onChange={(e) => handleTitleChange(e.target.value)}
               placeholder="Nepali Unicode Spellchecker"
-              className="mt-1.5 w-full rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] px-3.5 py-2 text-sm"
+              className="mt-1.5 w-full rounded-lg border border-[#EAE6DE] bg-[#FBF9F5] px-3.5 py-2 text-sm"
             />
           </div>
 
           <div>
-            <label htmlFor="proj-slug" className="block text-sm font-medium text-[#29231F]">
+            <label htmlFor="proj-slug" className="block text-sm font-medium text-[#292824]">
               Project URL slug
             </label>
             <input
@@ -373,19 +373,19 @@ export default function ProjectsManagerClient({
                 setSlug(e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, ""))
               }
               placeholder="nepali-unicode-spellchecker"
-              className="mt-1.5 w-full rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] px-3.5 py-2 text-sm"
+              className="mt-1.5 w-full rounded-lg border border-[#EAE6DE] bg-[#FBF9F5] px-3.5 py-2 text-sm"
             />
           </div>
 
           <div>
-            <label htmlFor="proj-cat" className="block text-sm font-medium text-[#29231F]">
+            <label htmlFor="proj-cat" className="block text-sm font-medium text-[#292824]">
               Category
             </label>
             <select
               id="proj-cat"
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              className="mt-1.5 w-full rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] px-3.5 py-2 text-sm"
+              className="mt-1.5 w-full rounded-lg border border-[#EAE6DE] bg-[#FBF9F5] px-3.5 py-2 text-sm"
             >
               {PROJECT_CATEGORIES.map((c) => (
                 <option key={c} value={c}>
@@ -396,7 +396,7 @@ export default function ProjectsManagerClient({
           </div>
 
           <div>
-            <label htmlFor="proj-goal" className="block text-sm font-medium text-[#29231F]">
+            <label htmlFor="proj-goal" className="block text-sm font-medium text-[#292824]">
               Funding goal (NPR)
             </label>
             <input
@@ -407,12 +407,12 @@ export default function ProjectsManagerClient({
               max={10000000}
               value={goalAmountNpr}
               onChange={(e) => setGoalAmountNpr(e.target.value)}
-              className="mt-1.5 w-full rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] px-3.5 py-2 text-sm"
+              className="mt-1.5 w-full rounded-lg border border-[#EAE6DE] bg-[#FBF9F5] px-3.5 py-2 text-sm"
             />
           </div>
 
           <div>
-            <label htmlFor="proj-deadline" className="block text-sm font-medium text-[#29231F]">
+            <label htmlFor="proj-deadline" className="block text-sm font-medium text-[#292824]">
               Deadline (optional)
             </label>
             <input
@@ -420,12 +420,12 @@ export default function ProjectsManagerClient({
               type="date"
               value={deadline}
               onChange={(e) => setDeadline(e.target.value)}
-              className="mt-1.5 w-full rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] px-3.5 py-2 text-sm"
+              className="mt-1.5 w-full rounded-lg border border-[#EAE6DE] bg-[#FBF9F5] px-3.5 py-2 text-sm"
             />
           </div>
 
           <div>
-            <label htmlFor="proj-cover" className="block text-sm font-medium text-[#29231F]">
+            <label htmlFor="proj-cover" className="block text-sm font-medium text-[#292824]">
               Cover image URL
             </label>
             <input
@@ -433,13 +433,13 @@ export default function ProjectsManagerClient({
               type="text"
               value={coverImage}
               onChange={(e) => setCoverImage(e.target.value)}
-              className="mt-1.5 w-full rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] px-3.5 py-2 text-sm"
+              className="mt-1.5 w-full rounded-lg border border-[#EAE6DE] bg-[#FBF9F5] px-3.5 py-2 text-sm"
             />
           </div>
         </div>
 
         <div>
-          <label htmlFor="proj-summary" className="block text-sm font-medium text-[#29231F]">
+          <label htmlFor="proj-summary" className="block text-sm font-medium text-[#292824]">
             Short summary
           </label>
           <input
@@ -449,12 +449,12 @@ export default function ProjectsManagerClient({
             value={summary}
             onChange={(e) => setSummary(e.target.value)}
             placeholder="One sentence describing what this project delivers."
-            className="mt-1.5 w-full rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] px-3.5 py-2 text-sm"
+            className="mt-1.5 w-full rounded-lg border border-[#EAE6DE] bg-[#FBF9F5] px-3.5 py-2 text-sm"
           />
         </div>
 
         <div>
-          <label htmlFor="proj-desc" className="block text-sm font-medium text-[#29231F]">
+          <label htmlFor="proj-desc" className="block text-sm font-medium text-[#292824]">
             Project details
           </label>
           <textarea
@@ -466,7 +466,7 @@ export default function ProjectsManagerClient({
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             placeholder="Explain what you are building, how funds will be used, and expected milestones..."
-            className="mt-1.5 w-full rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] px-3.5 py-2 text-sm"
+            className="mt-1.5 w-full rounded-lg border border-[#EAE6DE] bg-[#FBF9F5] px-3.5 py-2 text-sm"
           />
         </div>
 
@@ -475,7 +475,7 @@ export default function ProjectsManagerClient({
             value={status}
             onChange={(e) => setStatus(e.target.value as "draft" | "published")}
             aria-label="Initial project visibility"
-            className="rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] px-3.5 py-2 text-sm"
+            className="rounded-lg border border-[#EAE6DE] bg-[#FBF9F5] px-3.5 py-2 text-sm"
           >
             <option value="published">Publish immediately</option>
             <option value="draft">Save as draft</option>
@@ -484,7 +484,7 @@ export default function ProjectsManagerClient({
           <button
             type="submit"
             disabled={submitting || !emailVerified}
-            className="rounded-lg bg-[#75452B] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#38251D] disabled:opacity-60"
+            className="rounded-lg bg-[#292824] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#292824] disabled:opacity-60"
           >
             {submitting ? "Creating..." : "Create project"}
           </button>

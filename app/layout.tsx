@@ -26,7 +26,7 @@ const monoFont = JetBrains_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#38251D",
+  themeColor: "#292824",
   width: "device-width",
   initialScale: 1,
 };
@@ -98,7 +98,7 @@ export default function RootLayout({
       lang="en"
       className={`${displayFont.variable} ${bodyFont.variable} ${monoFont.variable} h-full`}
     >
-      <body className="min-h-screen flex flex-col bg-[#f7f0e4] text-[#35251d]">
+      <body className="min-h-screen flex flex-col bg-[#FBF9F5] text-[#292824]">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
@@ -106,7 +106,7 @@ export default function RootLayout({
         <SessionWrapper>
           <Suspense
             fallback={
-              <div className="h-[69px] border-b border-[#D9C9B1] bg-[#F3E8D3]" />
+              <div className="h-[69px] border-b border-[#EAE6DE] bg-[#FBF9F5]" />
             }
           >
             <Navbar />

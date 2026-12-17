@@ -48,9 +48,9 @@ Set these environment variables in the hosting provider:
 
 Set the same `APP_URL` as the NextAuth callback origin. Add `/api/auth/callback/google` to the Google OAuth client if Google sign-in is enabled. Configure MongoDB Atlas network access for the application host and enable automated backups.
 
-The app stores rate-limit counters in MongoDB with a TTL index and stores uploaded QR images and payment screenshots in a shared GridFS bucket. The database user therefore needs read/write access and permission to create indexes. Per-instance local disk is used only for local development without `MONGODB_URI`; do not mount it as production media storage.
+The app stores rate-limit counters in MongoDB with a TTL index and stores uploaded QR images, profile photos, and payment screenshots in a shared GridFS bucket. The database user therefore needs read/write access and permission to create indexes. Per-instance local disk is used only for local development without `MONGODB_URI`; do not mount it as production media storage.
 
-Before moving an existing deployment, set `MONGODB_URI` to the production database in the migration process, then migrate files from its `storage/uploads/qr` and `storage/uploads/screenshots` directories:
+Before moving an existing deployment, set `MONGODB_URI` to the production database in the migration process, then migrate files from its `storage/uploads/qr`, `storage/uploads/avatars`, and `storage/uploads/screenshots` directories:
 
 ```bash
 npm run migrate:uploads

@@ -19,7 +19,7 @@ try {
   let copied = 0;
   let skipped = 0;
 
-  for (const bucketName of ["qr", "screenshots"]) {
+  for (const bucketName of ["qr", "screenshots", "avatars"]) {
     const directory = path.join(root, bucketName);
     let entries;
     try {

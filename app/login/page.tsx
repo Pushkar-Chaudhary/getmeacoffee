@@ -84,15 +84,15 @@ function LoginFormInner() {
 
   return (
     <div className="mx-auto flex min-h-[calc(100vh-140px)] max-w-md items-center px-4 py-14 sm:px-6">
-      <div className="w-full rounded-md border border-[#D9C9B1] bg-[#FFF8EC] p-6 sm:p-8">
+      <div className="w-full rounded-2xl border border-[#EAE6DE] bg-[#FFFFFF] p-6 sm:p-8">
         <div className="mb-7">
-          <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] text-[#75452B]">
+          <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#EAE6DE] bg-[#FBF9F5] text-[#292824]">
             <CupSoda className="h-5 w-5" strokeWidth={1.75} />
           </div>
-          <h1 className="font-display mt-4 text-2xl font-semibold text-[#29231F]">
+          <h1 className="font-display mt-4 text-2xl font-semibold text-[#292824]">
             Come on in
           </h1>
-          <p className="mt-1.5 text-sm text-[#756353]">
+          <p className="mt-1.5 text-sm text-[#68665E]">
             Sign in to open your tea shop and see who stopped by.
           </p>
         </div>
@@ -130,7 +130,7 @@ function LoginFormInner() {
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label htmlFor="email" className="block text-sm font-medium text-[#29231F]">
+            <label htmlFor="email" className="block text-sm font-medium text-[#292824]">
               Email address
             </label>
             <input
@@ -142,18 +142,18 @@ function LoginFormInner() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@gmail.com"
-              className="mt-1.5 w-full rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] px-3.5 py-2.5 text-sm text-[#29231F] placeholder:text-[#756353]/60 focus:border-[#75452B] focus:bg-[#FFF8EC] focus:outline-none focus:ring-1 focus:ring-[#75452B]"
+              className="mt-1.5 w-full rounded-lg border border-[#EAE6DE] bg-[#FBF9F5] px-3.5 py-2.5 text-sm text-[#292824] placeholder:text-[#68665E]/60 focus:border-[#292824] focus:bg-[#FFFFFF] focus:outline-none focus:ring-1 focus:ring-[#292824]"
             />
           </div>
 
           <div>
             <div className="flex items-center justify-between">
-              <label htmlFor="password" className="block text-sm font-medium text-[#29231F]">
+              <label htmlFor="password" className="block text-sm font-medium text-[#292824]">
                 Password
               </label>
               <Link
                 href="/forgot-password"
-                className="text-xs font-medium text-[#75452B] hover:underline"
+                className="text-xs font-medium text-[#292824] hover:underline"
               >
                 Forgot password?
               </Link>
@@ -166,14 +166,14 @@ function LoginFormInner() {
               autoComplete="current-password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="mt-1.5 w-full rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] px-3.5 py-2.5 text-sm text-[#29231F] focus:border-[#75452B] focus:bg-[#FFF8EC] focus:outline-none focus:ring-1 focus:ring-[#75452B]"
+              className="mt-1.5 w-full rounded-lg border border-[#EAE6DE] bg-[#FBF9F5] px-3.5 py-2.5 text-sm text-[#292824] focus:border-[#292824] focus:bg-[#FFFFFF] focus:outline-none focus:ring-1 focus:ring-[#292824]"
             />
           </div>
 
           <button
             type="submit"
             disabled={submitting}
-            className="w-full rounded-lg bg-[#75452B] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#38251D] disabled:cursor-not-allowed disabled:opacity-60"
+            className="w-full rounded-lg bg-[#292824] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#292824] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {submitting ? "Opening..." : "Come on in"}
           </button>
@@ -182,24 +182,24 @@ function LoginFormInner() {
         {googleEnabled && (
           <>
             <div className="my-6 flex items-center gap-3">
-              <div className="h-px flex-1 bg-[#D9C9B1]" />
-              <span className="text-xs text-[#756353]">or</span>
-              <div className="h-px flex-1 bg-[#D9C9B1]" />
+              <div className="h-px flex-1 bg-[#EAE6DE]" />
+              <span className="text-xs text-[#68665E]">or</span>
+              <div className="h-px flex-1 bg-[#EAE6DE]" />
             </div>
 
             <button
               type="button"
               onClick={() => signIn("google", { callbackUrl })}
-              className="flex w-full items-center justify-center gap-2.5 rounded-lg border border-[#D9C9B1] bg-[#FFF8EC] px-4 py-2.5 text-sm font-medium text-[#29231F] transition-colors hover:border-[#B86F48]"
+              className="flex w-full items-center justify-center gap-2.5 rounded-lg border border-[#EAE6DE] bg-[#FFFFFF] px-4 py-2.5 text-sm font-medium text-[#292824] transition-colors hover:border-[#A54A35]"
             >
               <span>Continue with Google</span>
             </button>
           </>
         )}
 
-        <p className="mt-6 text-center text-sm text-[#756353]">
+        <p className="mt-6 text-center text-sm text-[#68665E]">
           New to GetMeChiya?{" "}
-          <Link href="/signup" className="font-medium text-[#75452B] hover:underline">
+          <Link href="/signup" className="font-medium text-[#292824] hover:underline">
             Open your tea shop
           </Link>
         </p>
@@ -213,7 +213,7 @@ export default function LoginPage() {
     <Suspense
       fallback={
         <div className="mx-auto flex min-h-[calc(100vh-140px)] max-w-md items-center px-4 py-14">
-          <div className="h-80 w-full animate-pulse rounded-md border border-[#D9C9B1] bg-[#FFF8EC]" />
+          <div className="h-80 w-full animate-pulse rounded-2xl border border-[#EAE6DE] bg-[#FFFFFF]" />
         </div>
       }
     >

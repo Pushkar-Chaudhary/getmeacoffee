@@ -174,10 +174,10 @@ async function CreatorProfileContent({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <div className="mb-7 flex flex-wrap items-end justify-between gap-3 border-b border-[#D9C9B1] pb-4">
+      <div className="mb-7 flex flex-wrap items-end justify-between gap-3 border-b border-[#EAE6DE] pb-4">
         <div>
-          <p className="handwritten text-sm text-[#B86F48]">A seat at the local chiya pasal</p>
-          <p className="mt-1 text-xs text-[#756353]">Pull up a chair. Stay for a story.</p>
+          <p className="handwritten text-sm text-[#A54A35]">A seat at the local chiya pasal</p>
+          <p className="mt-1 text-xs text-[#68665E]">Pull up a chair. Stay for a story.</p>
         </div>
         <p className="text-xs font-medium uppercase tracking-[.14em] text-[#657451]">
           {creator.availabilityStatus === "paused" ? "Kettle resting" : "Kettle on"}
@@ -187,7 +187,7 @@ async function CreatorProfileContent({
       <div className="grid items-start gap-8 lg:grid-cols-[1.1fr_0.9fr]">
         {/* Left: Creator profile, projects, verified supporter wall */}
         <div className="space-y-6">
-          <section className="border-y border-[#D9C9B1] bg-[#FFF8EC] p-6 sm:p-8">
+          <section className="border-y border-[#EAE6DE] bg-[#FFFFFF] p-6 sm:p-8">
             <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
               <Image
                 src={creator.avatarUrl || "/chiya-cup.svg"}
@@ -195,24 +195,24 @@ async function CreatorProfileContent({
                 width={80}
                 height={80}
                 unoptimized
-                className="h-20 w-20 shrink-0 rounded-full border border-[#D9C9B1] bg-[#F3E8D3] object-cover"
+                className="h-20 w-20 shrink-0 rounded-full border border-[#EAE6DE] bg-[#FBF9F5] object-cover"
               />
               <div className="min-w-0">
-                <h1 className="font-display text-2xl font-semibold text-[#29231F] sm:text-3xl">
+                <h1 className="font-display text-2xl font-semibold text-[#292824] sm:text-3xl">
                   {creator.displayName}
                 </h1>
-                <p className="mt-1 text-sm text-[#756353]">
+                <p className="mt-1 text-sm text-[#68665E]">
                   @{creator.username} · {creator.category}
                 </p>
                 {creator.headline && (
-                  <p className="mt-2 text-sm font-medium text-[#75452B]">
+                  <p className="mt-2 text-sm font-medium text-[#292824]">
                     {creator.headline}
                   </p>
                 )}
                 {creator.showTotalReceived && (
-                  <p className="mt-2 text-xs font-medium text-[#756353]">
+                  <p className="mt-2 text-xs font-medium text-[#68665E]">
                     Cups shared with this shop:{" "}
-                    <strong className="text-[#29231F]">
+                    <strong className="text-[#292824]">
                       {formatNpr(totalVerified)}
                     </strong>{" "}
                     ({totalCount} confirmed{" "}
@@ -223,34 +223,34 @@ async function CreatorProfileContent({
             </div>
 
             {creator.bio && (
-              <div className="mt-6 border-t border-[#D9C9B1] pt-5">
-                <h2 className="handwritten text-base text-[#B86F48]">
+              <div className="mt-6 border-t border-[#EAE6DE] pt-5">
+                <h2 className="handwritten text-base text-[#A54A35]">
                   A little about me
                 </h2>
-                <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-[#29231F]/90 sm:text-base">
+                <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-[#292824]/90 sm:text-base">
                   {creator.bio}
                 </p>
               </div>
             )}
 
             {creator.supportMessage && (
-              <div className="handwritten mt-5 border-l-2 border-[#B86F48] bg-[#F3E8D3] px-4 py-3 text-base text-[#75452B]">
+              <div className="handwritten mt-5 border-l-2 border-[#A54A35] bg-[#FBF9F5] px-4 py-3 text-base text-[#292824]">
                 {creator.supportMessage}
               </div>
             )}
 
             {socialEntries.length > 0 && (
-              <div className="mt-6 flex flex-wrap gap-2.5 border-t border-[#D9C9B1] pt-5">
+              <div className="mt-6 flex flex-wrap gap-2.5 border-t border-[#EAE6DE] pt-5">
                 {socialEntries.map((item) => (
                   <a
                     key={item.label}
                     href={item.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] px-3 py-1.5 text-xs font-medium text-[#29231F] transition-colors hover:border-[#B86F48]"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#EAE6DE] bg-[#FBF9F5] px-3 py-1.5 text-xs font-medium text-[#292824] transition-colors hover:border-[#A54A35]"
                   >
                     <span>{item.label}</span>
-                    <ExternalLink className="h-3 w-3 text-[#756353]" />
+                    <ExternalLink className="h-3 w-3 text-[#68665E]" />
                   </a>
                 ))}
               </div>
@@ -258,8 +258,8 @@ async function CreatorProfileContent({
           </section>
 
           {publishedProjects.length > 0 && (
-            <section className="border-b border-[#D9C9B1] bg-[#FFF8EC] p-6 sm:p-7">
-              <h2 className="font-display text-lg font-semibold text-[#29231F]">
+            <section className="border-b border-[#EAE6DE] bg-[#FFFFFF] p-6 sm:p-7">
+              <h2 className="font-display text-lg font-semibold text-[#292824]">
                 Projects &amp; work
               </h2>
               <div className="mt-4 space-y-3">
@@ -274,27 +274,27 @@ async function CreatorProfileContent({
                     <Link
                       key={proj._id.toString()}
                       href={`/projects/${proj.slug}`}
-                      className="block border-t border-[#D9C9B1] bg-[#FFF8EC] py-4 transition-colors hover:bg-[#F3E8D3]"
+                      className="block border-t border-[#EAE6DE] bg-[#FFFFFF] py-4 transition-colors hover:bg-[#FBF9F5]"
                     >
                       <div className="flex items-start justify-between gap-2">
-                        <h3 className="font-display text-base font-semibold text-[#29231F]">
+                        <h3 className="font-display text-base font-semibold text-[#292824]">
                           {proj.title}
                         </h3>
-                        <span className="shrink-0 rounded border border-[#D9C9B1] bg-[#FFF8EC] px-2 py-0.5 text-[11px] text-[#75452B]">
+                        <span className="shrink-0 rounded border border-[#EAE6DE] bg-[#FFFFFF] px-2 py-0.5 text-[11px] text-[#292824]">
                           {proj.category}
                         </span>
                       </div>
                       {proj.summary && (
-                        <p className="mt-1 text-xs text-[#756353]">{proj.summary}</p>
+                        <p className="mt-1 text-xs text-[#68665E]">{proj.summary}</p>
                       )}
-                      <div className="mt-3 h-2 overflow-hidden rounded-full bg-[#D9C9B1]">
+                      <div className="mt-3 h-2 overflow-hidden rounded-full bg-[#EAE6DE]">
                         <div
-                          className="h-full rounded-full bg-[#75452B]"
+                          className="h-full rounded-full bg-[#292824]"
                           style={{ width: `${pct}%` }}
                         />
                       </div>
-                      <p className="mt-2 text-xs text-[#756353]">
-                        <strong className="text-[#29231F]">
+                      <p className="mt-2 text-xs text-[#68665E]">
+                        <strong className="text-[#292824]">
                           {formatNpr(proj.raisedAmountNpr)}
                         </strong>{" "}
                         verified of {formatNpr(proj.goalAmountNpr)}
@@ -307,33 +307,33 @@ async function CreatorProfileContent({
           )}
 
           {/* Confirmed Chiya Friends */}
-          <section className="border-y border-[#D9C9B1] bg-[#FFF8EC] p-6 sm:p-7">
-            <h2 className="font-display text-2xl font-medium text-[#29231F]">
+          <section className="border-y border-[#EAE6DE] bg-[#FFFFFF] p-6 sm:p-7">
+            <h2 className="font-display text-2xl font-medium text-[#292824]">
               Chiya friends
             </h2>
             {verifiedDonations.length === 0 ? (
-              <p className="mt-3 text-sm text-[#756353]">
+              <p className="mt-3 text-sm text-[#68665E]">
                 Be the first to share a cup with {creator.displayName}.
               </p>
             ) : (
-              <ul className="mt-4 divide-y divide-[#D9C9B1]">
+              <ul className="mt-4 divide-y divide-[#EAE6DE]">
                 {verifiedDonations.map((item) => (
                   <li key={item._id.toString()} className="py-4 first:pt-1 last:pb-1">
                     <div className="flex items-baseline justify-between gap-3">
-                      <p className="text-sm font-semibold text-[#29231F]">
+                      <p className="text-sm font-semibold text-[#292824]">
                         {item.isAnonymous
                           ? "A quiet chiya friend"
                           : item.supporterName}
-                        <span className="ml-2 font-normal text-[#756353]">
+                        <span className="ml-2 font-normal text-[#68665E]">
                           shared {formatNpr(item.amount)}
                         </span>
                       </p>
-                      <span className="shrink-0 text-xs text-[#756353]">
+                      <span className="shrink-0 text-xs text-[#68665E]">
                         {formatDateNp(item.createdAt)}
                       </span>
                     </div>
                     {item.message && (
-                      <p className="mt-1.5 rounded-lg bg-[#F3E8D3] px-3.5 py-2.5 text-sm text-[#29231F]/90">
+                      <p className="mt-1.5 rounded-lg bg-[#FBF9F5] px-3.5 py-2.5 text-sm text-[#292824]/90">
                         {item.message}
                       </p>
                     )}
@@ -346,7 +346,7 @@ async function CreatorProfileContent({
           <div className="flex justify-end">
             <Link
               href="/report"
-              className="inline-flex items-center gap-1.5 text-xs text-[#756353] hover:text-[#29231F]"
+              className="inline-flex items-center gap-1.5 text-xs text-[#68665E] hover:text-[#292824]"
             >
               <Flag className="h-3.5 w-3.5" />
               <span>Report this page</span>
@@ -385,8 +385,8 @@ export default function PublicCreatorProfilePage({
       fallback={
         <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
           <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
-            <div className="h-80 animate-pulse rounded-md border border-[#D9C9B1] bg-[#FFF8EC]" />
-            <div className="h-96 animate-pulse rounded-md border border-[#D9C9B1] bg-[#FFF8EC]" />
+            <div className="h-80 animate-pulse rounded-2xl border border-[#EAE6DE] bg-[#FFFFFF]" />
+            <div className="h-96 animate-pulse rounded-2xl border border-[#EAE6DE] bg-[#FFFFFF]" />
           </div>
         </div>
       }

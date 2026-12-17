@@ -41,16 +41,16 @@ async function PaymentsLoader() {
 export default function DashboardPaymentsPage() {
   return (
     <div className="max-w-3xl">
-      <h1 className="font-display text-2xl font-semibold text-[#29231F] sm:text-3xl">
+      <h1 className="font-display text-2xl font-semibold text-[#292824] sm:text-3xl">
         Your eSewa QR at the counter
       </h1>
-      <p className="mt-1.5 text-sm text-[#756353]">
+      <p className="mt-1.5 text-sm text-[#68665E]">
         Upload your personal eSewa QR so chiya friends can send NPR directly to you.
       </p>
 
       <Suspense
         fallback={
-          <div className="mt-6 h-80 animate-pulse rounded-md border border-[#D9C9B1] bg-[#FFF8EC]" />
+          <div className="mt-6 h-80 animate-pulse rounded-2xl border border-[#EAE6DE] bg-[#FFFFFF]" />
         }
       >
         <PaymentsLoader />

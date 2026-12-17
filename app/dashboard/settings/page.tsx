@@ -32,16 +32,16 @@ async function AccountSettingsLoader() {
 export default function DashboardSettingsPage() {
   return (
     <div className="max-w-2xl">
-      <h1 className="font-display text-2xl font-semibold text-[#29231F] sm:text-3xl">
+      <h1 className="font-display text-2xl font-semibold text-[#292824] sm:text-3xl">
         Account settings
       </h1>
-      <p className="mt-1.5 text-sm text-[#756353]">
+      <p className="mt-1.5 text-sm text-[#68665E]">
         Manage your login credentials, handle, and notification preferences.
       </p>
 
       <Suspense
         fallback={
-          <div className="mt-6 h-80 animate-pulse rounded-md border border-[#D9C9B1] bg-[#FFF8EC]" />
+          <div className="mt-6 h-80 animate-pulse rounded-2xl border border-[#EAE6DE] bg-[#FFFFFF]" />
         }
       >
         <AccountSettingsLoader />

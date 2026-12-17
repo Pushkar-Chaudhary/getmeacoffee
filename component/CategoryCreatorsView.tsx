@@ -56,15 +56,15 @@ export default function CategoryCreatorsView({
   return (
     <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
       <div className="max-w-2xl">
-        <p className="text-xs font-semibold uppercase tracking-widest text-[#B86F48]">
+        <p className="text-xs font-semibold uppercase tracking-widest text-[#A54A35]">
           {eyebrow}
         </p>
-        <h1 className="font-display mt-2 text-3xl font-semibold tracking-tight text-[#29231F] sm:text-4xl">
+        <h1 className="font-display mt-2 text-3xl font-semibold tracking-tight text-[#292824] sm:text-4xl">
           {title}
         </h1>
-        <p className="mt-3 text-sm leading-relaxed text-[#756353] sm:text-base">
+        <p className="mt-3 text-sm leading-relaxed text-[#68665E] sm:text-base">
           {description}{" "}
-          <Link href="/creators" className="text-[#75452B] underline underline-offset-4">
+          <Link href="/creators" className="text-[#292824] underline underline-offset-4">
             Browse all creators
           </Link>
           .
@@ -77,7 +77,7 @@ export default function CategoryCreatorsView({
             {[1, 2, 3].map((i) => (
               <div
                 key={i}
-                className="h-44 animate-pulse rounded-md border border-[#D9C9B1] bg-[#FFF8EC]"
+                className="h-44 animate-pulse rounded-2xl border border-[#EAE6DE] bg-[#FFFFFF]"
               />
             ))}
           </div>

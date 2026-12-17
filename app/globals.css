@@ -1,14 +1,14 @@
 @import "tailwindcss";
 
 :root {
-  --bg-cream: #F3E8D3;
-  --surface-white: #FFF8EC;
-  --espresso-primary: #75452B;
-  --espresso-hover: #38251D;
-  --caramel-secondary: #B86F48;
-  --ink-text: #29231F;
-  --taupe-muted: #756353;
-  --linen-border: #D9C9B1;
+  --bg-cream: #FBF9F5;
+  --surface-white: #FFFFFF;
+  --espresso-primary: #292824;
+  --espresso-hover: #171715;
+  --caramel-secondary: #A54A35;
+  --ink-text: #292824;
+  --taupe-muted: #68665E;
+  --linen-border: #EAE6DE;
 }
 
 @theme inline {
@@ -21,20 +21,20 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: #F3E8D3;
-  color: #29231F;
+  background-color: #FBF9F5;
+  color: #292824;
 }
 
 body {
-  background-color: #F3E8D3;
-  color: #29231F;
+  background-color: #FBF9F5;
+  color: #292824;
   font-family: var(--font-sans-body), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background: #75452B;
-  color: #FFF8EC;
+  background: #F3C84B;
+  color: #292824;
 }
 
 .font-display {
@@ -42,11 +42,11 @@ body {
 }
 
 .paper-grain {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.08'/%3E%3C/svg%3E");
+  background-image: none;
 }
 
 .handwritten {
-  font-family: "Segoe Print", "Bradley Hand", cursive;
+  font-family: var(--font-sans-body), system-ui, sans-serif;
 }
 
 @keyframes steam-rise {
@@ -72,7 +72,7 @@ body {
 
 .cup-steam {
   fill: none;
-  stroke: #B86F48;
+  stroke: #A54A35;
   stroke-linecap: round;
   stroke-width: 3;
   opacity: 0;

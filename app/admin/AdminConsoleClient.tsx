@@ -140,13 +140,13 @@ export default function AdminConsoleClient({
       )}
 
       {/* Platform Settings */}
-      <section className="rounded-md border border-[#D9C9B1] bg-[#FFF8EC] p-6">
-        <h2 className="font-display text-lg font-semibold text-[#29231F]">
+      <section className="rounded-2xl border border-[#EAE6DE] bg-[#FFFFFF] p-6">
+        <h2 className="font-display text-lg font-semibold text-[#292824]">
           Platform settings
         </h2>
         <form onSubmit={savePlatformSettings} className="mt-4 grid gap-4 sm:grid-cols-3">
           <div>
-            <label htmlFor="minNpr" className="block text-xs font-medium text-[#756353]">
+            <label htmlFor="minNpr" className="block text-xs font-medium text-[#68665E]">
               Minimum contribution (NPR)
             </label>
             <input
@@ -161,11 +161,11 @@ export default function AdminConsoleClient({
                   minContributionNpr: Number(e.target.value),
                 })
               }
-              className="mt-1 w-full rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] px-3 py-2 text-sm"
+              className="mt-1 w-full rounded-lg border border-[#EAE6DE] bg-[#FBF9F5] px-3 py-2 text-sm"
             />
           </div>
           <div>
-            <label htmlFor="maxNpr" className="block text-xs font-medium text-[#756353]">
+            <label htmlFor="maxNpr" className="block text-xs font-medium text-[#68665E]">
               Maximum contribution (NPR)
             </label>
             <input
@@ -180,11 +180,11 @@ export default function AdminConsoleClient({
                   maxContributionNpr: Number(e.target.value),
                 })
               }
-              className="mt-1 w-full rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] px-3 py-2 text-sm"
+              className="mt-1 w-full rounded-lg border border-[#EAE6DE] bg-[#FBF9F5] px-3 py-2 text-sm"
             />
           </div>
           <div>
-            <label htmlFor="feePct" className="block text-xs font-medium text-[#756353]">
+            <label htmlFor="feePct" className="block text-xs font-medium text-[#68665E]">
               Platform fee (%)
             </label>
             <input
@@ -200,12 +200,12 @@ export default function AdminConsoleClient({
                   platformFeePercent: Number(e.target.value),
                 })
               }
-              className="mt-1 w-full rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] px-3 py-2 text-sm"
+              className="mt-1 w-full rounded-lg border border-[#EAE6DE] bg-[#FBF9F5] px-3 py-2 text-sm"
             />
           </div>
 
           <div className="flex flex-wrap items-center gap-6 sm:col-span-3">
-            <label className="flex items-center gap-2 text-sm text-[#29231F]">
+            <label className="flex items-center gap-2 text-sm text-[#292824]">
               <input
                 type="checkbox"
                 checked={settings.allowNewRegistrations}
@@ -215,12 +215,12 @@ export default function AdminConsoleClient({
                     allowNewRegistrations: e.target.checked,
                   })
                 }
-                className="h-4 w-4 accent-[#75452B]"
+                className="h-4 w-4 accent-[#292824]"
               />
               <span>Allow new registrations</span>
             </label>
 
-            <label className="flex items-center gap-2 text-sm text-[#29231F]">
+            <label className="flex items-center gap-2 text-sm text-[#292824]">
               <input
                 type="checkbox"
                 checked={settings.maintenanceMode}
@@ -230,7 +230,7 @@ export default function AdminConsoleClient({
                     maintenanceMode: e.target.checked,
                   })
                 }
-                className="h-4 w-4 accent-[#75452B]"
+                className="h-4 w-4 accent-[#292824]"
               />
               <span>Pause payments (maintenance mode)</span>
             </label>
@@ -238,7 +238,7 @@ export default function AdminConsoleClient({
             <button
               type="submit"
               disabled={savingSettings}
-              className="ml-auto rounded-lg bg-[#75452B] px-4 py-2 text-sm font-medium text-white hover:bg-[#38251D] disabled:opacity-60"
+              className="ml-auto rounded-lg bg-[#292824] px-4 py-2 text-sm font-medium text-white hover:bg-[#292824] disabled:opacity-60"
             >
               {savingSettings ? "Saving..." : "Save settings"}
             </button>
@@ -247,14 +247,14 @@ export default function AdminConsoleClient({
       </section>
 
       {/* Registered Users */}
-      <section className="rounded-md border border-[#D9C9B1] bg-[#FFF8EC] p-6">
-        <h2 className="font-display text-lg font-semibold text-[#29231F]">
+      <section className="rounded-2xl border border-[#EAE6DE] bg-[#FFFFFF] p-6">
+        <h2 className="font-display text-lg font-semibold text-[#292824]">
           Registered users
         </h2>
         <div className="mt-4 overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead>
-              <tr className="border-b border-[#D9C9B1] text-xs text-[#756353]">
+              <tr className="border-b border-[#EAE6DE] text-xs text-[#68665E]">
                 <th className="py-2.5 pr-4">User</th>
                 <th className="py-2.5 pr-4">Role</th>
                 <th className="py-2.5 pr-4">Status</th>
@@ -262,14 +262,14 @@ export default function AdminConsoleClient({
                 <th className="py-2.5">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#D9C9B1]">
+            <tbody className="divide-y divide-[#EAE6DE]">
               {users.map((u) => (
                 <tr key={u._id}>
                   <td className="py-3 pr-4">
-                    <p className="font-medium text-[#29231F]">{u.name}</p>
-                    <p className="text-xs text-[#756353]">{u.email}</p>
+                    <p className="font-medium text-[#292824]">{u.name}</p>
+                    <p className="text-xs text-[#68665E]">{u.email}</p>
                   </td>
-                  <td className="py-3 pr-4 text-xs uppercase text-[#756353]">
+                  <td className="py-3 pr-4 text-xs uppercase text-[#68665E]">
                     {u.role}
                   </td>
                   <td className="py-3 pr-4">
@@ -283,7 +283,7 @@ export default function AdminConsoleClient({
                       {u.accountStatus}
                     </span>
                   </td>
-                  <td className="py-3 pr-4 text-xs text-[#756353]">
+                  <td className="py-3 pr-4 text-xs text-[#68665E]">
                     {formatDateTimeNp(u.createdAt)}
                   </td>
                   <td className="py-3">
@@ -291,7 +291,7 @@ export default function AdminConsoleClient({
                       <button
                         type="button"
                         onClick={() => toggleUserStatus(u._id, u.accountStatus)}
-                        className="rounded-lg border border-[#D9C9B1] px-3 py-1 text-xs font-medium text-[#29231F] hover:border-[#B86F48]"
+                        className="rounded-lg border border-[#EAE6DE] px-3 py-1 text-xs font-medium text-[#292824] hover:border-[#A54A35]"
                       >
                         {u.accountStatus === "active" ? "Disable" : "Enable"}
                       </button>
@@ -305,17 +305,17 @@ export default function AdminConsoleClient({
       </section>
 
       {/* Recent Platform Contributions */}
-      <section className="rounded-md border border-[#D9C9B1] bg-[#FFF8EC] p-6">
-        <h2 className="font-display text-lg font-semibold text-[#29231F]">
+      <section className="rounded-2xl border border-[#EAE6DE] bg-[#FFFFFF] p-6">
+        <h2 className="font-display text-lg font-semibold text-[#292824]">
           eSewa donation monitor
         </h2>
         {initialContributions.length === 0 ? (
-          <p className="mt-4 text-sm text-[#756353]">No donations recorded yet.</p>
+          <p className="mt-4 text-sm text-[#68665E]">No donations recorded yet.</p>
         ) : (
           <div className="mt-4 overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead>
-                <tr className="border-b border-[#D9C9B1] text-xs text-[#756353]">
+                <tr className="border-b border-[#EAE6DE] text-xs text-[#68665E]">
                   <th className="py-2.5 pr-4">eSewa Reference</th>
                   <th className="py-2.5 pr-4">Supporter</th>
                   <th className="py-2.5 pr-4">Amount</th>
@@ -323,22 +323,22 @@ export default function AdminConsoleClient({
                   <th className="py-2.5">Date</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#D9C9B1]">
+              <tbody className="divide-y divide-[#EAE6DE]">
                 {initialContributions.map((c) => (
                   <tr key={c._id}>
-                    <td className="py-3 pr-4 font-mono text-xs text-[#29231F]">
+                    <td className="py-3 pr-4 font-mono text-xs text-[#292824]">
                       {c.transactionRef}
                     </td>
-                    <td className="py-3 pr-4 text-sm text-[#29231F]">
+                    <td className="py-3 pr-4 text-sm text-[#292824]">
                       {c.supporterName}
                     </td>
-                    <td className="py-3 pr-4 font-semibold text-[#29231F]">
+                    <td className="py-3 pr-4 font-semibold text-[#292824]">
                       {formatNpr(c.amount)}
                     </td>
-                    <td className="py-3 pr-4 text-xs font-medium text-[#29231F]">
+                    <td className="py-3 pr-4 text-xs font-medium text-[#292824]">
                       {c.status}
                     </td>
-                    <td className="py-3 text-xs text-[#756353]">
+                    <td className="py-3 text-xs text-[#68665E]">
                       {formatDateTimeNp(c.createdAt)}
                     </td>
                   </tr>
@@ -350,21 +350,21 @@ export default function AdminConsoleClient({
       </section>
 
       {/* Abuse Reports */}
-      <section className="rounded-md border border-[#D9C9B1] bg-[#FFF8EC] p-6">
-        <h2 className="font-display text-lg font-semibold text-[#29231F]">
+      <section className="rounded-2xl border border-[#EAE6DE] bg-[#FFFFFF] p-6">
+        <h2 className="font-display text-lg font-semibold text-[#292824]">
           Abuse & safety reports
         </h2>
         {reports.length === 0 ? (
-          <p className="mt-4 text-sm text-[#756353]">No reports submitted.</p>
+          <p className="mt-4 text-sm text-[#68665E]">No reports submitted.</p>
         ) : (
           <ul className="mt-4 space-y-3">
             {reports.map((report) => (
               <li
                 key={report._id}
-                className="rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] p-4 text-sm"
+                className="rounded-lg border border-[#EAE6DE] bg-[#FBF9F5] p-4 text-sm"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <p className="font-semibold text-[#29231F]">{report.reason}</p>
+                  <p className="font-semibold text-[#292824]">{report.reason}</p>
                   <select
                     value={report.status}
                     onChange={(e) =>
@@ -374,7 +374,7 @@ export default function AdminConsoleClient({
                       )
                     }
                     aria-label="Update report status"
-                    className="rounded border border-[#D9C9B1] bg-[#FFF8EC] px-2.5 py-1 text-xs"
+                    className="rounded border border-[#EAE6DE] bg-[#FFFFFF] px-2.5 py-1 text-xs"
                   >
                     <option value="open">Open</option>
                     <option value="reviewing">Reviewing</option>
@@ -382,8 +382,8 @@ export default function AdminConsoleClient({
                     <option value="dismissed">Dismissed</option>
                   </select>
                 </div>
-                <p className="mt-1.5 text-xs text-[#29231F]/80">{report.details}</p>
-                <p className="mt-2 text-xs text-[#756353]">
+                <p className="mt-1.5 text-xs text-[#292824]/80">{report.details}</p>
+                <p className="mt-2 text-xs text-[#68665E]">
                   Reporter: {report.reporterEmail} · {formatDateTimeNp(report.createdAt)}
                 </p>
               </li>

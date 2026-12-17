@@ -3,7 +3,9 @@ import { z } from "zod";
 
 const serverEnvSchema = z.object({
   NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
-  APP_URL: z.string().url().optional(),
+  // APP_URL is validated when resolving the canonical URL so a malformed
+  // deployment value can fall back safely instead of crashing every route.
+  APP_URL: z.string().optional(),
   MONGODB_URI: z.string().min(1).optional(),
   AUTH_SECRET: z.string().min(16).optional(),
   NEXTAUTH_SECRET: z.string().min(16).optional(),
@@ -86,10 +88,25 @@ export function getAppUrl(): string {
   const env = getEnv();
   const url = env.APP_URL ?? env.AUTH_URL ?? env.NEXTAUTH_URL;
   if (url) {
-    return url.replace(/\/+$/, "");
+    try {
+      const parsedUrl = new URL(url);
+      if (parsedUrl.protocol === "http:" || parsedUrl.protocol === "https:") {
+        // Never generate localhost links from production, even if Vercel
+        // inherited a development APP_URL by mistake.
+        if (
+          env.NODE_ENV === "production" &&
+          (parsedUrl.hostname === "localhost" || parsedUrl.hostname === "127.0.0.1")
+        ) {
+          return "https://getmeachiya.vercel.app";
+        }
+        return url.replace(/\/+$/, "");
+      }
+    } catch {
+      // Fall through to a safe environment-specific default.
+    }
   }
   if (env.NODE_ENV === "production") {
-    throw new Error("APP_URL must be configured in production.");
+    return "https://getmeachiya.vercel.app";
   }
   return "http://localhost:3000";
 }

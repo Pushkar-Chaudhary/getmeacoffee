@@ -97,17 +97,17 @@ export default function ContributionsClient({
           e.preventDefault();
           applyFilters(query, status);
         }}
-        className="mt-6 grid gap-3 border-y border-[#D9C9B1] bg-[#FFF8EC] p-4 sm:grid-cols-[1fr_180px_auto]"
+        className="mt-6 grid gap-3 border-y border-[#EAE6DE] bg-[#FFFFFF] p-4 sm:grid-cols-[1fr_180px_auto]"
       >
         <div className="relative">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#756353]" />
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#68665E]" />
           <input
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search chiya friend, note, or eSewa reference..."
             aria-label="Search cups shared"
-            className="w-full rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] py-2 pl-9 pr-3 text-sm text-[#29231F] focus:border-[#75452B] focus:bg-[#FFF8EC] focus:outline-none"
+            className="w-full rounded-lg border border-[#EAE6DE] bg-[#FBF9F5] py-2 pl-9 pr-3 text-sm text-[#292824] focus:border-[#292824] focus:bg-[#FFFFFF] focus:outline-none"
           />
         </div>
 
@@ -118,7 +118,7 @@ export default function ContributionsClient({
             applyFilters(query, e.target.value);
           }}
           aria-label="Filter by confirmation status"
-          className="rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] px-3 py-2 text-sm text-[#29231F] focus:border-[#75452B] focus:outline-none"
+          className="rounded-lg border border-[#EAE6DE] bg-[#FBF9F5] px-3 py-2 text-sm text-[#292824] focus:border-[#292824] focus:outline-none"
         >
           <option value="ALL">Every cup</option>
           <option value="PENDING">Needs a look</option>
@@ -129,7 +129,7 @@ export default function ContributionsClient({
         <button
           type="submit"
           disabled={loading}
-          className="rounded-lg bg-[#75452B] px-4 py-2 text-sm font-medium text-white hover:bg-[#38251D] disabled:opacity-60"
+          className="rounded-lg bg-[#292824] px-4 py-2 text-sm font-medium text-white hover:bg-[#292824] disabled:opacity-60"
         >
           {loading ? "Looking..." : "Find"}
         </button>
@@ -145,16 +145,16 @@ export default function ContributionsClient({
         </div>
       )}
 
-      <div className="mt-6 border-y border-[#D9C9B1] bg-[#FFF8EC]">
+      <div className="mt-6 border-y border-[#EAE6DE] bg-[#FFFFFF]">
         {rows.length === 0 ? (
-          <div className="p-10 text-center text-sm text-[#756353]">
+          <div className="p-10 text-center text-sm text-[#68665E]">
             No cups match that search yet.
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead>
-                <tr className="border-b border-[#D9C9B1] bg-[#F3E8D3] text-xs text-[#756353]">
+                <tr className="border-b border-[#EAE6DE] bg-[#FBF9F5] text-xs text-[#68665E]">
                   <th className="px-4 py-3 font-medium">Chiya friend</th>
                   <th className="px-4 py-3 font-medium">Note</th>
                   <th className="px-4 py-3 font-medium">Cup</th>
@@ -165,19 +165,19 @@ export default function ContributionsClient({
                   <th className="px-4 py-3 font-medium">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#D9C9B1]">
+              <tbody className="divide-y divide-[#EAE6DE]">
                 {rows.map((row) => (
                   <tr key={row._id} className="align-top">
-                    <td className="px-4 py-3.5 font-medium text-[#29231F]">
+                    <td className="px-4 py-3.5 font-medium text-[#292824]">
                       {row.supporterName}
                     </td>
-                    <td className="max-w-xs px-4 py-3.5 text-xs text-[#29231F]/80">
-                      {row.message || <span className="text-[#756353]">—</span>}
+                    <td className="max-w-xs px-4 py-3.5 text-xs text-[#292824]/80">
+                      {row.message || <span className="text-[#68665E]">—</span>}
                     </td>
-                    <td className="whitespace-nowrap px-4 py-3.5 font-semibold text-[#29231F]">
+                    <td className="whitespace-nowrap px-4 py-3.5 font-semibold text-[#292824]">
                       {formatNpr(row.amount)}
                     </td>
-                    <td className="px-4 py-3.5 font-mono text-xs text-[#29231F]">
+                    <td className="px-4 py-3.5 font-mono text-xs text-[#292824]">
                       {row.transactionRef}
                     </td>
                     <td className="px-4 py-3.5">
@@ -185,13 +185,13 @@ export default function ContributionsClient({
                         <button
                           type="button"
                           onClick={() => setScreenshotModalId(row._id)}
-                          className="inline-flex items-center gap-1 rounded border border-[#D9C9B1] bg-[#F3E8D3] px-2.5 py-1 text-xs font-medium text-[#75452B] hover:border-[#B86F48]"
+                          className="inline-flex items-center gap-1 rounded border border-[#EAE6DE] bg-[#FBF9F5] px-2.5 py-1 text-xs font-medium text-[#292824] hover:border-[#A54A35]"
                         >
                           <Eye className="h-3.5 w-3.5" />
                           <span>View</span>
                         </button>
                       ) : (
-                        <span className="text-xs text-[#756353]">None</span>
+                        <span className="text-xs text-[#68665E]">None</span>
                       )}
                     </td>
                     <td className="px-4 py-3.5">
@@ -207,7 +207,7 @@ export default function ContributionsClient({
                         {row.status === "VERIFIED" ? "Confirmed" : row.status === "PENDING" ? "Needs a look" : "Not confirmed"}
                       </span>
                     </td>
-                    <td className="whitespace-nowrap px-4 py-3.5 text-xs text-[#756353]">
+                    <td className="whitespace-nowrap px-4 py-3.5 text-xs text-[#68665E]">
                       {formatDateTimeNp(row.createdAt)}
                     </td>
                     <td className="whitespace-nowrap px-4 py-3.5">
@@ -217,7 +217,7 @@ export default function ContributionsClient({
                             type="button"
                             disabled={processingId === row._id}
                             onClick={() => handleDecision(row._id, "VERIFY")}
-                            className="inline-flex items-center gap-1 rounded bg-[#75452B] px-2.5 py-1 text-xs font-medium text-white hover:bg-[#38251D] disabled:opacity-60"
+                            className="inline-flex items-center gap-1 rounded bg-[#292824] px-2.5 py-1 text-xs font-medium text-white hover:bg-[#292824] disabled:opacity-60"
                           >
                             <CheckCircle2 className="h-3.5 w-3.5" />
                             <span>Confirm in eSewa</span>
@@ -226,14 +226,14 @@ export default function ContributionsClient({
                             type="button"
                             disabled={processingId === row._id}
                             onClick={() => handleDecision(row._id, "REJECT")}
-                            className="inline-flex items-center gap-1 rounded border border-[#D9C9B1] bg-[#FFF8EC] px-2.5 py-1 text-xs font-medium text-red-700 hover:bg-red-50 disabled:opacity-60"
+                            className="inline-flex items-center gap-1 rounded border border-[#EAE6DE] bg-[#FFFFFF] px-2.5 py-1 text-xs font-medium text-red-700 hover:bg-red-50 disabled:opacity-60"
                           >
                             <XCircle className="h-3.5 w-3.5" />
                             <span>Not received</span>
                           </button>
                         </div>
                       ) : (
-                        <span className="text-xs text-[#756353]">Reviewed</span>
+                        <span className="text-xs text-[#68665E]">Reviewed</span>
                       )}
                     </td>
                   </tr>
@@ -251,20 +251,20 @@ export default function ContributionsClient({
           aria-modal="true"
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
         >
-          <div className="w-full max-w-lg rounded-md border border-[#D9C9B1] bg-[#FFF8EC] p-5">
-            <div className="flex items-center justify-between border-b border-[#D9C9B1] pb-3">
-              <h2 className="font-display text-lg font-semibold text-[#29231F]">
+          <div className="w-full max-w-lg rounded-2xl border border-[#EAE6DE] bg-[#FFFFFF] p-5">
+            <div className="flex items-center justify-between border-b border-[#EAE6DE] pb-3">
+              <h2 className="font-display text-lg font-semibold text-[#292824]">
                 eSewa receipt from a chiya friend
               </h2>
               <button
                 type="button"
                 onClick={() => setScreenshotModalId(null)}
-                className="rounded border border-[#D9C9B1] px-2.5 py-1 text-xs font-medium text-[#29231F]"
+                className="rounded border border-[#EAE6DE] px-2.5 py-1 text-xs font-medium text-[#292824]"
               >
                 Close
               </button>
             </div>
-            <div className="mt-4 flex justify-center bg-[#F3E8D3] p-3 rounded-lg">
+            <div className="mt-4 flex justify-center bg-[#FBF9F5] p-3 rounded-lg">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={`/api/files/screenshots/${screenshotModalId}`}

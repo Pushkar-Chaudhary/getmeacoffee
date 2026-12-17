@@ -124,6 +124,22 @@ export async function sendVerificationOtpEmail(
   });
 }
 
+export async function sendGoogleWelcomeEmail(email: string, name: string) {
+  return sendGmailMessage({
+    to: email,
+    subject: "Welcome to GetMeChiya",
+    text: `Namaste ${name},\n\nWelcome to GetMeChiya! We're glad you're here. Discover Nepali creators, or set up your own page and share your work with the community.\n\nSee you at the counter,\nThe GetMeChiya team\n`,
+    html: renderBrandedEmailLayout({
+      eyebrow: "Welcome",
+      heading: "Welcome to GetMeChiya",
+      bodyHtml: `<p>Namaste ${escapeHtml(name)},</p><p>We're glad you're here. Discover Nepali creators, or set up your own page and share your work with the community.</p>`,
+      ctaLabel: "Discover creators",
+      ctaUrl: `${getAppUrl()}/creators`,
+      footerNote: "A little chiya, a lot of good company. Made with care in Nepal.",
+    }),
+  });
+}
+
 export async function sendPasswordResetOtpEmail(
   email: string,
   name: string,

@@ -1,200 +1,119 @@
-import { ArrowDown, ArrowRight, MapPin } from "lucide-react";
+import { ArrowRight, Check, MapPin } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "GetMeChiya — A little chiya pasal for the internet",
+  title: "GetMeChiya — Support the people who make things",
   description:
-    "Pull up a stool, meet Nepal's independent makers, and buy them a cup of chiya through direct eSewa support.",
+    "A simple way to support Nepal's independent creators. Send a little chiya through eSewa and leave a kind note.",
   alternates: { canonical: "/" },
 };
 
-const qrUrl = "/nvmpushkar-esewa-qr.jpg";
+const featured = [
+  { name: "Artists", note: "Illustration, craft & design", href: "/creators/artists", mark: "Aa" },
+  { name: "Writers", note: "Stories, words & ideas", href: "/creators/writers", mark: "क" },
+  { name: "Developers", note: "Open source & the web", href: "/creators/developers", mark: "{ }" },
+];
 
 export default function HomePage() {
   return (
-    <div className="overflow-hidden bg-[#EADBC3] text-[#29231F]">
-      <div
-        aria-hidden="true"
-        className="h-2 bg-[repeating-linear-gradient(90deg,#A3422D_0_38px,#F7E9D1_38px_76px)]"
-      />
-      <section className="paper-grain relative mx-auto max-w-7xl px-5 pb-12 pt-9 sm:px-8 sm:pb-16 sm:pt-14 lg:px-12">
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-[#BDA98E] pb-5">
-          <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[.16em] text-[#75452B]">
-            <MapPin className="h-4 w-4" /> Pull up a stool, Nepal
+    <div className="bg-[#FBF9F5] text-[#292824]">
+      <section className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-20 pt-14 sm:px-8 sm:pt-20 lg:grid-cols-[1fr_.9fr] lg:gap-20 lg:pb-28 lg:pt-24">
+        <div>
+          <p className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-xs font-medium text-[#656258] ring-1 ring-[#E9E5DC]">
+            <MapPin className="h-3.5 w-3.5 text-[#A54A35]" aria-hidden="true" />
+            Made for Nepal’s creative community
           </p>
-          <p className="handwritten text-base text-[#75452B]">
-            Kettle&apos;s on · come as you are
+          <h1 className="font-display mt-7 max-w-xl text-5xl font-semibold leading-[1.04] tracking-[-.045em] text-[#292824] sm:text-6xl lg:text-[4.4rem]">
+            Good work deserves a little <span className="text-[#A54A35]">chiya.</span>
+          </h1>
+          <p className="mt-6 max-w-lg text-base leading-7 text-[#68665E] sm:text-lg sm:leading-8">
+            Find the Nepali makers you love, or send Pushkar a little thank-you through eSewa. Every cup goes straight to its creator.
           </p>
-        </div>
-
-        <div className="grid items-center gap-8 lg:grid-cols-[.8fr_1.2fr] lg:gap-12">
-          <div>
-            <p className="handwritten text-lg text-[#A3422D]">
-              Garam chiya, ramailo guff
-            </p>
-            <h1 className="font-display mt-3 text-5xl font-medium leading-[1.02] tracking-[-.045em] text-[#38251D] sm:text-7xl lg:text-[5rem]">
-              A little chiya pasal for the internet.
-            </h1>
-            <p className="mt-5 max-w-xl text-base leading-8 text-[#756353] sm:text-lg">
-              A familiar wooden counter, a hot glass, and a place to back the
-              Nepali makers whose work you love.
-            </p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Link
-                href="/creators"
-                className="inline-flex items-center gap-2 border border-[#75452B] bg-[#75452B] px-5 py-3 text-sm font-semibold text-[#FFF8EC] transition hover:bg-[#38251D]"
-              >
-                See who&apos;s at the counter <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link
-                href="/signup"
-                className="inline-flex items-center gap-2 border border-[#BDA98E] bg-[#FFF8EC]/70 px-5 py-3 text-sm font-semibold text-[#38251D] transition hover:border-[#75452B]"
-              >
-                Set up your stall
-              </Link>
-            </div>
-            <a
-              href="#how-it-works"
-              className="mt-7 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[.14em] text-[#756353] hover:text-[#75452B]"
-            >
-              How the house round works <ArrowDown className="h-3.5 w-3.5" />
-            </a>
-          </div>
-
-          <figure className="relative">
-            <Image
-              src="/chiya-pasal.svg"
-              alt="A welcoming Nepali chiya stall with a striped awning, steaming kettle, wooden counter, menu board, and stools"
-              width={1200}
-              height={720}
-              priority
-              className="w-full border-[6px] border-[#FFF8EC] shadow-[0_16px_35px_rgba(56,37,29,.2)]"
-            />
-            <figcaption className="absolute bottom-3 left-3 bg-[#38251D]/90 px-3 py-2 text-xs font-medium tracking-wide text-[#FFF8EC] sm:bottom-5 sm:left-5 sm:px-4 sm:py-3">
-              OPEN · MAKERS WELCOME
-            </figcaption>
-          </figure>
-        </div>
-
-        <aside className="mt-10 grid border-y-2 border-[#75452B] bg-[#FFF8EC] shadow-[5px_6px_0_#D9C9B1] sm:grid-cols-[1fr_auto]">
-          <div className="p-5 sm:p-7">
-            <p className="text-[10px] font-semibold uppercase tracking-[.2em] text-[#A3422D]">
-              The owner&apos;s round · @nvmpushkar
-            </p>
-            <h2 className="font-display mt-2 text-3xl font-medium text-[#38251D]">
-              One cup for Pushkar, please.
-            </h2>
-            <p className="mt-2 max-w-xl text-sm leading-6 text-[#756353]">
-              If something I made made your day, make mine with a cup of chiya.
-              Scan my personal eSewa QR and it goes straight to me. Dhanyabad!
-            </p>
-            <Link
-              href="/creator/nvmpushkar"
-              className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#75452B] underline decoration-[#B86F48] underline-offset-4"
-            >
-              Visit my tea stall <ArrowRight className="h-4 w-4" />
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <Link href="/signup" className="inline-flex items-center gap-2 rounded-full bg-[#F3C84B] px-6 py-3.5 text-sm font-semibold text-[#292824] transition hover:bg-[#EAB92F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A54A35] focus-visible:ring-offset-2">
+              Create your page <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <Link href="/creators" className="rounded-full px-5 py-3.5 text-sm font-semibold text-[#45433D] transition hover:bg-white hover:text-[#A54A35]">
+              Discover creators
             </Link>
           </div>
-          <div className="flex items-center justify-center border-t border-[#D9C9B1] bg-white p-4 sm:border-l sm:border-t-0 sm:p-5">
-            <Image
-              src={qrUrl}
-              alt="Pushkar Chaudhary’s personal eSewa QR code"
-              width={909}
-              height={1600}
-              unoptimized
-              priority
-              className="h-56 w-auto object-contain sm:h-64"
-            />
+          <div className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium text-[#6B685F]">
+            <span className="inline-flex items-center gap-1.5"><Check className="h-3.5 w-3.5 text-[#55745A]" /> Direct eSewa support</span>
+            <span className="inline-flex items-center gap-1.5"><Check className="h-3.5 w-3.5 text-[#55745A]" /> Made for Nepali creators</span>
           </div>
-        </aside>
-      </section>
+        </div>
 
-      <section className="border-y border-[#75452B] bg-[#A3422D] text-[#FFF8EC]">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-5 py-4 text-xs font-semibold uppercase tracking-[.14em] sm:px-8 lg:px-12">
-          <span>Made for Nepal&apos;s makers</span>
-          <span>Direct eSewa transfer</span>
-          <span>One more glass?</span>
+        <div className="relative mx-auto w-full max-w-[440px]">
+          <div className="absolute -right-4 -top-5 h-24 w-24 rounded-full bg-[#F4E7C1]" aria-hidden="true" />
+          <div className="absolute -bottom-5 -left-4 h-20 w-20 rounded-full bg-[#F4E7C1]" aria-hidden="true" />
+          <div className="relative rounded-[1.75rem] border border-[#EAE6DE] bg-white p-6 shadow-[0_20px_55px_rgba(42,38,30,.09)] sm:p-8">
+            <div className="flex items-center gap-4">
+              <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#F4E7C1] font-display text-xl font-semibold text-[#73582A]">PC</div>
+              <div><p className="font-semibold text-[#292824]">Pushkar Chaudhary</p><p className="mt-1 text-sm text-[#6B685F]">Nepali creator · @nvmpushkar</p></div>
+            </div>
+            <p className="mt-5 text-sm leading-6 text-[#68665E]">If my work has helped or inspired you, send a little chiya straight to my eSewa.</p>
+            <div className="mt-5 flex flex-col items-center gap-4 rounded-2xl bg-[#FBF9F5] p-4 sm:flex-row sm:gap-5">
+              <Link href="/creator/nvmpushkar" aria-label="Open Pushkar Chaudhary's eSewa support page">
+                <Image src="/nvmpushkar-esewa-qr.jpg" alt="Pushkar Chaudhary's personal eSewa QR code" width={909} height={1600} unoptimized className="h-40 w-auto rounded-xl bg-white object-contain p-2" />
+              </Link>
+              <div className="text-center sm:text-left">
+                <p className="text-sm font-semibold text-[#292824]">Scan with eSewa</p>
+                <p className="mt-1 text-xs leading-5 text-[#6B685F]">Your transfer goes directly to Pushkar. Then share the transaction ID to leave a note.</p>
+                <Link href="/creator/nvmpushkar" className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-[#292824] underline decoration-[#A54A35] underline-offset-4 hover:text-[#A54A35]">View creator page <ArrowRight className="h-4 w-4" /></Link>
+              </div>
+            </div>
+            <p className="mt-4 text-center text-xs text-[#6B685F]">The eSewa transfer is made directly to Pushkar.</p>
+          </div>
         </div>
       </section>
 
-      <section
-        id="how-it-works"
-        className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24 lg:px-12"
-      >
-        <div className="grid gap-10 md:grid-cols-[.7fr_1.3fr] md:gap-20">
-          <div>
-            <p className="handwritten text-lg text-[#B86F48]">
-              Come, sit a while
-            </p>
-            <h2 className="font-display mt-2 text-4xl font-medium leading-tight tracking-[-.035em] text-[#38251D] sm:text-5xl">
-              Good work is better shared.
-            </h2>
+      <section className="border-y border-[#EAE6DE] bg-white">
+        <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
+          <div className="flex flex-wrap items-end justify-between gap-5">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[.14em] text-[#A54A35]">A little corner of Nepal</p>
+              <h2 className="font-display mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">Meet your kind of people.</h2>
+            </div>
+            <Link href="/creators" className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#55534C] hover:text-[#A54A35]">Explore all creators <ArrowRight className="h-4 w-4" /></Link>
           </div>
-          <ol className="divide-y divide-[#D9C9B1] border-y border-[#D9C9B1]">
-            <li className="grid gap-2 py-5 sm:grid-cols-[5rem_1fr] sm:gap-5">
-              <span className="font-mono text-xs text-[#B86F48]">01 / FIND</span>
-              <div>
-                <h3 className="font-display text-xl font-medium text-[#38251D]">
-                  Pull up to someone&apos;s table
-                </h3>
-                <p className="mt-1 text-sm leading-6 text-[#756353]">
-                  Meet the developers, artists, writers, and makers behind
-                  things you love.
-                </p>
-              </div>
-            </li>
-            <li className="grid gap-2 py-5 sm:grid-cols-[5rem_1fr] sm:gap-5">
-              <span className="font-mono text-xs text-[#B86F48]">02 / POUR</span>
-              <div>
-                <h3 className="font-display text-xl font-medium text-[#38251D]">
-                  Send a little chiya
-                </h3>
-                <p className="mt-1 text-sm leading-6 text-[#756353]">
-                  Choose an amount, scan their personal eSewa QR, and send it
-                  straight to them.
-                </p>
-              </div>
-            </li>
-            <li className="grid gap-2 py-5 sm:grid-cols-[5rem_1fr] sm:gap-5">
-              <span className="font-mono text-xs text-[#B86F48]">
-                03 / SHARE
-              </span>
-              <div>
-                <h3 className="font-display text-xl font-medium text-[#38251D]">
-                  Leave a kind word
-                </h3>
-                <p className="mt-1 text-sm leading-6 text-[#756353]">
-                  The maker checks their eSewa transfer and confirms your cup
-                  arrived.
-                </p>
-              </div>
-            </li>
-          </ol>
+          <div className="mt-9 grid gap-4 sm:grid-cols-3">
+            {featured.map((item) => (
+              <Link key={item.name} href={item.href} className="group flex items-center gap-4 rounded-2xl border border-[#ECE8E0] bg-[#FBF9F5] p-5 transition hover:-translate-y-0.5 hover:border-[#E5CF8B] hover:bg-[#FFFDF7]">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#F4E7C1] font-display text-lg font-semibold text-[#73582A]">{item.mark}</span>
+                <span className="min-w-0 flex-1"><span className="block font-semibold text-[#292824]">{item.name}</span><span className="mt-1 block text-sm text-[#6B685F]">{item.note}</span></span>
+                <ArrowRight className="h-4 w-4 text-[#A9A59B] transition group-hover:translate-x-1 group-hover:text-[#A54A35]" />
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
-      <section className="bg-[#38251D] text-[#FFF8EC]">
-        <div className="mx-auto flex max-w-7xl flex-col justify-between gap-8 px-5 py-12 sm:px-8 md:flex-row md:items-center md:py-16 lg:px-12">
-          <div className="max-w-2xl">
-            <p className="handwritten text-lg text-[#E0B796]">
-              Your stool is waiting
-            </p>
-            <h2 className="font-display mt-2 text-3xl font-medium leading-tight sm:text-4xl">
-              Open a little tea shop of your own.
-            </h2>
-            <p className="mt-3 text-sm leading-6 text-[#E0D1BD]">
-              Share your work, set out your eSewa QR, and welcome the people who
-              keep you making.
-            </p>
-          </div>
-          <Link
-            href="/signup"
-            className="inline-flex shrink-0 items-center gap-2 border border-[#E0B796] px-5 py-3 text-sm font-semibold text-[#FFF8EC] transition hover:bg-[#FFF8EC] hover:text-[#38251D]"
-          >
-            Open your tea shop <ArrowRight className="h-4 w-4" />
-          </Link>
+      <section className="mx-auto grid max-w-6xl gap-10 px-5 py-16 sm:px-8 sm:py-20 md:grid-cols-[.75fr_1.25fr] md:gap-20" id="how-it-works">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[.14em] text-[#A54A35]">Easy as sharing a glass</p>
+          <h2 className="font-display mt-3 text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">A simple way to say, “keep going.”</h2>
+          <p className="mt-4 text-sm leading-7 text-[#68665E]">No big gestures needed. Just a note, a little support, and a reason to make something tomorrow.</p>
+        </div>
+        <ol className="divide-y divide-[#EAE6DE] border-y border-[#EAE6DE]">
+          {[
+            ["01", "Find someone whose work you enjoy", "Meet local artists, writers, developers, and independent makers."],
+            ["02", "Choose a little chiya", "Pick an amount and send it directly to their eSewa account."],
+            ["03", "Leave a kind note", "Let them know their work made your day. That means a lot."],
+          ].map(([number, title, description]) => (
+            <li key={number} className="grid gap-2 py-5 sm:grid-cols-[3rem_1fr] sm:gap-4">
+              <span className="pt-0.5 text-xs font-semibold tracking-wide text-[#A54A35]">{number}</span>
+              <div><h3 className="text-base font-semibold text-[#292824]">{title}</h3><p className="mt-1 text-sm leading-6 text-[#6B685F]">{description}</p></div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="mx-5 mb-16 overflow-hidden rounded-[2rem] bg-[#292824] sm:mx-8 sm:mb-20">
+        <div className="mx-auto flex max-w-6xl flex-col gap-7 px-6 py-10 sm:px-10 sm:py-12 md:flex-row md:items-center md:justify-between">
+          <div className="max-w-xl"><p className="text-xs font-semibold uppercase tracking-[.14em] text-[#F3C84B]">Your work belongs here</p><h2 className="font-display mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">Make a little space for the people who back you.</h2><p className="mt-3 text-sm leading-6 text-white/70">Share what you make, set up your eSewa QR, and hear from the people cheering you on.</p></div>
+          <Link href="/signup" className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#F3C84B] px-6 py-3.5 text-sm font-semibold text-[#292824] transition hover:bg-[#EAB92F]">Create your page <ArrowRight className="h-4 w-4" /></Link>
         </div>
       </section>
     </div>

@@ -13,7 +13,7 @@ import {
   MAX_IMAGE_UPLOAD_BYTES,
 } from "./image-validation";
 
-export type UploadBucket = "qr" | "screenshots";
+export type UploadBucket = "qr" | "screenshots" | "avatars";
 
 const STORAGE_ROOT = path.join(process.cwd(), "storage", "uploads");
 const GRIDFS_BUCKET = "uploads";

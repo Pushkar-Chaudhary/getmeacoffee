@@ -10,6 +10,7 @@ import {
   requireAuthSecret,
 } from "./env";
 import { isValidUsernameFormat } from "./format";
+import { sendGoogleWelcomeEmail } from "./email";
 import { checkRateLimit, getIpFromHeaders } from "./rate-limit";
 import { verifyPassword } from "./security";
 import { loginSchema } from "./validation";
@@ -43,6 +44,51 @@ async function generateUniqueUsername(seed: string): Promise<string> {
     }
   }
   return `creator-${Date.now().toString(36)}`;
+}
+
+async function sendGoogleWelcomeEmailOnce(userId: string): Promise<void> {
+  const claimedAt = new Date();
+  const staleClaimTime = new Date(claimedAt.getTime() - 10 * 60 * 1000);
+
+  try {
+    const user = await User.findOneAndUpdate(
+      {
+        _id: userId,
+        welcomeEmailSentAt: null,
+        $or: [
+          { welcomeEmailClaimedAt: null },
+          { welcomeEmailClaimedAt: { $lt: staleClaimTime } },
+        ],
+      },
+      { $set: { welcomeEmailClaimedAt: claimedAt } },
+      { new: true }
+    )
+      .select("email name")
+      .lean();
+
+    if (!user) return;
+
+    try {
+      const result = await sendGoogleWelcomeEmail(user.email, user.name);
+      if (result.delivered) {
+        await User.updateOne(
+          { _id: userId, welcomeEmailClaimedAt: claimedAt },
+          { $set: { welcomeEmailSentAt: new Date() } }
+        );
+      }
+    } catch {
+      // Email delivery failures should never prevent Google sign-in.
+      console.error("[auth] Google welcome email could not be delivered.");
+    } finally {
+      await User.updateOne(
+        { _id: userId, welcomeEmailClaimedAt: claimedAt },
+        { $unset: { welcomeEmailClaimedAt: 1 } }
+      ).catch(() => {});
+    }
+  } catch {
+    // A welcome-email bookkeeping failure should never prevent sign-in either.
+    console.error("[auth] Google welcome email could not be queued.");
+  }
 }
 
 export function getAuthOptions(): NextAuthOptions {
@@ -211,6 +257,8 @@ export function getAuthOptions(): NextAuthOptions {
               suggestedAmounts: [100, 250, 500, 1000],
             });
           }
+
+          await sendGoogleWelcomeEmailOnce(dbUser._id.toString());
 
           user.id = dbUser._id.toString();
           user.role = dbUser.role;

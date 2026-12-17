@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { requireAuthenticatedUser } from "@/lib/auth-helpers";
 import { connectToDatabase } from "@/lib/db";
+import { getAppUrl } from "@/lib/env";
 import { CREATOR_CATEGORIES, CreatorProfile } from "@/models/CreatorProfile";
 import ProfileEditorClient, { type ProfileEditorData } from "./ProfileEditorClient";
 
@@ -39,6 +40,8 @@ async function ProfileLoader() {
     <ProfileEditorClient
       initialProfile={initialProfile}
       categories={CREATOR_CATEGORIES}
+      baseUrl={getAppUrl()}
+      hasSavedProfile={Boolean(profile)}
     />
   );
 }
@@ -46,16 +49,16 @@ async function ProfileLoader() {
 export default function DashboardProfilePage() {
   return (
     <div className="max-w-3xl">
-      <h1 className="font-display text-2xl font-semibold text-[#29231F] sm:text-3xl">
+      <h1 className="font-display text-2xl font-semibold text-[#292824] sm:text-3xl">
         Your tea shop sign
       </h1>
-      <p className="mt-1.5 text-sm text-[#756353]">
+      <p className="mt-1.5 text-sm text-[#68665E]">
         Set the name, story, and cup amounts visitors see when they stop by.
       </p>
 
       <Suspense
         fallback={
-          <div className="mt-6 h-96 animate-pulse rounded-md border border-[#D9C9B1] bg-[#FFF8EC]" />
+          <div className="mt-6 h-96 animate-pulse rounded-2xl border border-[#EAE6DE] bg-[#FFFFFF]" />
         }
       >
         <ProfileLoader />

@@ -82,20 +82,20 @@ async function AdminContent() {
 export default function AdminPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-      <p className="text-xs font-semibold uppercase tracking-widest text-[#B86F48]">
+      <p className="text-xs font-semibold uppercase tracking-widest text-[#A54A35]">
         Administration
       </p>
-      <h1 className="font-display mt-1 text-3xl font-semibold text-[#29231F]">
+      <h1 className="font-display mt-1 text-3xl font-semibold text-[#292824]">
         Platform console
       </h1>
-      <p className="mt-1.5 text-sm text-[#756353]">
+      <p className="mt-1.5 text-sm text-[#68665E]">
         Monitor eSewa donations, manage user accounts, review abuse reports,
         and configure limits.
       </p>
 
       <Suspense
         fallback={
-          <div className="mt-8 h-96 animate-pulse rounded-md border border-[#D9C9B1] bg-[#FFF8EC]" />
+          <div className="mt-8 h-96 animate-pulse rounded-2xl border border-[#EAE6DE] bg-[#FFFFFF]" />
         }
       >
         <AdminContent />

@@ -75,13 +75,13 @@ export default function ProjectsPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
       <div className="max-w-2xl">
-        <p className="text-xs font-semibold uppercase tracking-widest text-[#B86F48]">
+        <p className="text-xs font-semibold uppercase tracking-widest text-[#A54A35]">
           Project Funding
         </p>
-        <h1 className="font-display mt-2 text-3xl font-semibold tracking-tight text-[#29231F] sm:text-4xl">
+        <h1 className="font-display mt-2 text-3xl font-semibold tracking-tight text-[#292824] sm:text-4xl">
           Projects seeking support in Nepal
         </h1>
-        <p className="mt-3 text-sm leading-relaxed text-[#756353] sm:text-base">
+        <p className="mt-3 text-sm leading-relaxed text-[#68665E] sm:text-base">
           Goal-based campaigns for open-source software, Nepali writing,
           community tools, and creative releases. Contributions are voluntary
           support, not investments.
@@ -94,7 +94,7 @@ export default function ProjectsPage() {
             {[1, 2, 3].map((i) => (
               <div
                 key={i}
-                className="h-56 animate-pulse rounded-md border border-[#D9C9B1] bg-[#FFF8EC]"
+                className="h-56 animate-pulse rounded-2xl border border-[#EAE6DE] bg-[#FFFFFF]"
               />
             ))}
           </div>

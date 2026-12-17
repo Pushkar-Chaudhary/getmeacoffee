@@ -98,14 +98,14 @@ function VerifyEmailOtpInner() {
 
   return (
     <div className="mx-auto flex min-h-[calc(100vh-140px)] max-w-md items-center px-4 py-14 sm:px-6">
-      <div className="w-full rounded-md border border-[#D9C9B1] bg-[#FFF8EC] p-6 sm:p-8">
-        <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] text-[#75452B]">
+      <div className="w-full rounded-2xl border border-[#EAE6DE] bg-[#FFFFFF] p-6 sm:p-8">
+        <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#EAE6DE] bg-[#FBF9F5] text-[#292824]">
           <Mail className="h-5 w-5" strokeWidth={1.75} />
         </div>
-        <h1 className="font-display mt-4 text-2xl font-semibold text-[#29231F]">
+        <h1 className="font-display mt-4 text-2xl font-semibold text-[#292824]">
           Verify your email
         </h1>
-        <p className="mt-1.5 text-sm text-[#756353]">
+        <p className="mt-1.5 text-sm text-[#68665E]">
           Enter the 6-digit code sent to your Gmail address. Codes expire after 5
           minutes.
         </p>
@@ -121,7 +121,7 @@ function VerifyEmailOtpInner() {
         )}
 
         {info && !verified && (
-          <div className="mt-5 rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] px-3.5 py-3 text-sm text-[#75452B]">
+          <div className="mt-5 rounded-lg border border-[#EAE6DE] bg-[#FBF9F5] px-3.5 py-3 text-sm text-[#292824]">
             {info}
           </div>
         )}
@@ -134,7 +134,7 @@ function VerifyEmailOtpInner() {
             </div>
             <Link
               href="/login?verified=1"
-              className="block w-full rounded-lg bg-[#75452B] px-4 py-2.5 text-center text-sm font-medium text-white"
+              className="block w-full rounded-lg bg-[#292824] px-4 py-2.5 text-center text-sm font-medium text-white"
             >
               Sign in now
             </Link>
@@ -142,7 +142,7 @@ function VerifyEmailOtpInner() {
         ) : (
           <form onSubmit={handleVerify} className="mt-6 space-y-4">
             <div>
-              <label htmlFor="verify-email" className="block text-sm font-medium text-[#29231F]">
+              <label htmlFor="verify-email" className="block text-sm font-medium text-[#292824]">
                 Email address
               </label>
               <input
@@ -152,12 +152,12 @@ function VerifyEmailOtpInner() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@gmail.com"
-                className="mt-1.5 w-full rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] px-3.5 py-2.5 text-sm text-[#29231F] focus:border-[#75452B] focus:bg-[#FFF8EC] focus:outline-none"
+                className="mt-1.5 w-full rounded-lg border border-[#EAE6DE] bg-[#FBF9F5] px-3.5 py-2.5 text-sm text-[#292824] focus:border-[#292824] focus:bg-[#FFFFFF] focus:outline-none"
               />
             </div>
 
             <div>
-              <label htmlFor="verify-otp" className="block text-sm font-medium text-[#29231F]">
+              <label htmlFor="verify-otp" className="block text-sm font-medium text-[#292824]">
                 6-digit verification code
               </label>
               <input
@@ -170,24 +170,24 @@ function VerifyEmailOtpInner() {
                 value={otp}
                 onChange={(e) => setOtp(e.target.value.replace(/\D/g, "").slice(0, 6))}
                 placeholder="123456"
-                className="mt-1.5 w-full rounded-lg border border-[#D9C9B1] bg-[#F3E8D3] px-3.5 py-3 text-center font-mono text-xl tracking-[0.35em] text-[#29231F] focus:border-[#75452B] focus:bg-[#FFF8EC] focus:outline-none"
+                className="mt-1.5 w-full rounded-lg border border-[#EAE6DE] bg-[#FBF9F5] px-3.5 py-3 text-center font-mono text-xl tracking-[0.35em] text-[#292824] focus:border-[#292824] focus:bg-[#FFFFFF] focus:outline-none"
               />
             </div>
 
             <button
               type="submit"
               disabled={submitting || otp.length !== 6}
-              className="w-full rounded-lg bg-[#75452B] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#38251D] disabled:cursor-not-allowed disabled:opacity-60"
+              className="w-full rounded-lg bg-[#292824] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#292824] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {submitting ? "Verifying..." : "Verify email"}
             </button>
 
-            <div className="flex items-center justify-between pt-2 text-xs text-[#756353]">
+            <div className="flex items-center justify-between pt-2 text-xs text-[#68665E]">
               <button
                 type="button"
                 onClick={handleResend}
                 disabled={resending || cooldown > 0}
-                className="font-medium text-[#75452B] hover:underline disabled:cursor-not-allowed disabled:opacity-50"
+                className="font-medium text-[#292824] hover:underline disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {resending
                   ? "Sending..."
@@ -196,7 +196,7 @@ function VerifyEmailOtpInner() {
                     : "Resend 6-digit code"}
               </button>
 
-              <Link href="/login" className="hover:text-[#29231F] hover:underline">
+              <Link href="/login" className="hover:text-[#292824] hover:underline">
                 Back to login
               </Link>
             </div>
@@ -212,7 +212,7 @@ export default function VerifyEmailPage() {
     <Suspense
       fallback={
         <div className="mx-auto flex min-h-[calc(100vh-140px)] max-w-md items-center px-4 py-14">
-          <div className="h-72 w-full animate-pulse rounded-md border border-[#D9C9B1] bg-[#FFF8EC]" />
+          <div className="h-72 w-full animate-pulse rounded-2xl border border-[#EAE6DE] bg-[#FFFFFF]" />
         </div>
       }
     >
